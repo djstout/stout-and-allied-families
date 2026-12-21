@@ -1864,7 +1864,8 @@ p.figcaption, p.caption {
     spine_items = []
     for i, (fname, _, _, _) in enumerate(chapters):
         cid = "cover" if fname == "cover.xhtml" else f"ch_{i:02d}"
-        manifest_items.append(f'    <item id="{cid}" href="{fname}" media-type="application/xhtml+xml"/>')
+        props = ' properties="svg"' if fname == "cover.xhtml" else ""   # the cover page draws the image with SVG
+        manifest_items.append(f'    <item id="{cid}" href="{fname}" media-type="application/xhtml+xml"{props}/>')
         spine_items.append(f'    <itemref idref="{cid}"/>')
 
     content_opf = f'''<?xml version="1.0" encoding="utf-8"?>

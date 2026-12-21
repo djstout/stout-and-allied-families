@@ -86,6 +86,13 @@ Mac is quickest), and check:
 - an illustration;
 - dark mode.
 
-The checker doesn't replace the official validator, [EPUBCheck](https://www.w3.org/publishing/epubcheck/), which
-needs Java. Run it before publishing the book anywhere:
-`java -jar epubcheck.jar "build/Stout and Allied Families.epub"`.
+## EPUBCheck
+
+`check_epub.py` doesn't replace the official validator, [EPUBCheck](https://www.w3.org/publishing/epubcheck/).
+Run that too before sharing the book. On a Mac, `brew install epubcheck` installs it along with Java. Then:
+
+```sh
+epubcheck "build/Stout and Allied Families.epub"
+```
+
+Expected result (EPUBCheck 5.4.0, December 2026): `No errors or warnings detected.`

@@ -51,6 +51,7 @@ Python 3 (tested with 3.15), nothing to install:
 ```sh
 python3 scripts/build_epub.py     # about a second; writes build/Stout and Allied Families.epub
 python3 scripts/check_epub.py     # should report 0 XML errors and 0 broken links
+epubcheck "build/Stout and Allied Families.epub"   # the official validator (brew install epubcheck)
 ```
 
 ## History
