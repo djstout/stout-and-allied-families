@@ -108,6 +108,65 @@ PROOFREADING = [
     (121, "John Reed Ives 1976 E 6-62-333.5\n\n", ""),     # not in the scan: invented by the OCR
     (511, "PERIE L. STOCKY 1011", "PERIE E. STOUT 1911—"),
     (63, "ANDRÉW SMITH", "ANDREW SMITH"),
+    (89, 'E 5-22-11 #E 4-22-1\n\nm 12/1/1765', 'E 5-22-11 #E 4-22-1\n\nBENJAMIN STOUT 1745—1821\n\nm 12/1/1765'),
+    (116, 'E 5-61-51\n\n#E 4-61-5\n\n', 'E 5-61-51\n\n#E 4-61-5\n\nWILLIAM STOUT\n\n'),
+    (122, "<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>DAVID STOUT, JR.</td><td style='text-align: center; word-wrap: break-word;'>—1787</td></tr></table>", 'DAVID STOUT, JR. —1787\n\nm w Sarah Aker $ ^{131} $'),
+    (132, 'E 6-11-1325 #E5-11-13\n\n', ''),     # not in the scan: a misreading of the E 6-11-133.5 line below it
+    (182, '## E 6-56-166 RICHARD STOUT\n\nE 6-56-166\n\n#E 5-56-16', 'E 6-56-166 #E 5-56-16\n\nRICHARD STOUT'),
+    (262, 'L__________ RAYMOND STOUT 1885—', 'L____ RAYMOND STOUT 1885—'),
+    (281, 'URIAS STOUT —1906\n\n# RICHARD STOUT OF NEW JERSEY\n\nE 7-56-2121\n\n#E 6-56-212\n\n', '# RICHARD STOUT OF NEW JERSEY\n\nE 7-56-2121\n\n#E 6-56-212\n\nURIAS STOUT —1906\n\n'),
+    (319, 'CHARLES STOUT 1827—cal 1898', 'CHARLES STOUT 1827—ca1898'),
+    (327, 'Dr. John Benjamin 1877—1934\n\nE 8-21-032\n\n', 'Dr. John Benjamin 1877—1934 E 8-21-032\n\n'),
+    (519, 'WENDELL, H. STOUT, 1915—', 'WENDELL H. STOUT 1915—'),
+    (526, 'GEORGE STEWART STOUT, 1913', 'GEORGE STEWART STOUT 1913—'),
+    (530, 'BURHL, H. STOUT 315 1886—', 'BURHL H. STOUT 1886—'),     # footnote 315 is on the name; a heading can't carry it
+    (206, '</table>\n\nE 6-64-324\n\n', '</table>\n\nE 6-64-324 #E 5-64-32\n\nBENJAMIN F. STOUT 1824—1905\n\nm 9/30/1845 w Sarah Stansbury 1827—1911 + Meigs co.\n\n☆5 April 1824 in Maryland. Settled near Middleport, Ohio, where he was a farmer. Later to ✠Rutland, Meigs co., Ohio. ✠20 November 1905.\n\n'),     # heading, marriage and notes missing from the OCR
+    (206, '## E 6-64-611\n\nE 6-64-612\n\nABNER STOUT 1794—1870', 'E 6-64-611 #E 5-64-61\n\nGEORGE STOUT 1792—1875\n\nm 3/28/1820 w Eliza Buzzard 1797—1869 + Athens co.\n\n☆17 March 1792 near Trenton, N. J. 1806 Removed to Meigs co., O. Farmer. 1825 To ✠Athens co., O. ✠21 April 1875; Δ Orange Cemetery.\n\nc. Cyrenus 1821—1898 E 7-64-6111\n\nCharles 1827—1898? E 7-64-6112\n\nFanny 1831— E 7-64-6112.5\n\nm 3/18/1855 h Sardine Hecox + Athens co., O.\n\nE 6-64-612 #E 5-64-61\n\nABNER STOUT 1794—1870'),     # George's whole entry is missing from the OCR
+    (345, 'E 8-41-220.5 #E 7-41-2151\n\n', 'E 8-41-220.5 #E 7-41-2151\n\nJANE STOUT 1823—1910\n\n'),
+    (477, '## E 9-41-691\n\n(ELSWORTH, ELZA) LAFAYETTE STOUT 1877-m 3/17/1905 w Maud Mattocks (Mattox)', 'E 9-41-691 #E 8-41-531\n\n(ELSWORTH, ELZA) LAFAYETTE STOUT 1877—\n\nm 3/17/1905 w Maud Mattocks (Mattox) + Orange co., Ind.\n\nm 5/19/1914 w Edna Dailey $ ^{318} $ 1898— + Orange co., Ind.\n\n☆24 November 1877.\n\nc. Orville E. E 10-41-751\n\nm w Helen Johnson'),     # second marriage, birth and child missing from the OCR
+    (513, 'E 9-64-425\n\nE 8-64-287\n\n### EMMET H. STOUT', 'E 9-64-425 #E 8-64-287\n\nEMMET H. STOUT'),
+    (519, 'ARNIE NEWTON STOCK 1899—m 12/24/1922 w Flossie Brady 1900—+ Randolph co.', 'ARNIE NEWTON STOUT 1899—\n\nm 12/24/1922 w Flossie Brady 1900— + Randolph co.'),
+    (506, 'E 9-62-552\n\n#E 8-62-522\n\nm 3/17/1911', 'E 9-62-552\n\n#E 8-62-522\n\nRALPH SIMPSON STOUT 1884—\n\nm 3/17/1911'),
+    (563, 'F 3-21 #F 2-2\n\n', 'F 3-21 #F 2-2\n\nDANIEL STOUDT 1785—1855\n\n'),
+    (565, '<div style="text-align: center;">FRANKLIN STOUDT 1838-1927</div>', 'FRANKLIN STOUDT 1838—1927'),
+    (584, 'Jacob Allen 1863-1941 G 5-12-44\nG 4-12-5\n46 3 12\n\n', 'Jacob Allen 1863-1941 G 5-12-44\n\n'),     # a stray copy of the next code, and page-scan noise
+    (707, 'c Catherine L. $ ^{423} $ 1924-\n\nm 3/16/1946 h Jean Loucher 1923-\n\nRita Louise 1927-\n\nm 6/15/1946 h John Price 1924-\n\n+Franklin co., O.\n\n\n\nG 8-11-431\n\nG 9-11-610.5\n\n+Franklin co., O.\n\nG 9-11-610.6\n\n+Franklin co., O.\n\n#G 7-11-4171\n\n', 'c Catherine L. $ ^{423} $ 1924- G 9-11-610.5\n\nm 3/16/1946 h Jean Loucher 1923- +Franklin co., O.\n\nRita Louise 1927- G 9-11-610.6\n\nm 6/15/1946 h John Price 1924- +Franklin co., O.\n\nG 8-11-431 #G 7-11-4171\n\n'),     # the OCR moved the codes and places out of their lines
+    (714, 'c Jerry Allen 1943-\n\nG 9-21-177.5', 'c Jerry Allen 1943- G 10-21-181\n\nG 9-21-177.5'),
+    (714, 'Terri Sue 1949-\n\nG 10-21-181\n\n#G 8-21-172\n\n', 'Terri Sue 1949-\n\n'),     # Jerry Allen's code and a stray parent code, read again after the entry
+    (825, 'in 1876 w Markia Eretella Hollis 1867-1869.', 'm 1878 w Martha Loretta Norris 1857—1931'),
+    (833, 'c Linda Lou\n\n#Q 6-51-461\n\n', 'c Linda Lou\n\n'),     # a stray copy of the next entry's parent code
+    (838, 'Monica\n\nS 2-15\n\n', 'Monica\n\n'),     # not in the scan
+    (223, 'E 7-32-1432 #E 6-32-143\n\nm 1880 w Jossie Elouise Soule', 'E 7-32-1432 #E 6-32-143\n\nCORNELIUS STOUT 1849—\n\nm 1880 w Jessie Elouise Soule'),
+    (527, '### E 10-52-254.6\n\n#E 9-52-286\n\n##### )RUTHANNA STOUT a. k. a. )CHARLOTTE ANN HUDSON 1923—', 'E 10-52-254.6 #E 9-52-286\n\nRUTHANNA STOUT, A. K. A. CHARLOTTE ANN HUDSON 1923—'),     # the book prints a stray ) before each name
+    (539, "<tr><td style='text-align: center; word-wrap: break-word;'>IVa</td><td style='text-align: center; word-wrap: break-word;'>#IIIa</td></tr></table>\n\n", "<tr><td style='text-align: center; word-wrap: break-word;'>IVa</td><td style='text-align: center; word-wrap: break-word;'>#IIIa</td></tr></table>\n\nTHEOBALD STAUDT 1616—1688\n\n"),
+    (53, '## [OHNATHAN STOUT 1704-1775', '## JOHNATHAN STOUT 1704—1775'),     # the J is lost in the binding
+    (142, 'HAPLAN STOVET 1798 1950', 'HARLAN STOUT 1792—1859'),
+    (200, 'LESSE LEE STOUT 1805 1874', 'JESSE LEE STOUT 1805—1874'),
+    (255, '## THOMAS PAINE REYNOLDS STOUT209 1816-1902', '## THOMAS PAINE REYNOLDS STOUT 1816—1902'),     # footnote 209 is on the name; a heading can't carry it
+    (260, '## E 7-52-2321\n\n## #E 6-52-232\n\n### DANIEL J. STOUT', 'E 7-52-2321 #E 6-52-232\n\nDANIEL J. STOUT'),
+    (356, '## CHARLES THOMAS STOUT 1876— m 12/25/1898', '## CHARLES THOMAS STOUT 1876—\n\nm 12/25/1898'),
+    (397, '## STOUT 1861—1917', '## ____ STOUT 1861—1917'),     # the book leaves the first name blank
+    (452, '## (COMMODORE) DEWEY STOUT 1898— m 6/22/1921 w Mary Viola Allred309 1904—', '## (COMMODORE) DEWEY STOUT 1898—\n\nm 6/22/1921 w Mary Viola Allred $ ^{309} $ 1904—'),
+    (453, '## EMERALD WYCLIFFE STOUT 1889— m 9/1/1915', '## EMERALD WYCLIFFE STOUT 1889—\n\nm 9/1/1915'),
+    (627, '(Charles) Robert Stout cal860-1899', '(Charles) Robert Stout ca1860-1899'),
+    (683, '### Ruth E. Stout 1911m h Clyde Warren', '### Ruth E. Stout 1911-\n\nm h Clyde Warren'),
+    (689, '## Mary Stout 1894m h Leonard Coffland', '## Mary Stout 1894-\n\nm h Leonard Coffland'),
+    (708, '## Lillie Marie Stout 1917m h Joseph', '## Lillie Marie Stout 1917-\n\nm h Joseph'),
+    (710, '## Willard Stout 1919m 1940 w Esther Manheavers', '## Willard Stout 1919-\n\nm 1940 w Esther Manheavers'),
+    (719, '## IVn\n\n# IIN\n\n## Hans Nickel Staud', 'IVn # IIIn\n\n## Hans Nickel Staud'),
+    (723, 'Johann Adam 1731-1800\n\n{ Johann Mathias 1738-di\n\n{ Johann Daniel 1738-\n\nJuliane Elisabeth 1742-\n\nVIIo\n\n## Vlla\n\n# VIa', 'Johann Adam 1731-1800 VIIo\n\n{ Johann Mathias 1738-di\n\n{ Johann Daniel 1738-\n\nJuliane Elisabeth 1742-\n\nVIIa # VIa'),     # VIIo is Johann Adam's code, printed beside him
+    (205, 'ABNER STOUT 1325—', 'ABNER STOUT 1825—'),
+    (292, 'c. Charles 1847—1851\n\nc. Charles 1817—1851\n\n', 'c. Charles 1847—1851\n\n'),     # the OCR read the line twice
+    (219, 'CHARLES STOUT 1815—1839', 'CHARLES STOUT 1815—1889'),
+    (385, 'E 8-55-012\n\n#E 7-55-1113\n\nm w Manilla McMillan —1893\n\nEldor. Jana\n\nEldora, Iowa\n\nLidora, Iowa\n\n', 'E 8-55-012\n\n#E 7-55-1113\n\nJOHNATHAN MADISON STOUT 1846—\n\nm w Manilla McMillan —1893 Eldora, Iowa\n\n'),     # heading missing; the place read three times
+    (385, 'Cora Adell 1873—\n\nm\n\nh J. Wakefield Roberts\n\nE 9-55-021.6\n\nSpencer', 'Cora Adell 1873— E 9-55-021.6\n\nm h J. Wakefield Roberts Spencer'),
+    (122, 'John Wilson 1799—1861', 'John Wilson 1790—1861'),
+    (153, 'Hannah 1896—1872', 'Hannah 1806—1872'),
+    (179, "c. James Howell 1850—1936\n\nLewis A. 1853—1916\n\nE 7-55-3451\n\nno issue\n\nm 7/28/1905 w Julie D'Auteroche Dix-Jones\n\nMary R. 1855—1936\n\nE 7-55-3452.5\n\n", "c. James Howell 1850—1936 E 7-55-3451\n\nLewis A. 1853—1916 no issue\n\nm 7/28/1905 w Julie D'Auteroche Dix-Jones\n\nMary R. 1855—1936 E 7-55-3452.5\n\n"),     # the OCR moved the codes off their lines
+    (223, 'c. Henry I. 1271—1915 E 8-32-401', 'c. Henry Field 1871—1945 E 8-32-401'),
+    (375, 'CHARLES EDWARD STOUT 1807—', 'CHARLES EDWARD STOUT 1867—'),
+    (615, 'Samuel Dunkle 1858-1943\n\nWillison Dunkle 1861-1911\n\nGeorge A. 1863-\n\nAmos E. 1866-1949\n\nAmanda P. 1870-1928\n\nm\n\nh Emanuel F. Hall 1858-1938 (bro-in-law)\n\nSarah 1854-1860\n\nno surviving issue\n\nG 6-11-421\n\nG 6-11-422\n\nG 6-11-423\n\nG 6-11-424\n\nG 6-11-424.5\n\n', 'Samuel Dunkle 1858-1943 G 6-11-421\n\nWillison Dunkle 1861-1911 G 6-11-422\n\nGeorge A. 1863- G 6-11-423\n\nAmos E. 1866-1949 G 6-11-424\n\nAmanda P. 1870-1928 G 6-11-424.5\n\nm h Emanuel F. Hall 1858-1938 (bro-in-law)\n\nSarah 1854-1860\n\n'),     # the OCR moved the codes off their lines; "no surviving issue" belongs to the first child
+    (778, "<td style='text-align: center; word-wrap: break-word;'>c Mary 1864-1876</td><td style='text-align: center; word-wrap: break-word;'>K 6-12-210.5</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Rebecca 1866-</td><td style='text-align: center; word-wrap: break-word;'>no issue</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>William 1868-1896</td><td style='text-align: center; word-wrap: break-word;'></td>", "<td style='text-align: center; word-wrap: break-word;'>c Mary 1864-1876</td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Rebecca 1866-</td><td style='text-align: center; word-wrap: break-word;'>K 6-12-210.5</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>William 1868-1896</td><td style='text-align: center; word-wrap: break-word;'>no issue</td>"),     # each code read one line too high
 ]
 
 def jpeg_size(path):
@@ -127,11 +186,11 @@ def jpeg_size(path):
 
 
 # A person's heading in capitals: "JOHN STOUT 1747—1837 (R)", "ANDRÉW SMITH —1794", "(WILLIAM) GASTON STOUT"
-CAPS_NAME = r'^(?!\(R\)\s*$)[A-ZÀ-ÖØ-Þ(][A-ZÀ-ÖØ-Þ.\s“”"\'()-]{2,}(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)*(?:\(R\))?\s*$'
+CAPS_NAME = r'^(?!\(R\)\s*$)[A-ZÀ-ÖØ-Þ(](?:[A-ZÀ-ÖØ-Þ.,\s“”"\'()_—-]|(?<=\s)(?:Mc|Mac|De|Du|La|Le|Van)(?=[A-Z])){2,}(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)*(?:\(R\))?\s*$'
 # ... or in ordinary case, as the later chapters print them: "Chester W. Stout 1903-", "Mary Ellen Stout 1920-".
 # Only taken as a heading right after an entry's code, before the entry has a name.
-TITLE_NAME = (r"^(?:(?:\(?[A-Z][a-zà-ÿ'’]+\)?|[A-Z]\.)\s+){1,5}(?:Mc|Mac|De|Van\s)?[A-Z][a-zà-ÿ'’]+(?:-[A-Z][a-z]+)?"
-              r"(?:,?\s+(?:Jr|Sr)\.?|\s+I{2,3})?\s*(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)+(?:\(R\))?\s*$")
+TITLE_NAME = (r"^(?:(?:\(?[A-Z][a-zà-ÿ'’]+\)?|[A-Z]\([a-z]+\)|[A-Z]\.)\s+){1,5}(?:Mc|Mac|De|Van\s)?[A-Z][a-zà-ÿ'’]+(?:-[A-Z][a-z]+)?"
+              r"(?:,?\s+(?:Jr|Sr)\.?|\s+I{2,3})?(?:\s*\(R\))?\s*(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)*(?:\(R\))?\s*$")
 
 PAGE_OFFSET = 34  # Verified constant offset: scan_page = orig_book_page + 34
 
@@ -142,9 +201,9 @@ RUNNING_HEADER_PATTERNS = [
     re.compile(r'^#{1,3}\s*JOHANN\s+PETER\s+ST[AO]?U[DT]T?\s*$', re.I),
     re.compile(r'^#{1,3}\s*JOHANNES\s+ST[AO]UDT\s*$', re.I),
     re.compile(r'^#\s+JOHANN\s+JACOB\s+STAUDT\s*$'),   # page header (all caps, one #); the chapter title is mixed case
-    re.compile(r'^#{1,3}\s*DANIEL\s+STOUT\s*$', re.I),
-    re.compile(r'^#{1,3}\s*NICHOLAS\s+STAUDT\s*$', re.I),
-    re.compile(r'^#{1,3}\s*JOHN\s+STAUDT\s*$', re.I),
+    re.compile(r'^#{1,3}\s*DANIEL\s+STOUT\s*$'),   # capitals only: "## Daniel Stout" is a person
+    re.compile(r'^#{1,3}\s*NICHOLAS\s+STAUDT\s*$'),   # capitals only: "## Nicholas Staudt" is a person
+    re.compile(r'^#{1,3}\s*JOHN\s+STAUDT\s*$'),   # capitals only: "## John Staudt" is a person
     re.compile(r'^#{1,3}\s*INDEX\s*$', re.I),
     re.compile(r'^#{1,3}\s*STOUT\s+INDEX\s*$', re.I),
     re.compile(r'^<div[^>]*>\s*STOUT\s+INDEX\s*</div>\s*$', re.I),
@@ -214,6 +273,7 @@ def clean_inline(s):
     s = re.sub(r'\$\s*\\times\s*\$', '×', s)
     s = re.sub(r'\$\s*\\frac\{(\d+)\}\{(\d+)\}\s*\$', r'\1/\2', s)
     s = re.sub(r'^#{1,6}\s*$', '', s)
+    s = re.sub(r'\s*®', ' (R)', s)       # the book's circled R (Revolutionary War), as the OCR writes it elsewhere
     s = re.sub(r'^#{4,}\s*', '', s)
     if '<table' not in s and '<tr' not in s:
         s = clean_dot_leaders(s)
@@ -245,6 +305,9 @@ def smart_title_case_name(name):
             return uw
         if lw in KEEP_LOWER:
             return lw
+        if re.match(r'^(?:De|Du|La|Le|Mac|Van)[A-Z]{2,}$', w):         # "DeWITT" -> DeWitt
+            pre = len(re.match(r'^[A-Z][a-z]+', w).group(0))
+            return w[:pre] + w[pre] + w[pre + 1:].lower()
         if lw.startswith("mc") and len(w) > 3:
             return "Mc" + w[2].upper() + w[3:].lower()
         if lw.startswith("o'") and len(w) > 2:
@@ -277,17 +340,17 @@ def format_person_heading(raw_line):
     has_rev = bool(re.search(r'\(R\)', s))
     s = re.sub(r'\s*\(R\)\s*', ' ', s).strip()
     # "1747—1837", "1805---", "1812?—", "1798—1841.", "ca1712—", "—1729", or a lone "1876"
-    m_dt = re.search(r'\s+((?:ca\.?\s*|p|a)?\d{3,4}\??[.\d]?\s*(?:[—–-]+\s*(?:(?:p|a)?\d{3,4}\??|dy|di)?)?|[—–-]+\s*(?:p|a)?\d{4}\??)\.?\s*$', s)
+    m_dt = re.search(r'\s+((?:ca\.?\s*|p|a)?\d{3,4}\??[.\d]?\s*(?:[—–-]+\s*(?:(?:ca\.?\s*|p|a)?\d{3,4}\??|dy|di)?)?|[—–-]+\s*(?:ca\.?\s*|p|a)?\d{4}\??)\.?\s*$', s)
     dates_str = ""
     if m_dt:
         raw_dates = re.sub(r'[—–-]+', '—', m_dt.group(1).strip())
         if re.fullmatch(r'(?:ca\.?\s*|p|a)?\d{4}\??', raw_dates):
             raw_dates += "—"          # a lone year is a birth year whose dash the OCR lost
-        dates_str = normalize_dates(raw_dates).replace("?—", "?–")
+        dates_str = normalize_dates(raw_dates).replace("?—", "?–").replace("—c.", "–c.")
         name_part = s[:m_dt.start()].strip()
     else:
         name_part = s
-    name_clean = smart_title_case_name(name_part)
+    name_clean = smart_title_case_name(name_part).replace(", A. K. A. ", ", a.k.a. ")
     parts_html = [escape_preserving_tags(name_clean)]
     if dates_str:
         parts_html.append(f' <span class="life-dates">({html.escape(dates_str)})</span>')

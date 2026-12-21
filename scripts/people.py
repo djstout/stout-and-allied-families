@@ -251,7 +251,17 @@ def parse_card(fname, chunk, page):
             elif label == "Married at":
                 p.married_at.append(val)
 
-    for box in re.findall(r'<div class="children-box">(.*?)</div>', chunk, re.S):
+    # children lists and lone "Child:" lines, in the order the card prints them
+    for box, single in re.findall(r'<div class="children-box">(.*?)</div>|<p class="single-child"><span class="field-label">Child:</span>(.*?)</p>',
+                                  chunk, re.S):
+        if single:
+            code = re.search(r'<a class="tree-link"[^>]*>([^<]*?)\s*→?</a>|<span class="child-ref-plain">([^<]*)</span>', single)
+            t = text(re.sub(r'<span class="child-ref-(?:wrap|plain)">.*?</span>(?:</span>)?', '', single, flags=re.S))
+            st = re.search(r'\((died young|died in infancy|unmarried|killed in action)\)', t)
+            p.children.append(Child(re.sub(r'\s*\((?:died young|died in infancy|unmarried|killed in action)\)', '', t),
+                                    (code.group(1) or code.group(2) or "").replace("→", "").strip() if code else "",
+                                    st.group(1) if st else ""))
+            continue
         for cls, li in re.findall(r'<li class="([^"]*)">(.*?)</li>', box, re.S):
             if cls == "child-item":
                 nm = re.search(r'<span class="child-name">(.*?)</span>', li, re.S)
@@ -263,9 +273,4 @@ def parse_card(fname, chunk, page):
             elif cls.startswith("child-spouse-item") and p.children:
                 role = "w" if "spouse-wife" in cls else "h" if "spouse-husband" in cls else ""
                 p.children[-1].marriages.append((role, re.sub(r'^Married\s*', '', text(li))))
-    for single in re.findall(r'<p class="single-child"><span class="field-label">Child:</span>(.*?)</p>', own, re.S):
-        t = text(single)
-        st = re.search(r'\((died young|died in infancy|unmarried|killed in action)\)', t)
-        p.children.append(Child(re.sub(r'\s*\((?:died young|died in infancy|unmarried|killed in action)\)', '', t),
-                                "", st.group(1) if st else ""))
     return p
