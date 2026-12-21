@@ -1,33 +1,65 @@
 # Stout & Allied Families — Reader's Edition
 
-A modernized, responsive EPUB3 edition of **Stout and Allied Families** (Volume One, 1951) by **Captain Herald F. Stout, United States Navy**, rebuilt from high-resolution AI OCR for comfortable reading on both **Kindle Colorsoft (KOReader)** and **mobile phones (Apple Books / KOReader / Moon+ / ReadEra)**.
+An EPUB3 edition of **Stout and Allied Families**, Volume One (1951), by Captain Herald F. Stout, United States
+Navy. It's rebuilt from an AI OCR of the scanned book so it reads comfortably on a phone or an e-reader (Kindle
+Colorsoft with KOReader, Apple Books, Moon+ Reader, ReadEra).
 
-## Features
-- **Interactive Family Tree:** Tap any `↑ Parent` or `Child →` generation code inside a person card to walk up and down the lineage.
-- **Clickable Table of Contents & Indexes:** In-book Contents page, KOReader/EPUB3 TOC drawer, A–Z jump bars, and 16,400+ live clickable index links mapped directly to original printed pages `p. 1`–`p. 813`.
-- **Plain-English Entries:** Decodes 1951 genealogy shorthand (`★` → *Born*, `✠` → *Died*, `Δ` → *Buried*, `m w`/`m h` → *Married*, `dy`/`di` → *died young / in infancy*, `(R)` → *Revolutionary War* badge) and converts ALL-CAPS names to Title Case.
-- **Responsive Phone & Kindle Layout:** Table-free reflowable person cards, touch-friendly link spacing, auto-hyphenation, native Day / Sepia / Dark-mode support, and zero hardcoded body font overrides.
-- **Restored Illustrations & Custom Cover:** 20 historical maps, family photographs, and coats of arms bundled offline (with sideways scans rotated right-side-up), plus a custom archival navy-and-gold hardcover.
+The finished book is **`build/Stout and Allied Families.epub`**.
 
-## Project Layout
+## What the edition adds
+
+- **A walkable family tree.** Every person has a card. Tap `↑ Parent` to go up a generation, or a child's code
+  (`E 6-12-712 →`) to go down.
+- **Live indexes.** Both indexes (General and Stout) have an A–Z bar, and each of their 16,451 page numbers jumps
+  to that page of the original book. Each original page is marked `orig. p. 123` in the text.
+- **Plain English.** The book's shorthand is written out: `★` Born, `✠` Died, `Δ` Buried, `m w` / `m h` Married,
+  `dy` died young, `di` died in infancy, `(R)` Revolutionary War. ALL-CAPS names become normal headings.
+- **Phone-friendly layout.** No wide tables, comfortable tap targets, and the reader's own font, day, sepia and dark
+  modes are respected.
+- **The illustrations** — 20 maps, photographs and coats of arms, upright, with captions — and a new cover.
+
+## What's in the folder
+
 ```
 Stout & Allied Families/
-├── README.md
-├── source/
-│   ├── stoutalliedfamil00stou.md   # Raw AI OCR source
-│   ├── cover.jpg                   # Custom archival navy & gold cover
-│   └── images/                     # 20 restored upright maps, photos & arms
+├── README.md                     this file
+├── original/                     the book as received — never edited
+│   ├── Stout and Allied Families, Vol. 1 (1951) - scan.pdf   the scanned book, 932 pages
+│   └── Stout and Allied Families, Vol. 1 (1951) - OCR.md     the AI OCR of that scan, as it came out
+├── artwork/
+│   ├── cover.jpg                 the edition's cover
+│   └── illustrations/            the 20 illustrations, named by book page (p503-…, p552-…)
 ├── scripts/
-│   └── build_epub.py               # Zero-dependency Python 3 EPUB3 builder
+│   ├── build_epub.py             turns the OCR into the EPUB
+│   └── check_epub.py             checks the EPUB and counts known problems
+├── docs/
+│   ├── how-the-build-works.md    the build, step by step, and how to change it
+│   ├── the-books-notation.md     generation codes, symbols and page numbering
+│   ├── checking-the-book.md      how to check a build, and the numbers to expect
+│   └── known-issues.md           what's still imperfect, and why
 └── build/
     └── Stout and Allied Families.epub
 ```
 
+All the corrections live in `scripts/build_epub.py`. The files in `original/` stay exactly as they came, so the
+edition can always be rebuilt from scratch and every change to the text can be traced.
+
 ## Building
-Requires only Python 3 (standard library):
+
+Python 3 (tested with 3.15), nothing to install:
 
 ```sh
-python3 scripts/build_epub.py
+python3 scripts/build_epub.py     # about a second; writes build/Stout and Allied Families.epub
+python3 scripts/check_epub.py     # should report 0 XML errors and 0 broken links
 ```
 
-The compiled EPUB3 is written to `build/Stout and Allied Families.epub`.
+## History
+
+The folder is a git repository. The first commit is the edition as it was before the December 2026 clean-up.
+The scanned PDF is listed in `.gitignore` because it's 60 MB and never changes, so keep a copy of it somewhere
+else too.
+
+## Copyright
+
+The book was published in 1951. A US book from 1951 is in the public domain only if its copyright wasn't renewed
+(renewals were due in 1978–79). Check the renewal records before sharing this edition beyond the family.

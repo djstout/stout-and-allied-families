@@ -1,0 +1,80 @@
+# How the build works
+
+`scripts/build_epub.py` reads `original/Stout and Allied Families, Vol. 1 (1951) - OCR.md` and the files in
+`artwork/`, and writes `build/Stout and Allied Families.epub`. It uses only the Python standard library and runs in
+about a second. It never modifies its inputs.
+
+The notation it decodes is described in [the-books-notation.md](the-books-notation.md).
+
+## The steps
+
+1. **Images → placeholders.** Each of the 52 `<img>` tags becomes `__IMG_00__` … `__IMG_51__`, numbered in
+   order. The build stops if there aren't exactly 52, because the numbering would shift. `ILLUSTRATIONS` at the top
+   of the script lists the 20 kept, with their caption and file. The others are removed.
+
+2. **Targeted corrections.** A short list of fixes for specific OCR mistakes: drop-cap words the OCR split ("HIS
+   BOOK" → "This book"), the dedication, a few garbled dates, and chapter title pages. Search for
+   `Drop caps & targeted OCR corrections`.
+
+3. **Pages → chapters.** The text is split at the `<!-- Page N -->` markers. `chapter_specs` maps PDF pages to the
+   31 chapter files, and gives each one a mode:
+   - `prose`: the introductory chapters. Paragraphs and tables stay much as printed.
+   - `genealogy`: the family chapters, rendered as person cards.
+   - `index`: the two indexes, rendered as entries with page links.
+
+4. **Line clean-up** (`preprocess_chapter_lines`), for each chapter:
+   - Running page headers are dropped (`RUNNING_HEADER_PATTERNS`).
+   - Lines the OCR broke mid-sentence are joined back up. `is_structural_line` decides which lines must stay on
+     their own: codes, headings, marriages, child lines, and so on.
+   - Every way the OCR wrote a person's code (`E 2-3`, `## E 2-4 #E 1`, a one-row table, and others) becomes one
+     `__ENTRY_HDR__|code|parent` marker.
+   - Marriage marks are joined to their spouses, in order (`m` / `m` / `w A` / `w B` → `m w A`, `m w B`). A spouse
+     line with no `m` before it is treated as a marriage too.
+   - Each original page gets a `__ORIG_PAGE__|n` marker, which becomes the `orig. p. n` anchor.
+
+5. **Anchors.** Before rendering anything, every code in every chapter is registered in `gen_id_href`. This
+   includes entries hidden inside tables (`split_entry_table`), so a link from any chapter can reach any person.
+   If a code appears twice, the first one wins.
+
+6. **Rendering** (`render_chapter`). In genealogy chapters:
+   - Each `__ENTRY_HDR__` opens a **person card**: code badge, `↑ Parent` link, then the name heading. If the book
+     prints a code twice (a small box, then the heading), the second replaces the empty card the first opened.
+   - `m …` lines become **Married:** lines (`format_marriage_and_maybe_bio`).
+   - Children come from tables (`render_children_card`) or from lines of their own (`CHILD_LINE_PAT`). Runs of them
+     are gathered into one **Children** list. A child's code becomes a link if that child has an entry. A code the
+     OCR cut short (`E 4-52-`) is shown but not linked, so it can't point at the wrong person.
+   - A table holding whole entries (code row, NAME row, marriages, notes, children) is split back into entries by
+     `split_entry_table`.
+   - Other lines become paragraphs, with the symbols written out (`format_bio_paragraph`).
+
+   In the indexes (`render_index_table`), the OCR'd table columns are read top to bottom, as printed. A cell holding
+   only page numbers is joined to the name beside it or above it. Then every page number becomes a link to its
+   `orig. p.` anchor (`linkify_page_numbers`). A page with no anchor of its own (a full-page illustration) links to
+   the next page that has one.
+
+7. **Packaging.** The cover, title page, contents, the symbol guide, the stylesheet, `nav.xhtml`, `toc.ncx` and
+   `content.opf` are generated, and everything is zipped with `mimetype` first and uncompressed, as EPUB requires.
+
+## Making changes
+
+Always rebuild and run the checker afterwards (see [checking-the-book.md](checking-the-book.md)):
+
+```sh
+python3 scripts/build_epub.py && python3 scripts/check_epub.py
+```
+
+**Fix an OCR mistake in the text.** Add a `raw = raw.replace("wrong", "right")` line to the targeted corrections
+in step 2. Make the "wrong" text long enough to be unique. Don't edit the file in `original/`.
+
+**Fix a mistake that happens in many places.** Find the rule responsible in the steps above, and change the rule
+rather than adding dozens of one-off replacements. Then compare the full text before and after (see the checking
+doc) to make sure nothing else changed.
+
+**Change or add an illustration.**
+1. Put the image in `artwork/illustrations/`, named `p<printed page>-<short-description>.jpg`.
+2. Edit its entry in `ILLUSTRATIONS`. The number is the image's position among the OCR's 52 `<img>` tags.
+
+**Move a chapter boundary or rename a chapter.** Edit `chapter_specs`. The page lists are PDF page numbers.
+
+**Change the look.** The stylesheet is generated inside the script; search for `Responsive Stylesheet`. Keep fonts
+unset on `body`, so the reader's font choice wins, and test both light and dark modes.
