@@ -109,7 +109,7 @@ next release. [`docs/proofreading.md`](docs/proofreading.md) explains how they'r
 
 ## Building it yourself
 
-Everything is built from the two files in `original/`, which are never edited. All corrections live in the
+Everything is built from the ScanRead.AI OCR file in `original/`, which is never edited. All corrections live in the
 scripts, so every change to the text can be traced.
 
 You'll need Python 3 (tested with 3.15). The EPUB and GEDCOM need nothing else. The PDF needs
@@ -124,15 +124,14 @@ python3 scripts/find_ocr_errors.py  # the proofreading worklist
 epubcheck "build/Stout & Allied Families.epub"   # the official validator (brew install epubcheck)
 ```
 
-The scanned PDF isn't in git (60 MB). Download it from
-[release 1.0](https://github.com/djstout/stout-and-allied-families/releases/tag/v1.0) or the
-[Internet Archive](https://archive.org/details/stoutalliedfamil00stou), and save it in `original/` as
-`Stout & Allied Families, Vol. 1 (1951) - scan.pdf`. Only proofreading needs it.
+The scanned PDF (`original/Stout & Allied Families, Vol. 1 (1951) - scan.pdf`) and the Internet Archive's automatic
+EPUB (`original/Stout & Allied Families, Vol. 1 (1951) - Internet Archive.epub`) are kept alongside the OCR text in
+`original/` for reference and proofreading.
 
 ### What's where
 
 ```
-original/        the scan, and the ScanRead.AI OCR text, exactly as received
+original/        the scan PDF, the Internet Archive EPUB, and the ScanRead.AI OCR text, as received
 artwork/         the cover and the 20 illustrations, named by book page (p552-…)
 scripts/
   build_epub.py      turns the OCR into the EPUB: every correction is here
