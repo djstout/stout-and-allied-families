@@ -8,8 +8,10 @@ The finished book is **`build/Stout and Allied Families.epub`**.
 
 ## What the edition adds
 
-- **A walkable family tree.** Every person has a card. Tap `↑ Parent` to go up a generation, or a child's code
-  (`E 6-12-712 →`) to go down.
+- **A walkable family tree.** Every person has a card. Tap `↑ Parent` to go up a generation, a child's code
+  (`E 6-12-712 →`) to go down, or any name in the card's **Line:** to jump to that ancestor.
+- **An Index of People.** About 12,000 names, A to Z: everyone with a card, every child listed, and every spouse,
+  each linking straight to the right card.
 - **Live indexes.** Both indexes (General and Stout) have an A–Z bar, and each of their 16,451 page numbers jumps
   to that page of the original book. Each original page is marked `orig. p. 123` in the text.
 - **Plain English.** The book's shorthand is written out: `★` Born, `✠` Died, `Δ` Buried, `m w` / `m h` Married,
@@ -31,11 +33,18 @@ Stout & Allied Families/
 │   └── illustrations/            the 20 illustrations, named by book page (p503-…, p552-…)
 ├── scripts/
 │   ├── build_epub.py             turns the OCR into the EPUB
-│   └── check_epub.py             checks the EPUB and counts known problems
+│   ├── people.py                 reads the person cards back out as records
+│   ├── reader_aids.py            ancestry lines and the Index of People
+│   ├── check_epub.py             checks the EPUB and counts known problems
+│   └── find_ocr_errors.py        writes the proofreading worklist
+├── proofreading/
+│   ├── worklist.md               likely OCR errors to check against the scan
+│   └── book-errors.md            mistakes in the book itself (kept as printed)
 ├── docs/
 │   ├── how-the-build-works.md    the build, step by step, and how to change it
 │   ├── the-books-notation.md     generation codes, symbols and page numbering
 │   ├── checking-the-book.md      how to check a build, and the numbers to expect
+│   ├── proofreading.md           checking the OCR against the scan, and recording fixes
 │   └── known-issues.md           what's still imperfect, and why
 └── build/
     └── Stout and Allied Families.epub

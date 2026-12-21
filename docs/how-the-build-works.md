@@ -6,7 +6,20 @@ about a second. It never modifies its inputs.
 
 The notation it decodes is described in [the-books-notation.md](the-books-notation.md).
 
+## The files
+
+| File | What it does |
+|---|---|
+| `scripts/build_epub.py` | the build: OCR text in, EPUB out |
+| `scripts/people.py` | reads the person cards back out of the rendered chapters, as records |
+| `scripts/reader_aids.py` | names for headless cards, ancestry lines, the Index of People (called by the build) |
+| `scripts/check_epub.py` | checks a built EPUB (see [checking-the-book.md](checking-the-book.md)) |
+| `scripts/find_ocr_errors.py` | the proofreading worklist (see [proofreading.md](proofreading.md)) |
+
 ## The steps
+
+0. **Proofreading corrections.** Each entry in `PROOFREADING` replaces one exact piece of OCR text with what the
+   scan says. Then lines the OCR repeated (identical to the line before) are dropped.
 
 1. **Images → placeholders.** Each of the 52 `<img>` tags becomes `__IMG_00__` … `__IMG_51__`, numbered in
    order. The build stops if there aren't exactly 52, because the numbering would shift. `ILLUSTRATIONS` at the top
@@ -32,6 +45,11 @@ The notation it decodes is described in [the-books-notation.md](the-books-notati
      line with no `m` before it is treated as a marriage too.
    - Each original page gets a `__ORIG_PAGE__|n` marker, which becomes the `orig. p. n` anchor.
 
+   - **Entry or child code?** (`mark_child_codes`) A code with no `#parent` and no name after it is usually a
+     child's code from a children table the OCR broke into lines. It's marked `__CHILDCODE__` and joins the child
+     named on the line before. The exception is a code of the same generation as the card it's in: that's the next
+     entry, whose heading the OCR dropped. Its parent is then worked out from the code (E 5-62-33 → E 4-62-3).
+
 5. **Anchors.** Before rendering anything, every code in every chapter is registered in `gen_id_href`. This
    includes entries hidden inside tables (`split_entry_table`), so a link from any chapter can reach any person.
    If a code appears twice, the first one wins.
@@ -52,7 +70,16 @@ The notation it decodes is described in [the-books-notation.md](the-books-notati
    `orig. p.` anchor (`linkify_page_numbers`). A page with no anchor of its own (a full-page illustration) links to
    the next page that has one.
 
-7. **Packaging.** The cover, title page, contents, the symbol guide, the stylesheet, `nav.xhtml`, `toc.ncx` and
+7. **Reader aids** (`reader_aids.py`). The rendered chapters are read back into person records (`people.py`), then:
+   - a card with no heading is named from its parent's list of children;
+   - each card gets a **Line:** of its ancestors, each one a link;
+   - the **Index of People** is generated: everyone with a card, every child in a list, and every spouse. It's
+     split into files of about 800 entries, so e-readers stay quick.
+
+   The book's `w` (wife) and `h` (husband) are kept as `spouse-wife` / `spouse-husband` classes in the HTML. Readers
+   don't show them, but the records, and the GEDCOM export, use them.
+
+8. **Packaging.** The cover, title page, contents, the symbol guide, the stylesheet, `nav.xhtml`, `toc.ncx` and
    `content.opf` are generated, and everything is zipped with `mimetype` first and uncompressed, as EPUB requires.
 
 ## Making changes

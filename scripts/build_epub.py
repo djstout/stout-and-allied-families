@@ -16,6 +16,10 @@ import uuid
 import zipfile
 from pathlib import Path
 from html.parser import HTMLParser
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # the sibling modules, however the script is run
+from reader_aids import add_reader_aids, people_index_files
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_MD = ROOT / "original" / "Stout and Allied Families, Vol. 1 (1951) - OCR.md"
@@ -48,6 +52,17 @@ ILLUSTRATIONS = {
     44: ('Historic Stout Homestead', "p767-historic-stout-homestead.jpg"),
 }
 KEEP_IDS = {k: caption for k, (caption, _) in ILLUSTRATIONS.items()}
+
+# Corrections confirmed against the scan (see docs/proofreading.md): (PDF page, OCR text, what the scan says).
+# Each OCR text must appear exactly once in the OCR file, or the build stops.
+PROOFREADING = [
+    (38, "E 2-4.5 #E 1\n\nm 2/2/1675 h John Pike", "E 2-4.5 #E 1\n\nSARAH STOUT 1656—\n\nm 2/2/1675 h John Pike"),
+    (58, "James 1758—1815</td><td style='text-align: center; word-wrap: break-word;'>E 5-32-1</td>", "James 1758—1815</td><td style='text-align: center; word-wrap: break-word;'>E 5-32-11</td>"),
+    (58, "Catrena 1768—</td><td style='text-align: center; word-wrap: break-word;'>E 5-32-11.</td>", "Catrena 1768—</td><td style='text-align: center; word-wrap: break-word;'>E 5-32-11.5</td>"),
+    (121, "E 5-62-33\n\nm    w Sarah Shreve", "E 5-62-33 #E 4-62-3\n\nTIMOTHY STOUT —1831 (R)\n\nm    w Sarah Shreve"),
+    (121, "John Reed Ives 1976 E 6-62-333.5\n\n", ""),     # not in the scan: invented by the OCR
+    (511, "PERIE L. STOCKY 1011", "PERIE E. STOUT 1911—"),
+]
 
 PAGE_OFFSET = 34  # Verified constant offset: scan_page = orig_book_page + 34
 
@@ -192,10 +207,14 @@ def format_person_heading(raw_line):
     s = raw_line.strip()
     has_rev = bool(re.search(r'\(R\)', s))
     s = re.sub(r'\s*\(R\)\s*', ' ', s).strip()
-    m_dt = re.search(r'\s+((?:ca\.?\s*|p|a)?\d{3,4}[.\d]?\s*[—–-]\s*(?:(?:p|a)?\d{3,4}|dy|di)?|[—–-]\s*(?:p|a)?\d{4})\s*$', s)
+    # "1747—1837", "1805---", "1812?—", "1798—1841.", "ca1712—", "—1729", or a lone "1876"
+    m_dt = re.search(r'\s+((?:ca\.?\s*|p|a)?\d{3,4}\??[.\d]?\s*(?:[—–-]+\s*(?:(?:p|a)?\d{3,4}\??|dy|di)?)?|[—–-]+\s*(?:p|a)?\d{4}\??)\.?\s*$', s)
     dates_str = ""
     if m_dt:
-        dates_str = normalize_dates(m_dt.group(1).strip())
+        raw_dates = re.sub(r'[—–-]+', '—', m_dt.group(1).strip())
+        if re.fullmatch(r'(?:ca\.?\s*|p|a)?\d{4}\??', raw_dates):
+            raw_dates += "—"          # a lone year is a birth year whose dash the OCR lost
+        dates_str = normalize_dates(raw_dates).replace("?—", "?–")
         name_part = s[:m_dt.start()].strip()
     else:
         name_part = s
@@ -224,6 +243,12 @@ def format_bio_paragraph(s):
     return f'<p class="bio">{s}</p>'
 
 
+def spouse_item_class(shorthand):
+    """'child-spouse-item', plus spouse-wife / spouse-husband from the book's w / h, for the GEDCOM export."""
+    m = re.match(r'^(?:m\.?(?:\s+[^\swh][^\s]*)?\s+)?(w|h)\b', shorthand.strip())
+    return "child-spouse-item" + ({"w": " spouse-wife", "h": " spouse-husband"}[m.group(1)] if m else "")
+
+
 def format_marriage_and_maybe_bio(s):
     s = normalize_dates(s.strip())
     bio_rest = ""
@@ -242,10 +267,12 @@ def format_marriage_and_maybe_bio(s):
             body = f"{date_part}, {rest}" if rest else date_part
         else:
             body = rest
+        # keep the book's w (wife) / h (husband) as a class, for the GEDCOM export: readers don't show it
+        cls = {"w": "marriage spouse-wife", "h": "marriage spouse-husband"}.get(m_mar.group(2) or "", "marriage")
         if body:
-            mar_html = f'<p class="marriage"><span class="field-label">Married:</span> {escape_preserving_tags(body)}</p>'
+            mar_html = f'<p class="{cls}"><span class="field-label">Married:</span> {escape_preserving_tags(body)}</p>'
         else:   # the source gives no spouse here (often an OCR column split: the names are nearby)
-            mar_html = '<p class="marriage"><span class="field-label">Married</span></p>'
+            mar_html = f'<p class="{cls}"><span class="field-label">Married</span></p>'
     else:
         mar_html = f'<p class="marriage">{escape_preserving_tags(s)}</p>'
 
@@ -362,6 +389,68 @@ def split_entry_table(tbl_html):
     return [x for x in out if x]
 
 
+def gen_number(code):
+    m = re.match(r'^[A-Z]\s*(\d+)', code.strip())
+    return int(m.group(1)) if m else None
+
+
+def mark_child_codes(lines):
+    """A real entry starts with a code and then a #parent reference or the person's name. A code with neither is a
+    child's code from a children table the OCR broke into separate lines (name, code, name, code, …): mark it
+    __CHILDCODE__ so it goes into the Children list instead of opening an empty card."""
+    def next_item(i):
+        j = i + 1
+        while j < len(lines) and (not lines[j] or lines[j].startswith("__ORIG_PAGE__")):
+            j += 1
+        return j, (lines[j] if j < len(lines) else "")
+
+    def is_name(x):
+        return bool(x and (
+            (re.match(r'^#{1,3}\s', x) and not PARENT_REF_PAT.match(x))
+            or re.match(r'^[A-Z][A-Z.\s“”"\'()-]{2,}(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)*(?:\(R\))?\s*$', x)
+            or (x.startswith("<table") and split_entry_table(x))))
+
+    def implied_parent(gid):
+        """In generations 2-7 the parent's code is the child's minus its last digit: E 5-62-33 -> E 4-62-3."""
+        m = re.match(r'^([A-Z])\s*(\d+)-([\d-]+)$', gid.strip())
+        if not m or not 2 <= int(m.group(2)) <= 7:
+            return ""
+        rest = m.group(3)[:-1].rstrip("-")
+        return f"{m.group(1)} {int(m.group(2)) - 1}" + (f"-{rest}" if rest else "")
+
+    out, skip = [], set()
+    card_gen = None          # generation of the card we're in
+    for i, s in enumerate(lines):
+        if i in skip:
+            continue
+        if s.startswith("__ENTRY_HDR__|"):
+            _, gid, pref = s.split("|", 2)
+            g = gen_number(gid)
+            if not pref and card_gen and g and g <= card_gen:
+                # same generation as the card we're in (or older): the next entry, whose heading and #parent the
+                # OCR dropped, not a child of this one
+                out.append(f"__ENTRY_HDR__|{gid}|{implied_parent(gid)}")
+                card_gen = g
+                continue
+            if not pref:
+                j, nxt = next_item(i)
+                if nxt.startswith("__ENTRY_HDR__|"):
+                    _, gid2, pref2 = nxt.split("|", 2)
+                    k, after = next_item(j)
+                    # "H 7-13-1122.5" / "H 6-13-112" / NAME: the second code is the parent (its "#" was lost)
+                    if not pref2 and gen_number(gid2) and gen_number(gid) == gen_number(gid2) + 1 and is_name(after):
+                        out.append(f"__ENTRY_HDR__|{gid}|{gid2}")
+                        skip.add(j)
+                        card_gen = gen_number(gid)
+                        continue
+                if not is_name(nxt):
+                    out.append(f"__CHILDCODE__|{gid}")
+                    continue
+            card_gen = g
+        out.append(s)
+    return out
+
+
 def is_structural_line(s, mode):
     if not s:
         return True
@@ -376,7 +465,7 @@ def is_structural_line(s, mode):
             return True
         if re.match(r'^(?:m\.?\b|w\b|h\b|c\.?\s|★|☆|\+|Δ|✠|\d{1,3}\.\s+[A-Z])', s):
             return True
-        if re.match(r'^[A-Z][A-Z.\s“”"\'()-]{2,}(?:[\d—–-]+\s*)*(?:\(R\))?\s*$', s) and len(s) < 75:
+        if re.match(r'^[A-Z][A-Z.\s“”"\'()-]{2,}(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)*(?:\(R\))?\s*$', s) and len(s) < 75:
             return True
     if mode == "prose":
         if re.match(r'^(?:\([a-z]\)|[A-Z]\.\s)', s):
@@ -418,6 +507,11 @@ def join_wrapped_text(prev, curr):
 
 def build():
     raw = RAW_MD.read_text(encoding="utf-8")
+    for pdf_page, wrong, right in PROOFREADING:
+        n = raw.count(wrong)
+        if n != 1:
+            raise SystemExit(f"PROOFREADING (PDF page {pdf_page}): the OCR text appears {n} times, not once: {wrong[:60]!r}")
+        raw = raw.replace(wrong, right)
 
     img_idx = 0
     def img_placeholder(m):
@@ -461,6 +555,17 @@ def build():
     for idx in range(52):
         if idx not in KEEP_IDS:
             raw = raw.replace(f"__IMG_{idx:02d}__", "")
+
+    # The AI OCR sometimes repeats a line ("Abia E 6-62-333.5" twice; the scan prints it once): drop exact repeats
+    deduped, last = [], None
+    for line in raw.split("\n"):
+        st = line.strip()
+        if st and st == last and not st.startswith(("<", "---", "#")):
+            continue
+        deduped.append(line)
+        if st:
+            last = st
+    raw = "\n".join(deduped)
 
     parts = re.split(r'<!-- Page (\d+) -->', raw)
     pages = {int(parts[i]): parts[i+1].strip() for i in range(1, len(parts), 2)}
@@ -662,6 +767,8 @@ def build():
 
     for fname, title, sub, pnums, mode, grp in chapter_specs:
         lines = preprocess_chapter_lines(pnums, mode)
+        if mode == "genealogy":
+            lines = mark_child_codes(lines)
         preprocessed[fname] = lines
         used_xml_ids[fname] = set()
         if mode == "genealogy":
@@ -758,7 +865,7 @@ def build():
                                       lambda m: f"Married {m.group(1)}, " if m.group(1) else "Married ",
                                       normalize_dates(txt))
                     sp_clean = re.sub(r'\s*\+\s*', ' — at ', sp_clean)
-                    items_html.append(f'  <li class="child-spouse-item">{escape_preserving_tags(sp_clean)}</li>')
+                    items_html.append(f'  <li class="{spouse_item_class(txt)}">{escape_preserving_tags(sp_clean)}</li>')
                 elif re.match(r'^[ct]\.?\s+[A-Z]', txt) and len(txt) < 60:   # "c. Oliver Perry": a lone child
                     has_real_child = True
                     nm = normalize_dates(re.sub(r'^[ct]\.?\s+', '', txt))
@@ -782,7 +889,7 @@ def build():
                         mar += " — at " + c.lstrip("+ ").strip()
                     else:
                         extra += f' <span class="child-status">({html.escape(normalize_dates(c))})</span>'
-                items_html.append(f'  <li class="child-spouse-item">{escape_preserving_tags(mar)}{extra}</li>')
+                items_html.append(f'  <li class="{spouse_item_class(non_empty[1])}">{escape_preserving_tags(mar)}{extra}</li>')
                 continue
 
             last = non_empty[-1]
@@ -815,7 +922,7 @@ def build():
                 if right:
                     lnk = resolve_tree_link(right, "", " →")
                     ref_html = f' <span class="child-ref-wrap">{lnk}</span>' if lnk else f' <span class="child-status">({html.escape(normalize_dates(right))})</span>'
-                items_html.append(f'  <li class="child-spouse-item">{escape_preserving_tags(sp_clean)}{ref_html}</li>')
+                items_html.append(f'  <li class="{spouse_item_class(left_clean)}">{escape_preserving_tags(sp_clean)}{ref_html}</li>')
                 continue
 
             has_real_child = True
@@ -1015,6 +1122,23 @@ def build():
                 blocks.append(f'<p id="p{bp}" class="orig-page">orig. p. {bp}</p>')
                 continue
 
+            if s.startswith("__CHILDCODE__|"):
+                code = s.split("|", 1)[1]
+                lnk = None if re.search(r'[-.]$', code) else resolve_tree_link(code, "", " →")
+                ref = (f' <span class="child-ref-wrap">{lnk}</span>' if lnk else
+                       f' <span class="child-ref-plain">{html.escape(pretty_id(code))}</span>')
+                name = ""
+                prev = blocks[-1] if blocks else ""
+                m_prev = (re.fullmatch(r'<p class="bio">(.*)</p>', prev, re.S)
+                          or re.fullmatch(r'<p class="single-child"><span class="field-label">Child:</span> (.*)</p>', prev, re.S))
+                if m_prev and "child-ref" not in prev and len(m_prev.group(1)) < 70 \
+                        and re.match(r'^(?:[A-Z][a-z]|son\b|dau|daughter\b|\(?[A-Z]\.)', m_prev.group(1)) \
+                        and not re.search(r'\.\s+[A-Z][a-z]+\s', m_prev.group(1)):
+                    name = m_prev.group(1)
+                    blocks.pop()
+                blocks.append(f'__CHILD__  <li class="child-item"><span class="child-name">{name}</span>{ref}</li>')
+                continue
+
             if s.startswith("__ENTRY_HDR__|"):
                 _, gid, pref = s.split("|", 2)
                 cid = canonical_id(gid)
@@ -1131,7 +1255,7 @@ def build():
                 continue
 
             if mode == "genealogy":
-                if re.match(r'^[A-Z][A-Z.\s“”"\'()-]{2,}(?:[\d—–-]+\s*)*(?:\(R\))?\s*$', s) and len(s) < 75 and not s.startswith(("THE ", "ONLY ", "NOTE")):
+                if re.match(r'^[A-Z][A-Z.\s“”"\'()-]{2,}(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)*(?:\(R\))?\s*$', s) and len(s) < 75 and not s.startswith(("THE ", "ONLY ", "NOTE")):
                     blocks.append(format_person_heading(s))
                     close_card_top()
                     continue
@@ -1172,10 +1296,13 @@ def build():
                 tail = run.pop()   # a marriage after the last child belongs to the parent, as before
                 grouped_tail.insert(0, tail)
             if run:
-                items = [b[len("__CHILD__"):] if b.startswith("__CHILD__") else
-                         '  <li class="child-spouse-item">' + re.sub(r'<span class="field-label">Married:</span>\s*', 'Married ',
-                                                                       re.sub(r'^<p class="marriage">|</p>$', '', b)) + '</li>'
-                         for b in run]
+                def as_item(b):
+                    role = re.match(r'<p class="marriage(?: spouse-(wife|husband))?">', b).group(1)
+                    body = re.sub(r'^<p class="[^"]*">|</p>$', '', b)
+                    body = re.sub(r'<span class="field-label">Married:?</span>\s*', 'Married ', body)
+                    cls = "child-spouse-item" + (f" spouse-{role}" if role else "")
+                    return f'  <li class="{cls}">{body}</li>'
+                items = [b[len("__CHILD__"):] if b.startswith("__CHILD__") else as_item(b) for b in run]
                 grouped.append('<div class="children-box">\n<p class="children-label">Children</p>\n<ul class="children-list">\n'
                                + "\n".join(items) + '\n</ul>\n</div>')
             run.clear()
@@ -1183,7 +1310,7 @@ def build():
             grouped_tail = []
             if b.startswith("__CHILD__"):
                 run.append(b)
-            elif run and b.startswith('<p class="marriage">') and b.count('<p') == 1:
+            elif run and b.startswith('<p class="marriage') and b.count('<p') == 1:
                 run.append(b)
             else:
                 flush()
@@ -1277,7 +1404,8 @@ def build():
         ] + [(fn, html.escape(t)) for fn, t, _, _, _, grp in chapter_specs if grp == "Introductory"]),
         ("The English Line (by Generation)", [(fn, html.escape(t)) for fn, t, _, _, _, grp in chapter_specs if grp == "English Line"]),
         ("German &amp; Allied Lines", [(fn, html.escape(t)) for fn, t, _, _, _, grp in chapter_specs if grp == "German & Allied Lines"]),
-        ("Clickable Indexes", [(fn, html.escape(t)) for fn, t, _, _, _, grp in chapter_specs if grp == "Indexes"]),
+        ("Clickable Indexes", [(fn, html.escape(t)) for fn, t, _, _, _, grp in chapter_specs if grp == "Indexes"]
+                              + [("ch32_people_a.xhtml", "Index of People")]),
     ]
     toc_body_parts = [
         '<div class="chapter-header"><h1>Contents</h1><p class="chapter-subtitle">Interactive Reader&#x2019;s Edition</p></div>',
@@ -1346,6 +1474,29 @@ def build():
 
     for fname, title, sub, pnums, mode, _ in chapter_specs:
         chapters.append((fname, title, render_chapter(fname, title, sub, mode, preprocessed[fname]), True))
+
+    # Reader aids (scripts/reader_aids.py): names for headless cards, ancestry lines, the Index of People
+    genealogy = {f: x for f, _, x, _ in chapters if any(f == c[0] and c[4] == "genealogy" for c in chapter_specs)}
+    enriched, people_entries, aids_report = add_reader_aids(genealogy)
+    chapters = [(f, t, enriched.get(f, x), toc) for f, t, x, toc in chapters]
+
+    def plain_page(title, body):
+        return f'''<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>{html.escape(title)}</title>
+  <link rel="stylesheet" type="text/css" href="styles/book.css"/>
+</head>
+<body>
+{body}
+</body>
+</html>'''
+    people_files = people_index_files(people_entries, plain_page)
+    assert people_files[0][0] == "ch32_people_a.xhtml", people_files[0][0]
+    for i, (f, t, x) in enumerate(people_files):
+        chapters.append((f, t, x, i == 0))
 
     # Phone + Kindle Colorsoft Responsive Stylesheet (Day, Sepia, and Dark-mode safe!)
     book_css = '''/* Responsive Kindle Colorsoft + Mobile Phone Stylesheet
@@ -1800,6 +1951,26 @@ div.figure img {
   max-width: 100%;
   height: auto;
 }
+p.ancestry {
+  font-size: 0.82em;
+  opacity: 0.85;
+  text-indent: 0;
+  margin: 0.15em 0 0.5em 0;
+  line-height: 1.5;
+}
+p.ancestry a.tree-link {
+  white-space: nowrap;
+}
+span.people-code {
+  font-size: 0.8em;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+span.people-note {
+  font-size: 0.85em;
+  font-style: italic;
+  opacity: 0.75;
+}
 p.figcaption, p.caption {
   font-size: 0.84em;
   font-style: italic;
@@ -1920,6 +2091,9 @@ p.figcaption, p.caption {
     print(f"  Unique family-tree entry anchors : {len(gen_id_href):,}")
     print(f"  Interactive Parent/Child links   : {tree_link_count:,}")
     print(f"  Interactive Index page links     : {index_link_count:,}")
+    print(f"  Cards named from parent's list   : {aids_report['named_from_parent']:,} ({aids_report['still_unnamed']} still unnamed)")
+    print(f"  Ancestry lines                   : {aids_report['ancestry_lines']:,}")
+    print(f"  Index of People entries          : {len(people_entries):,}")
 
 
 if __name__ == "__main__":

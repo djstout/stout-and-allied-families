@@ -1,40 +1,50 @@
 # Known issues
 
-These are the problems the build doesn't fix, mostly because only the printed page can settle them. To resolve
-one, look up the page in the scan PDF (PDF page = printed page + 34) and add a targeted correction (see
-[how-the-build-works.md](how-the-build-works.md#making-changes)).
+What the edition still gets wrong, and why. Most of it comes from the OCR, and only the printed page can settle
+it. `proofreading/worklist.md` lists every case the build can detect, each with its PDF page. Working through it is
+described in [proofreading.md](proofreading.md).
 
-## 25 people whose two codes disagree
+## Misread names, years and codes
 
-For some people, the small box above the entry gives one code and the heading another. For example, the box says
-E 9-52-065 and the heading says E 8-52-035. Either could be the typo, in the book or in the OCR. The link goes to the
-box's code, so it lands on an empty card directly above the person. List them with
-`python3 scripts/check_epub.py --show empty_cards`.
+The worklist has about 780 items: about 100 missing names, about 160 codes that don't fit the parent's, about 120
+parent codes with no entry, about 230 doubtful index numbers, and others. These are leads, not confirmed errors.
+In a sample of eight checked against the scan, five were OCR errors, one was the book's own mistake, and two
+needed more context. The confirmed ones are fixed in `PROOFREADING` in `scripts/build_epub.py`.
 
-## 145 parent links that go nowhere
+## Names taken from the parent's list
 
-About 6% of the `↑ Parent` codes (145 of 2,390) don't match any entry. Either the parent's heading is garbled in
-the OCR, or the parent is outside this volume. The most-referenced missing ones are E 8-41-214 and E 7-41-2143.
-They're shown as plain text.
+When the OCR dropped a person's heading, the build names the card from the parent's list of children, plus the
+parent's surname, or the husband's for a daughter's line (about 170 cards). The printed heading may give more,
+such as a middle name or a death year. The rest, about 100, still have no name and are in the worklist.
 
-## Child codes the OCR cut short
+## Lines the OCR dropped or invented
 
-Some child codes lost their last digits (`E 4-52-`, `E 4-52-5.`). They're shown as printed but not linked,
-because a guess could link to the wrong person.
+Occasionally the OCR left out a line (Henrietta Stout's marriage to Oscar S. Hurley, p. 217) or invented one ("John
+Reed Ives 1976", p. 87). Nothing can detect these reliably. The index check catches some dropped names, because the
+index says a name is on a page where the text no longer has it.
 
-## Single misreadings
+## Repeated lines
 
-- **"2 Stephen"** (child of John Stout, E 5-12-71, PDF page 87): the "2" is probably a misread "?" (contested) or a
-  stray mark.
-- **Names with OCR noise**, such as "[Ohnathan Stout" for Johnathan, or "Eionah (Helena)".
+The OCR sometimes repeated a line. The build drops a line that exactly repeats the one before it (about 150). In
+the two cases checked against the scan, the book prints the line once. Two consecutive children with the same
+name and dates would also be merged, but that's very unlikely in this book.
 
-## Index accuracy
+## Child codes cut short
 
-The index page numbers come from the OCR of a dense, multi-column index. In a sample of 300 links, the name was on
-the linked page in about 77% of cases. Most of the rest were a "— Henry" continuation entry, where the surname
-isn't repeated on the page, rather than a wrong page. A handful of OCR'd page numbers are simply wrong digits.
+Some child codes lost their last digits (`E 4-52-`). They're shown as printed but not linked, because a guess could
+link to the wrong person.
+
+## People outside this volume
+
+Some `↑ Parent` codes refer to people who aren't in Volume One. Those stay as plain text, and appear in the
+worklist with the misread ones.
+
+## Single misreadings noticed so far
+
+- "2 Stephen" (PDF 87) and "2 Susannah" (PDF 38): the "2" is printed in the book. It may be a mark (possibly "?",
+  contested) rather than OCR noise.
 
 ## Copyright
 
 The book was published in 1951. A US book from that year is public domain only if the copyright wasn't renewed in
-1978–79. Check before sharing the edition outside the family.
+1978–79. Check before sharing the edition beyond the family.

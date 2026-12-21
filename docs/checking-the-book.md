@@ -12,14 +12,14 @@ nowhere. It also counts the known OCR problems the build is meant to fix.
 
 ## Expected numbers
 
-As of the December 2026 clean-up:
+As of December 2026:
 
 ```
 mimetype first and stored : yes
 XML errors                : 0
 broken internal links     : 0
-person cards              : 3465
-family-tree links         : 4630
+person cards              : 2564
+family-tree links         : 19586
 index page links          : 16451
 known problems left:
   married_unknown           : 0
@@ -28,10 +28,10 @@ known problems left:
   flattened_children        : 0
   running_header            : 0
   index_merged              : 0
-  empty_cards               : 25
+  empty_cards               : 0
 ```
 
-The 25 empty cards are explained in [known-issues.md](known-issues.md).
+The family-tree links include the ancestry lines (each card links to every ancestor).
 
 What each problem means:
 
