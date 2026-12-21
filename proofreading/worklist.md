@@ -357,7 +357,7 @@ In generations 2–7 a child's number extends the parent's (E 5-12-7 → E 6-12-
 | 90 | 56 | E 5-25-21 Seymour Stout | Child Frances E 6-31-114.5: should extend the parent's number (E 5-25-21 → E 5-25-21x). |
 | 90 | 56 | E 5-25-21 Seymour Stout | Child Sarah A. E 6-31-114.6: should extend the parent's number (E 5-25-21 → E 5-25-21x). |
 | 90 | 56 | E 5-25-21 Seymour Stout | Child Mary E 6-31-114.7: should extend the parent's number (E 5-25-21 → E 5-25-21x). |
-| 105 | 71 | E 5-53-23 John Stout | Child 1. George E 6-55-251: should extend the parent's number (E 5-53-23 → E 5-53-23x). |
+| 105 | 71 | E 5-53-23 John Stout | Child George E 6-55-251: should extend the parent's number (E 5-53-23 → E 5-53-23x). |
 | 107 | 73 | E 5-55-12 David Stout | Child Johnathan E 6-55-130.5: should extend the parent's number (E 5-55-12 → E 5-55-12x). |
 | 109 | 75 | E 5-55-32 Jesse Stout | Child Abigail E 8-51-003: generation 8 under a generation-5 parent. |
 | 111 | 77 | E 5-55-40.5 Mary Stout | Child Achsah (Arlissa) E 5-55-33: generation 5 under a generation-5 parent. |

@@ -13,6 +13,7 @@ import os
 import re
 import html
 import uuid
+import datetime
 import zipfile
 from pathlib import Path
 from html.parser import HTMLParser
@@ -1066,11 +1067,22 @@ def build():
         cap = KEEP_IDS[idx]
         return f'<div class="figure"><img src="images/img_{idx:02d}.jpg" alt="{html.escape(cap)}"/><p class="figcaption">{html.escape(cap)}</p></div>'
 
+    PART_LABELS = {"Introductory": "Introductory", "English Line": "The English Line",
+                   "German & Allied Lines": "German &amp; Allied Lines", "Indexes": "Indexes"}
+
     def render_chapter(fname, chapter_title, subtitle, mode, reflowed):
         blocks = []
         if chapter_title:
             sub_html = f'<p class="chapter-subtitle">{html.escape(subtitle)}</p>' if subtitle else ''
-            blocks.append(f'<div class="chapter-header"><h1>{html.escape(chapter_title)}</h1>{sub_html}</div>')
+            part = PART_LABELS.get(next((c[5] for c in chapter_specs if c[0] == fname), ""), "")
+            kicker = f'<p class="chapter-kicker">{part}</p>' if part else ''
+            if " — " in chapter_title:          # "Richard Stout of New Jersey — Generation 5": the line above, the part big
+                lead, main = chapter_title.split(" — ", 1)
+                h1 = (f'<h1><span class="title-lead">{html.escape(lead)}</span>'
+                      f'<span class="title-sep"> — </span><span class="title-main">{html.escape(main)}</span></h1>')
+            else:
+                h1 = f'<h1>{html.escape(chapter_title)}</h1>'
+            blocks.append(f'<div class="chapter-header">{kicker}{h1}{sub_html}</div>')
 
         idx_bar_pos = None
         seen_letters = set()
@@ -1119,7 +1131,9 @@ def build():
             if s.startswith("__ORIG_PAGE__|"):
                 close_card_top()
                 bp = s.split("|", 1)[1]
-                blocks.append(f'<p id="p{bp}" class="orig-page">orig. p. {bp}</p>')
+                # a print page break: "go to page" in readers uses the page list built from these (nav.xhtml)
+                blocks.append(f'<p id="p{bp}" class="orig-page" epub:type="pagebreak" role="doc-pagebreak" '
+                              f'aria-label="{bp}">orig. p. {bp} · scan p. {int(bp) + PAGE_OFFSET}</p>')
                 continue
 
             if s.startswith("__CHILDCODE__|"):
@@ -1633,25 +1647,61 @@ ul.toc-list a {
   text-indent: 0;
 }
 
-/* Chapter Headers */
+/* Chapter Openers: a part label, a large title between rules, the subtitle, and a fleuron */
 .chapter-header {
   text-align: center;
-  margin: 0.7em 0 1.3em 0;
-  padding-bottom: 0.6em;
-  border-bottom: 2px solid #1f4b82;
+  margin: 2.2em 0 1.8em 0;
+  page-break-before: always;
   page-break-after: avoid;
 }
+.chapter-header::after {
+  content: "❦";
+  display: block;
+  font-size: 1.3em;
+  line-height: 1;
+  color: #8b6324;
+  margin-top: 0.55em;
+}
+.chapter-kicker {
+  font-size: 0.74em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8b6324;
+  margin: 0 0 0.9em 0;
+  text-indent: 0;
+  text-align: center;
+}
 .chapter-header h1 {
-  font-size: 1.35em;
-  line-height: 1.25;
+  font-size: 1.9em;
+  line-height: 1.2;
   color: #1f4b82;
-  margin: 0 0 0.25em 0;
+  margin: 0 0 0.45em 0;
+  padding: 0.45em 0;
+  border-top: 3px double #8b6324;
+  border-bottom: 3px double #8b6324;
   font-weight: bold;
+  letter-spacing: 0.02em;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+.chapter-header h1 .title-lead {
+  display: block;
+  font-size: 0.5em;
+  font-weight: normal;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.3em;
+}
+.chapter-header h1 .title-sep {
+  display: none;
+}
+.chapter-header h1 .title-main {
+  display: block;
 }
 .chapter-subtitle {
-  font-size: 0.86em;
+  font-size: 0.9em;
   font-style: italic;
-  opacity: 0.75;
+  opacity: 0.8;
   margin: 0;
   text-align: center;
   text-indent: 0;
@@ -1983,6 +2033,11 @@ p.figcaption, p.caption {
 
     toc_entries = [(fname, title) for fname, title, _, in_toc in chapters if in_toc]
     nav_items = "\n".join(f'      <li><a href="{fname}">{html.escape(title)}</a></li>' for fname, title in toc_entries)
+    # every printed page that has a marker of its own, in reading order
+    page_targets = []
+    for f, _, x, _ in chapters:
+        page_targets += [(int(n), f) for n in re.findall(r'<p id="p(\d+)" class="orig-page"', x)]
+    page_list_items = "\n".join(f'      <li><a href="{f}#p{n}">{n}</a></li>' for n, f in page_targets)
     nav_xhtml = f'''<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en">
@@ -1996,6 +2051,12 @@ p.figcaption, p.caption {
     <h1>Contents</h1>
     <ol>
 {nav_items}
+    </ol>
+  </nav>
+  <nav epub:type="page-list" id="page-list" hidden="hidden">
+    <h2>Pages of the 1951 edition</h2>
+    <ol>
+{page_list_items}
     </ol>
   </nav>
 </body>
@@ -2051,7 +2112,22 @@ p.figcaption, p.caption {
     <dc:date>1951</dc:date>
     <dc:publisher>The Eagle Press, Dover, Ohio (Reader&#x2019;s Edition)</dc:publisher>
     <dc:description>Volume One of Stout and Allied Families by Captain Herald F. Stout, United States Navy (1951). Responsive Kindle &amp; Mobile Reader&#x2019;s Edition with decoded plain-English entries, table-free person cards, interactive Parent/Child family-tree links, clickable Table of Contents, linked Index, and restored upright maps and family photographs.</dc:description>
-    <meta property="dcterms:modified">2026-12-20T22:45:00Z</meta>
+    <meta property="dcterms:modified">{datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}</meta>
+    <dc:source>Stout and Allied Families, Volume One. Dover, Ohio: The Eagle Press, 1951. Scan: Internet Archive, stoutalliedfamil00stou (Allen County Public Library Genealogy Center).</dc:source>
+    <meta property="schema:accessMode">textual</meta>
+    <meta property="schema:accessMode">visual</meta>
+    <meta property="schema:accessModeSufficient">textual</meta>
+    <meta property="schema:accessModeSufficient">textual,visual</meta>
+    <meta property="schema:accessibilityFeature">tableOfContents</meta>
+    <meta property="schema:accessibilityFeature">index</meta>
+    <meta property="schema:accessibilityFeature">printPageNumbers</meta>
+    <meta property="schema:accessibilityFeature">pageNavigation</meta>
+    <meta property="schema:accessibilityFeature">structuralNavigation</meta>
+    <meta property="schema:accessibilityFeature">alternativeText</meta>
+    <meta property="schema:accessibilityFeature">readingOrder</meta>
+    <meta property="schema:accessibilityFeature">displayTransformability</meta>
+    <meta property="schema:accessibilityHazard">none</meta>
+    <meta property="schema:accessibilitySummary">Reflowable text that follows the reader's font, size and colour settings. Headings mark every chapter and person; the contents, the book's two indexes and an Index of People link to the text; the printed page numbers of the 1951 edition are marked and listed for "go to page". The 20 illustrations (maps, photographs, coats of arms) have their captions as text alternatives; the maps' details are not described in text.</meta>
     <meta name="cover" content="cover-image"/>
   </metadata>
   <manifest>

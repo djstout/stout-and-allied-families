@@ -46,5 +46,9 @@ worklist with the misread ones.
 
 ## Copyright
 
-The book was published in 1951. A US book from that year is public domain only if the copyright wasn't renewed in
-1978–79. Check before sharing the edition beyond the family.
+Checked 20 Dec 2026: Volume One (1951) has no copyright notice in the scanned front matter (PDF pp. 5–9; Internet
+Archive metadata also notes `No copyright page`), and searches of both the US Copyright Office Public Records System
+(`publicrecords.copyright.gov`) and the Stanford Copyright Renewal Database returned zero original registrations or
+1978–79 renewals for Herald F. Stout's 1951 *Stout and Allied Families*. This indicates the 1951 Volume One is in the
+US public domain (Herald F. Stout's later 1970 second edition and 1972 Volume Two would need separate verification if
+ever incorporated; not formal legal advice).

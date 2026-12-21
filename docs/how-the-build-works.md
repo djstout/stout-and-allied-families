@@ -15,6 +15,7 @@ The notation it decodes is described in [the-books-notation.md](the-books-notati
 | `scripts/reader_aids.py` | names for headless cards, ancestry lines, the Index of People (called by the build) |
 | `scripts/check_epub.py` | checks a built EPUB (see [checking-the-book.md](checking-the-book.md)) |
 | `scripts/find_ocr_errors.py` | the proofreading worklist (see [proofreading.md](proofreading.md)) |
+| `scripts/export_gedcom.py` | the GEDCOM file (see [gedcom.md](gedcom.md)) |
 
 ## The steps
 
@@ -79,7 +80,10 @@ The notation it decodes is described in [the-books-notation.md](the-books-notati
    The book's `w` (wife) and `h` (husband) are kept as `spouse-wife` / `spouse-husband` classes in the HTML. Readers
    don't show them, but the records, and the GEDCOM export, use them.
 
-8. **Packaging.** The cover, title page, contents, the symbol guide, the stylesheet, `nav.xhtml`, `toc.ncx` and
+8. **Packaging.** Each `orig. p.` marker is a print page break (`epub:type="pagebreak"`), and `nav.xhtml` lists
+   them as a page list, so "go to page" in readers uses the 1951 page numbers. The package metadata includes
+   accessibility information (`schema:accessMode`, features, hazards, summary). The cover, title page, contents, the
+   symbol guide, the stylesheet, `nav.xhtml`, `toc.ncx` and
    `content.opf` are generated, and everything is zipped with `mimetype` first and uncompressed, as EPUB requires.
 
 ## Making changes

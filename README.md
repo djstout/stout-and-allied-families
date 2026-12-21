@@ -18,6 +18,10 @@ The finished book is **`build/Stout and Allied Families.epub`**.
   `dy` died young, `di` died in infancy, `(R)` Revolutionary War. ALL-CAPS names become normal headings.
 - **Phone-friendly layout.** No wide tables, comfortable tap targets, and the reader's own font, day, sepia and dark
   modes are respected.
+- **Print page numbers.** "Go to page" in Apple Books and KOReader uses the 1951 page numbers, and each page
+  marker also gives the page of the scan (`orig. p. 24 · scan p. 58`).
+- **A GEDCOM file** for genealogy programs: about 13,000 people and 6,800 families, each citing the book page
+  (see [docs/gedcom.md](docs/gedcom.md)).
 - **The illustrations** — 20 maps, photographs and coats of arms, upright, with captions — and a new cover.
 
 ## What's in the folder
@@ -35,6 +39,7 @@ Stout & Allied Families/
 │   ├── build_epub.py             turns the OCR into the EPUB
 │   ├── people.py                 reads the person cards back out as records
 │   ├── reader_aids.py            ancestry lines and the Index of People
+│   ├── export_gedcom.py          writes the GEDCOM file for genealogy programs
 │   ├── check_epub.py             checks the EPUB and counts known problems
 │   └── find_ocr_errors.py        writes the proofreading worklist
 ├── proofreading/
@@ -45,9 +50,11 @@ Stout & Allied Families/
 │   ├── the-books-notation.md     generation codes, symbols and page numbering
 │   ├── checking-the-book.md      how to check a build, and the numbers to expect
 │   ├── proofreading.md           checking the OCR against the scan, and recording fixes
+│   ├── gedcom.md                 the GEDCOM export
 │   └── known-issues.md           what's still imperfect, and why
 └── build/
-    └── Stout and Allied Families.epub
+    ├── Stout and Allied Families.epub
+    └── Stout and Allied Families.ged
 ```
 
 All the corrections live in `scripts/build_epub.py`. The files in `original/` stay exactly as they came, so the
@@ -60,6 +67,8 @@ Python 3 (tested with 3.15), nothing to install:
 ```sh
 python3 scripts/build_epub.py     # about a second; writes build/Stout and Allied Families.epub
 python3 scripts/check_epub.py     # should report 0 XML errors and 0 broken links
+python3 scripts/export_gedcom.py  # the GEDCOM file
+python3 scripts/find_ocr_errors.py  # the proofreading worklist
 epubcheck "build/Stout and Allied Families.epub"   # the official validator (brew install epubcheck)
 ```
 
@@ -71,5 +80,9 @@ else too.
 
 ## Copyright
 
-The book was published in 1951. A US book from 1951 is in the public domain only if its copyright wasn't renewed
-(renewals were due in 1978–79). Check the renewal records before sharing this edition beyond the family.
+Volume One (1951) was published without a copyright notice. The findings are in
+[docs/known-issues.md](docs/known-issues.md#copyright). The
+1970 second edition and the 1972 Volume Two are separate publications.
+
+The scan comes from the Internet Archive (`stoutalliedfamil00stou`), digitized from the Allen County Public Library
+Genealogy Center's copy.

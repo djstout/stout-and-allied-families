@@ -15,14 +15,21 @@ from dataclasses import dataclass, field
 
 PAGE_OFFSET = 34   # PDF page = printed page + 34
 
-# a place ends at the first full stop that isn't part of an abbreviation ("N. J.", "Del.", "co.")
-ABBREVIATIONS = {
-    "co", "twp", "st", "mt", "ft", "pt", "jr", "sr", "dr", "rev", "capt", "col", "gen", "lt", "sgt", "pvt", "maj",
-    "del", "pa", "va", "md", "ky", "ind", "ill", "mich", "mass", "conn", "tenn", "ga", "ala", "miss", "la", "ark",
-    "mo", "kans", "kan", "neb", "nebr", "wis", "minn", "ia", "okla", "tex", "colo", "cal", "calif", "ore", "wash",
-    "fla", "vt", "nh", "me", "ri", "wyo", "mont", "nev", "ariz", "dak", "w", "n", "s", "e", "c", "o", "ca", "vic",
-    "bpt", "lib", "nr", "near", "ave", "rd", "bros", "co.", "cty", "prov", "dist",
-}
+# A place in the book ends with a state or country ("Hopewell, N. J.", "Harrison co., W. Va.", "Germany")
+STATES = [
+    "N. J.", "N. Y.", "N. C.", "S. C.", "W. Va.", "N. H.", "R. I.", "D. C.", "N. M.", "N. Dak.", "S. Dak.",
+    "Va.", "Pa.", "Del.", "Md.", "Ky.", "Tenn.", "Ohio", "O.", "Ind.", "Ill.", "Mich.", "Wis.", "Iowa", "Ia.", "Mo.",
+    "Kans.", "Kan.", "Kansas", "Neb.", "Nebr.", "Nebraska", "Cal.", "Calif.", "California", "Ore.", "Oregon", "Wash.",
+    "Tex.", "Texas", "Okla.", "Oklahoma", "Colo.", "Colorado", "Utah", "Idaho", "Mont.", "Montana", "Wyo.", "Nev.",
+    "Ariz.", "Arizona", "Minn.", "Minnesota", "Ala.", "Alabama", "Miss.", "Mississippi", "La.", "Louisiana", "Ark.",
+    "Arkansas", "Fla.", "Florida", "Ga.", "Georgia", "Conn.", "Mass.", "Vt.", "Me.", "Maine",
+    "New Jersey", "New York", "North Carolina", "South Carolina", "West Virginia", "Virginia", "Pennsylvania",
+    "Delaware", "Maryland", "Kentucky", "Tennessee", "Indiana", "Illinois", "Michigan", "Wisconsin", "Missouri",
+    "Washington, D. C.", "Long Island", "Staten Island", "New York City", "Philadelphia", "NYC",
+    "England", "Germany", "Holland", "Ireland", "Scotland", "Wales", "France", "Switzerland", "Canada", "Ont.",
+    "Ontario", "Bavaria", "Palatinate",
+]
+STATE_PAT = re.compile(r'(?<![A-Za-z])(?:' + "|".join(re.escape(x) for x in sorted(STATES, key=len, reverse=True)) + r')(?![A-Za-z])')
 MONTHS = r'(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?'
 DATE_PAT = re.compile(rf'^(?:(?:abt\.?|ca\.?|c\.)\s*)?(?:\d{{1,2}}\s+{MONTHS}\s+\d{{4}}|{MONTHS}\s+\d{{4}}|\d{{1,2}}/\d{{1,2}}/\d{{4}}|\d{{4}})')
 
@@ -49,24 +56,37 @@ def years(s):
 
 def split_place(s):
     """'7 April 1770 at Middletown, N. J. Pvt in …' -> ('7 April 1770', 'Middletown, N. J.').
-    The book runs the place straight into the biography, so the place stops at the first real full stop."""
+    The book runs the place straight into the biography, so the place ends at the first state or country it names.
+    Without one, only a short place standing alone counts ("Freehold."); otherwise the place is left out."""
     s = s.strip()
     date = ""
     m = DATE_PAT.match(s)
     if m:
         date = m.group(0)
-        s = re.sub(r'^\s*(?:,|at\b|in\b)?\s*', '', s[m.end():])
-    s = re.sub(r'^(?:at|in)\s+', '', s)
-    out = []
-    for tok in s.split(" "):
-        out.append(tok)
-        if tok.endswith(".") and tok[:-1].strip("(),").lower() not in ABBREVIATIONS and len(tok) > 2:
-            break
-        if len(" ".join(out)) > 70:
+        s = s[m.end():]
+    s = re.sub(r'^[\s,;.]*(?:(?:at|in|near)\s+)?', '', s)
+    st = STATE_PAT.search(s[:90])
+    if st:
+        place = s[:st.end()]
+        # the place starts after the last full stop that ends a sentence, not an abbreviation ("co.", "N.")
+        if re.search(r'\d{4}|\b(?:Removed|Lived|Moved|Settled|Served|Married)\b', place):
             return date, ""
-    place = " ".join(out).rstrip(".;, ")
-    if not re.match(r"^[A-Z]", place) or re.search(r'\d{4}', place):
-        place = ""
+    else:
+        m_alone = re.match(r'^([A-Z][A-Za-z\'’ .,-]{2,40}?)\.?\s*$', s)
+        if not m_alone:
+            return date, ""
+        place = m_alone.group(1)
+    # start after the last sentence before it ("Had family. Miller, Versailles, Ky." -> "Miller, Versailles, Ky.")
+    for m_end in reversed(list(re.finditer(r'(?<=[a-z]{3})\.\s+(?=[A-Z])', place))):
+        place = place[m_end.end():]
+        break
+    if " at " in place:                       # "In service with Co. K, 71st OVI, at Nashville, Tenn."
+        place = place.rsplit(" at ", 1)[1]
+    place = place.strip(" ,;")
+    if re.search(r'\b(?:co|Twp)$', place):
+        place += "."
+    if not re.match(r"^[A-Z]", place) or re.search(r':|\bLib\b|\bp \d', place):
+        return date, ""
     return date, place
 
 
@@ -79,7 +99,8 @@ class Child:
 
     @property
     def given(self):
-        return re.sub(r'\s+(?:(?:c\.|ca\.?)\s*)?\d{4}.*$|\s+[—–-]\s*\d{4}.*$|\s+d\.\s*\d{4}.*$|\s+bpt.*$', '', self.name).strip()
+        name = re.sub(r'^[^A-Za-z(]+', '', self.name)     # a printed mark before the name ("2 Stephen", ") Twin")
+        return re.sub(r'\s+(?:(?:c\.|ca\.?)\s*)?\d{4}.*$|\s+[—–-]\s*\d{4}.*$|\s+d\.\s*\d{4}.*$|\s+bpt.*$', '', name).strip()
 
     @property
     def years(self):
@@ -167,7 +188,7 @@ def read_chapters(chapters):
     for fname, xhtml in chapters.items():
         body = xhtml.split("<body>", 1)[-1]
         # page text, for the index check
-        marks = list(re.finditer(r'<p id="p(\d+)" class="orig-page">', body))
+        marks = list(re.finditer(r'<p id="p(\d+)" class="orig-page"[^>]*>', body))
         for i, m in enumerate(marks):
             end = marks[i + 1].start() if i + 1 < len(marks) else len(body)
             pages[int(m.group(1))] = pages.get(int(m.group(1)), "") + " " + text(body[m.end():end])
