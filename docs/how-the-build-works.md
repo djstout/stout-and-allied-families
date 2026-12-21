@@ -1,6 +1,7 @@
 # How the build works
 
-`scripts/build_epub.py` reads `original/Stout & Allied Families, Vol. 1 (1951) - OCR.md` and the files in
+`scripts/build_epub.py` reads `original/Stout & Allied Families, Vol. 1 (1951) - OCR.md` (the AI OCR of the scan,
+made with ScanRead.AI) and the files in
 `artwork/`, and writes `build/Stout & Allied Families.epub`. It uses only the Python standard library and runs in
 about a second. It never modifies its inputs.
 

@@ -38,9 +38,10 @@ rebuilds the whole book from a scan, so you can read it on a phone and move thro
 | | |
 |---|---|
 | [**PDF**](https://archive.org/download/stoutalliedfamil00stou/stoutalliedfamil00stou.pdf) | The 1951 book as scanned, page by page. Use it to check anything in this edition. |
+| [**EPUB**](https://archive.org/download/stoutalliedfamil00stou/stoutalliedfamil00stou.epub) | The Internet Archive's automatic EPUB of the scan: the raw text, without this edition's corrections, layout or links. |
 
-It comes from the [Internet Archive's copy](https://archive.org/details/stoutalliedfamil00stou). The scan and the
-AI OCR text this edition is built from are also attached to
+Both come from the [Internet Archive's copy](https://archive.org/details/stoutalliedfamil00stou). The scan and the
+AI OCR text this edition is built from (made with ScanRead.AI) are also attached to
 [release 1.0](https://github.com/djstout/stout-and-allied-families/releases/tag/v1.0).
 
 ## What the edition adds
@@ -89,7 +90,7 @@ linked some children to the wrong parents.
 
 ## How accurate is it?
 
-The text comes from an AI reading (OCR) of a 75-year-old scan. Most of it is right, but there are misread dates,
+The text comes from an AI reading (OCR) of a 75-year-old scan, made with ScanRead.AI. Most of it is right, but there are misread dates,
 names and codes. The build fixes what it can, and lists the rest:
 
 - [`proofreading/worklist.md`](proofreading/worklist.md) lists about 780 places a computer check found suspicious:
@@ -131,7 +132,7 @@ The scanned PDF isn't in git (60 MB). Download it from
 ### What's where
 
 ```
-original/        the scan and the OCR text, exactly as received
+original/        the scan, and the ScanRead.AI OCR text, exactly as received
 artwork/         the cover and the 20 illustrations, named by book page (p552-…)
 scripts/
   build_epub.py      turns the OCR into the EPUB: every correction is here

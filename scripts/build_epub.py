@@ -107,6 +107,7 @@ PROOFREADING = [
     (121, "E 5-62-33\n\nm    w Sarah Shreve", "E 5-62-33 #E 4-62-3\n\nTIMOTHY STOUT —1831 (R)\n\nm    w Sarah Shreve"),
     (121, "John Reed Ives 1976 E 6-62-333.5\n\n", ""),     # not in the scan: invented by the OCR
     (511, "PERIE L. STOCKY 1011", "PERIE E. STOUT 1911—"),
+    (63, "ANDRÉW SMITH", "ANDREW SMITH"),
 ]
 
 def jpeg_size(path):
@@ -124,6 +125,13 @@ def jpeg_size(path):
         i += 2 + struct.unpack(">H", data[i + 2:i + 4])[0]
     raise ValueError(f"no JPEG frame header in {path}")
 
+
+# A person's heading in capitals: "JOHN STOUT 1747—1837 (R)", "ANDRÉW SMITH —1794", "(WILLIAM) GASTON STOUT"
+CAPS_NAME = r'^(?!\(R\)\s*$)[A-ZÀ-ÖØ-Þ(][A-ZÀ-ÖØ-Þ.\s“”"\'()-]{2,}(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)*(?:\(R\))?\s*$'
+# ... or in ordinary case, as the later chapters print them: "Chester W. Stout 1903-", "Mary Ellen Stout 1920-".
+# Only taken as a heading right after an entry's code, before the entry has a name.
+TITLE_NAME = (r"^(?:(?:\(?[A-Z][a-zà-ÿ'’]+\)?|[A-Z]\.)\s+){1,5}(?:Mc|Mac|De|Van\s)?[A-Z][a-zà-ÿ'’]+(?:-[A-Z][a-z]+)?"
+              r"(?:,?\s+(?:Jr|Sr)\.?|\s+I{2,3})?\s*(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)+(?:\(R\))?\s*$")
 
 PAGE_OFFSET = 34  # Verified constant offset: scan_page = orig_book_page + 34
 
@@ -468,7 +476,7 @@ def mark_child_codes(lines):
     def is_name(x):
         return bool(x and (
             (re.match(r'^#{1,3}\s', x) and not PARENT_REF_PAT.match(x))
-            or re.match(r'^[A-Z][A-Z.\s“”"\'()-]{2,}(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)*(?:\(R\))?\s*$', x)
+            or re.match(CAPS_NAME, x)
             or (x.startswith("<table") and split_entry_table(x))))
 
     def implied_parent(gid):
@@ -526,7 +534,7 @@ def is_structural_line(s, mode):
             return True
         if re.match(r'^(?:m\.?\b|w\b|h\b|c\.?\s|★|☆|\+|Δ|✠|\d{1,3}\.\s+[A-Z])', s):
             return True
-        if re.match(r'^[A-Z][A-Z.\s“”"\'()-]{2,}(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)*(?:\(R\))?\s*$', s) and len(s) < 75:
+        if re.match(CAPS_NAME, s) and len(s) < 75:
             return True
     if mode == "prose":
         if re.match(r'^(?:\([a-z]\)|[A-Z]\.\s)', s):
@@ -1442,7 +1450,8 @@ def build():
                 continue
 
             if mode == "genealogy":
-                if re.match(r'^[A-Z][A-Z.\s“”"\'()-]{2,}(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)*(?:\(R\))?\s*$', s) and len(s) < 75 and not s.startswith(("THE ", "ONLY ", "NOTE")):
+                if (re.match(CAPS_NAME, s) and len(s) < 75 and not s.startswith(("THE ", "ONLY ", "NOTE"))) \
+                        or (in_card_top and re.match(TITLE_NAME, s) and len(s) < 75):
                     blocks.append(format_person_heading(s))
                     close_card_top()
                     continue
