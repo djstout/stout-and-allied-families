@@ -157,9 +157,13 @@ class Book:
     people: list
     by_code: dict      # canonical code -> Person (the first card with that code)
     pages: dict        # printed page -> plain text of that page in the edition
+    by_file_code: dict = field(default_factory=dict)   # (file, canonical code) -> Person
 
-    def person(self, code):
-        return self.by_code.get(canonical(code))
+    def person(self, code, file=None):
+        cid = canonical(code)
+        if file and (file, cid) in self.by_file_code:
+            return self.by_file_code[(file, cid)]
+        return self.by_code.get(cid)
 
 
 def canonical(code):
@@ -203,10 +207,12 @@ def read_chapters(chapters):
             # the card starts on the page of the last page marker before it (or the first one, early in a chapter)
             page = int(before[-1].group(1)) if before else (int(marks[0].group(1)) if marks else 0)
             people.append(parse_card(fname, chunk, page))
-    by_code = {}
+    by_code, by_file_code = {}, {}
     for p in people:
-        by_code.setdefault(canonical(p.code), p)
-    return Book(people, by_code, pages)
+        cid = canonical(p.code)
+        by_code.setdefault(cid, p)
+        by_file_code.setdefault((p.file, cid), p)
+    return Book(people, by_code, pages, by_file_code)
 
 
 def read_epub(path):

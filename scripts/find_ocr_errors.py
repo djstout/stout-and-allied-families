@@ -87,7 +87,7 @@ def main():
         if b and b > 1951:
             items["Impossible dates"].append((pdf(p.page), f"{p.page}", who, f"Born {b}, after the book was published."))
         # 3. parent links
-        parent = book.person(p.parent) if p.parent else None
+        parent = book.person(p.parent, p.file) if p.parent else None
         if p.parent and not parent:
             items["Parent codes that match no entry"].append((pdf(p.page), f"{p.page}", who, f"Parent {p.parent} has no entry."))
         if parent:
@@ -123,7 +123,7 @@ def main():
                 prev = (c.given, cb)
             if c.code and not re.search(r'[-.]$', c.code):
                 prob = code_problem(c.code, p.code)
-                if prob and not book.person(c.code):
+                if prob and not book.person(c.code, p.file):
                     items["Codes that don't fit the parent's"].append((pdf(p.page), f"{p.page}", who,
                         f"Child {c.given} {c.code}: {prob}."))
 

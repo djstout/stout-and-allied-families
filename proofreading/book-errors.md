@@ -32,6 +32,7 @@ this list stops them being checked again.
 | 653 | 619 | G 7-11-4240.4 Mary Stout | Listed born 1895 under G 6-11-424, but her own entry (p. 655, PDF 689) prints 1894–. |
 | 662 | 628 | G 7-11-5632.5 Mildred Louise Stout | Listed born 1916 under G 6-11-563, but her own entry (p. 660, PDF 694) prints 1917–. |
 | 685 | 651 | G 8-11-476 Willard Stout | Listed born 1918 under G 7-11-4214, but his own entry (p. 676, PDF 710) prints 1919–. |
+| 772 | 738 | K 4-21-2 Charles Stoudt | The book swaps codes `K 4-21-2` and `K 4-21-3` between Charles (1828–) and William Henry (1826–1917) relative to their father's list (`K 3-21`, p. 731, PDF 765). |
 | 772 | 738 | K 4-21-3 William Henry Stoudt | The book swaps codes `K 4-21-2` and `K 4-21-3` between Charles (1828–) and William Henry (1826–1917) relative to their father's list (`K 3-21`, p. 731, PDF 765). |
 | 768 | 734 | K 5-11-21 Charles H. Stoutt | Listed born 1842 under K 4-11-2, but his own entry (p. 742, PDF 776) prints 1841– (★15 June 1841). |
 | 768 | 734 | K 5-11-22.5 Elizabeth Stoutt | Listed born 1845 under K 4-11-2, but her own entry (p. 742, PDF 776) prints 1842–1918. |
@@ -60,3 +61,27 @@ this list stops them being checked again.
 | 552 | 518 | E 6-12-213 Charles Althouse Stout | The book prints `E 6-12-213 #E 5-12-21` in the `B` chapter (his siblings and child use `B`). |
 | 552 | 518 | B 6-21-215 Benjamin Franklin Stout | The book prints `B 6-21-215 #B 5-12-21` (transposed digits; his child is `B 7-12-2151`). |
 | 793 | 759 | K 6-11-2431 Herald Franklin Stout | The book prints `K 6-11-2431 #K 6-11-243` for the author's own entry (his portrait caption on the next page gives `K 7-11-2431`, and his children are `K 8-11-201`–`203`). |
+| 105 | 71 | E 6-54-437 Ely Stout | Spelled "Eli" under E 5-54-43 (p. 72, PDF 106) and "ELY STOUT" in his own entry (p. 134, PDF 168). |
+| 344 | 310 | E 9-41-201.5 Vernona Stout | Spelled "Verona" under E 8-41-218 (p. 310, PDF 344) and "VERNONA STOUT 1909—" in her own entry (p. 426, PDF 460). |
+| 765 | 731 | K 4-21-4 Andrew Stout | Listed as 1834–1871 under K 3-21 (p. 731, PDF 765), but his own entry (p. 738, PDF 772) prints 1831–1871. |
+| 642 | 608 | G 6-55-112 Benneville H. Stout | Listed born 1868 under G 5-55-11 (p. 608, PDF 642), but his own entry (p. 642, PDF 676) prints 1869–1930 (★12 June 1869). |
+| 91 | 57 | E 5-31-21 Benjamin Stout | Printed `#E 4-31-2`; `E 4-31-2` has no separate entry in the 1951 book. |
+| 91 | 57 | E 5-31-21.5 Mary Stout | Printed `#E 4-31-2`; `E 4-31-2` has no separate entry in the 1951 book. |
+| 109 | 75 | E 5-55-32 Jesse Stout | The book prints child Abigail with code `E 8-51-003` (p. 76, PDF 110). |
+| 113 | 79 | E 6-56-16 Jacob B. Stout | The book prints `E 6-56-16 #E 4-56-1` (generation typo for `E 5-56-16`; his children are `E 6-56-161`–`166.5` and reference `#E 5-56-16`). |
+| 148 | 114 | E 6-41-217 David Stout | The book prints child Mary with cross-reference code `E 7-41-2133` (p. 115, PDF 149). |
+| 368 | 334 | E 8-51-152 Charles Wesley Stout | Printed `#E 7-52-2131`; `E 7-52-2131` has no entry in the 1951 book. |
+| 384 | 350 | E 8-54-082 Mace Stout | Printed `#E 7-54-4361`; `E 7-54-4361` has no entry in the 1951 book. |
+| 443 | 409 | E 9-41-045 Ora Moses Stout | The book prints child Donald M. with typo code `E 10141-042` instead of `E 10-41-042`. |
+| 532 | 498 | E 10-62-362 George W. Stout | Printed `#E 9-62-325`; `E 9-62-325` has no entry in the 1951 book. |
+| 545 | 511 | B 3-11 Jacob Stout | Printed `#B 2-2`; `B 2-2` has no separate entry in the 1951 book. |
+| 607 | 573 | G 5-11-21 Abraham Christy Stout | The book prints child Ella with typo code `G 7-11-210.6` (p. 574, PDF 608) instead of `G 6-11-210.6`. |
+| 621 | 587 | G 5-11-57 Peter Stout | The book prints child Williason with period instead of hyphen: `G 6-11.571`. |
+| 639 | 605 | G 5-24-28 James Stoudt | The book prints child Ellen Catherine Elizabeth with typo code `G 6-24-28.25` (p. 606, PDF 640) instead of `G 6-24-282.5`. |
+| 674 | 640 | G 6-24-243 Oliver Stoudt | The book prints child Kate with hyphen instead of period: `G 7-24-2430-5` (p. 641, PDF 675). |
+| 745 | 711 | J 6-13-611 Charles Henry Staudt | The book prints `J 6-13-611 #J 5-14-61` (typo for `J 6-14-611`; his children are `J 7-14-6110.5`–`6113.5` and reference `#J 6-14-611`). |
+| 768 | 734 | K 4-11-2 Christian Stoutt | The book prints child Mary Jane with hyphen instead of period: `K 5-11-23-5`. |
+| 643 | 609 | G 6-55-131 Irwin Stoudt | Spelled "Irvin" under G 5-55-13 (p. 609, PDF 643) and "Irwin Stoudt" in his own entry (p. 643, PDF 677). |
+| 789 | 755 | K 6-21-323 Ira T. Stout | Printed `#K 5-21-32`; the 1951 book skips `K 5-21-3x` and has no entry for `K 5-21-32`. |
+| 789 | 755 | K 6-21-325 Clinton P. Stout | Printed `#K 5-21-32`; the 1951 book skips `K 5-21-3x` and has no entry for `K 5-21-32`. |
+| 789 | 755 | K 6-21-326 Ulysses E. Stout | Printed `#K 5-21-32`; the 1951 book skips `K 5-21-3x` and has no entry for `K 5-21-32`. |

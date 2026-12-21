@@ -51,7 +51,7 @@ def add_reader_aids(chapters):
     for p in book.people:
         if p.name:
             continue
-        parent = book.person(p.parent)
+        parent = book.person(p.parent, p.file)
         entry = next((c for c in (parent.children if parent else []) if canonical(c.code) == canonical(p.code)), None)
         if not (entry and entry.given and re.match(r'^[A-Z]', entry.given)):
             report["still_unnamed"] += 1
@@ -70,11 +70,11 @@ def add_reader_aids(chapters):
 
     # 2. ancestry lines
     for p in book.people:
-        chain, seen, cur = [], {canonical(p.code)}, book.person(p.parent)
+        chain, seen, cur = [], {canonical(p.code)}, book.person(p.parent, p.file)
         while cur and canonical(cur.code) not in seen and len(chain) < 15:
             chain.append(cur)
             seen.add(canonical(cur.code))
-            cur = book.person(cur.parent)
+            cur = book.person(cur.parent, cur.file)
         if len(chain) < 2:     # the parent link alone already says it
             continue
         top_has_more = bool(chain[-1].parent) and not cur
@@ -114,7 +114,7 @@ def add_reader_aids(chapters):
                 add(sp, "", f"{'wife' if role == 'w' else 'husband' if role == 'h' else 'spouse'} of {p.name}", p.href)
         sur = child_surname(p)
         for c in p.children:
-            if c.code and book.person(c.code):
+            if c.code and book.person(c.code, p.file):
                 continue        # has a card of their own, listed above
             given = c.given
             if (canonical(p.code), given.split()[0] if given else "", c.years[0]) in carded:

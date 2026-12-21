@@ -256,6 +256,156 @@ PROOFREADING = [
     (600, '★14 January 1824. Lived Kutztown, Pa.\n\n\n<table border=1 style=\'margin: auto; word-wrap: break-word;\'><tr><td colspan="3">★14 January 1824. Lived Kulztown, Pa.</td></tr>', '<table border=1 style=\'margin: auto; word-wrap: break-word;\'><tr><td colspan="3">★14 January 1824. Lived Kutztown, Pa.</td></tr>'),
     (600, '## Joe! Stoudt 1827-1882\n\n## m 1851 w Eliza Rickenbach\n\nc Cyrus G 5-55-51\n\nIra G 5-55-52\n\nDaniel G 5-55-53\n\nSarah G 5-55-53.5\n\nm\n\nh Frank Rothmel\n\nWalnutown, Pa.\n\nHarriet\n\nG 5-55-53.6', '## Joel Stoudt 1827-1882\n\n## m 1851 w Eliza Rickenbach\n\nc Cyrus G 5-55-51\n\nIra G 5-55-52\n\nDaniel G 5-55-53\n\nSarah G 5-55-53.5\n\nm h Frank Rothmel Walnutown, Pa.\n\nHarriet G 5-55-53.6\n\nm h Amos S. Weidenhammer\n\nRebecca G 5-55-53.7\n\nm h S. W. Kline'),     # OCR misread Joel as Joe! and dropped Harriet's marriage and Rebecca
     (693, '## STOUT AND ALLIED FAMILIES\n\nG 8-11-531\n\n---', '## STOUT AND ALLIED FAMILIES\n\n★8 November 1902.\n\nc Roy Franklin 1931- G 8-11-531\n\nClay Dean 1933- G 8-11-532\n\nDewayne 1934- G 8-11-533\n\nRonald Erwin 1939- G 8-11-534\n\nRose Marie 1936-1940\n\nGwendolyn Sue 1940- G 8-11-534.6\n\nPatricia Kay 1942- G 8-11-534.7\n\nG 7-11-5312 #G 6-11-531\n\n## Harry Lester Stout 1904-\n\nm 4/14/1929 w Mae King\n\n★16 December 1904.\n\nc Willie Lester 1930- G 8-11-537\n\nBobbie Joe 1931- G 8-11-538\n\nImogene 1935- G 8-11-538.5\n\nG 7-11-5313.5 #G 6-11-531\n\n## Edith Adella Stout 1908-\n\nm 4/25/1936 h Paul Gunia\n\n★27 August 1908.\n\nc Charles Franklin 1937-\n\nPauline Ann 1939-\n\nEarl George 1941-\n\nRobert Edward 1944-\n\nG 7-11-5314 #G 6-11-531\n\n## Leonard Franklin Stout 1911-\n\nm 10/30/1944 w Mary Alice Barnett\n\n★28 February 1911.\n\nc Patsy Ann 1947- G 8-11-540.5\n\nG 7-11-5314.5 #G 6-11-531\n\n## Agnes Irene Stout 1915-\n\nm 1/16/1933 h William Thomas Kincannon\n\n---'),     # OCR dropped the entire printed page 659 except one code
+    # Dropped people, spouses, and index digits found via index cross-check
+    (40, 'Mary E 4-11-2.0\n\nWilliam', 'Mary E 4-11-2.6\n\nm h James Grover\n\nWilliam'),
+    (55, "## E 4-21-1\n\n#E 3-21\n\n## JOHN STOUT 1693-\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>New York City</td></tr>", "## E 4-21-1 #E 3-21\n\n## JOHN STOUT 1693—\n\nm 6/24/1714 w Abigail Bill $ ^{36} $ 1695— + Dutch Ref. Church, New York City\n\n<table border=1 style='margin: auto; word-wrap: break-word;'>"),
+    (76, "<tr><td style='text-align: center; word-wrap: break-word;'>m 8/1/1784 w Mary Van Dyke</td><td style='text-align: center; word-wrap: break-word;'></td></tr></table>\n\n## Ann\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>Johnathan 1771—1841</td>", "<tr><td style='text-align: center; word-wrap: break-word;'>m 8/1/1784 w Mary Van Dyke</td><td style='text-align: center; word-wrap: break-word;'>+ Culpepper co., Va.</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Ann</td><td style='text-align: center; word-wrap: break-word;'>E 5-62-62.5</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>m h Ephraim Hart</td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Mary</td><td style='text-align: center; word-wrap: break-word;'>E 5-62-62.6</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>m h Garret Van Dyke</td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Johnathan 1771—1841</td>"),
+    (142, 'm 1811 W. Heich Vannortwick\n\nRichard J. 1855—1883 E 7-32-1612', 'm 1871 w Helen VanNortwick\n\nRichard J. 1855—1883 E 7-32-1612\n\nm 1882 w Laura S. Lenox'),
+    (162, 'Emzey E 7-52-2311.6\n\nm h Phillip Rutherford\n\nNancy E 7-52-2312.5', 'Emzey E 7-52-2311.6\n\nm h Phillip Rutherford\n\nSylvester E 7-52-2312\n\nNancy E 7-52-2312.5'),
+    (169, 'm 3/28/1840 h Morriss H. Hughes\n\n+ Fountain co., Ind.\n\nElijah 1824— E 7-55-1115\n\nPountain 65, Ind.\n\nElijah 1824— E 7-55-1115', 'm 3/28/1840 h Morriss H. Hughs + Fountain co., Ind.\n\nElijah 1824— E 7-55-1115'),
+    (251, 'Anna E 8-51-061.6\n\nAnna E 8-51-061.6\n\nm h George T. Morris\n\nHenrietta\n\nE 8-51-061.7', 'Anna E 8-51-061.6\n\nm h George T. Morris\n\nHenrietta E 8-51-061.7\n\nm h Oscar S. Hurley'),
+    (258, 'Irene 1883— E 8-52-110.3\n\nIrene 1883— E 8-52-110.3\n\nm h Hasley M. Chedister —1936\n\nDorothy 1895—1940\n\nE 8-52-110.4\n\nin Euerſt. Brown', 'Irene 1883— E 8-52-110.3\n\nm h Hasley M. Chedister —1936\n\nDorothy 1895—1940 E 8-52-110.4\n\nm h Everett Brown'),
+    (297, 'm w Sully Williams', 'm w Sally Williams'),
+    (314, '22 June 1922 in Harrison co.\n\nGuy 1874— E 8-64-122\n\nGuy 1874—\n\nE 8-64-122', '✠22 June 1922 in Harrison co.\n\nc. Washington G. 1872— E 8-64-121\n\nGuy 1874— E 8-64-122'),
+    (315, 'Okay Harold 1880—\n\nm 12/23/1906 w Sarah H. Maize 1882—\n\nE 8-64-152', 'Okey Harold 1880— E 8-64-152\n\nm 12/23/1906 w Sarah H. Maize 1882—'),
+    (337, 'c. Amanda 1880— E 9-41-110.5\n\nLewis Wilson 1882— E 9-41-111', 'c. Amanda 1880— E 9-41-110.5\n\nm 8/22/1898 h Arthur Cody Smith\n\nLewis Wilson 1882— E 9-41-111\n\nm 6/18/1913 w Charlotte Hansen'),
+    (363, 'c. Ethel 1882— E 9-41-675.5\n\nStuart Merlin 1893— E 9-41-676', 'c. Ethel 1882— E 9-41-675.5\n\nAngela May 1891—1892\n\nStuart Merlin 1893— E 9-41-676'),
+    (370, "☆Near Phillippi, Barbour co., W. Va. Vallejo, Calif.\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>William Martinez</td><td style='text-align: center; word-wrap: break-word;'>1859—</td><td style='text-align: center; word-wrap: break-word;'>E 9-51-266</td></tr>", "☆Near Phillippi, Barbour co., W. Va. ✠Vallejo, Calif.\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>c. Henson Leonard</td><td style='text-align: center; word-wrap: break-word;'>1857—1914</td><td style='text-align: center; word-wrap: break-word;'>E 9-51-265</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>William Martiney</td><td style='text-align: center; word-wrap: break-word;'>1859—</td><td style='text-align: center; word-wrap: break-word;'>E 9-51-266</td></tr>"),
+    (379, 'c. Angie E 9-52-200.5\n\nHelen E 9-52-200.6', 'c. Angie E 9-52-200.5\n\nm h M. L. Mich\n\nHelen E 9-52-200.6'),
+    (392, 'Lulu E 9-56-100.6\n\nDavid E 9-56-101', 'Lulu E 9-56-100.6\n\nm h ____ Robinson\n\nDavid E 9-56-101'),
+    (437, 'Irene\n\nE 9-64-516.5\n\nGranville A. Farmer E 9-64-517', 'Irene E 9-64-516.5\n\nm h ____ Turner\n\nGranville E 9-64-517'),
+    (457, 'in W Fonda Pedderison\n\nAsel Walter 1919— E 10-41-272\n\nGordon 1921—\n\nW Ruth Henderson E 10-41-273', 'm w Fonda Pedderson\n\nAsel Walter 1919— E 10-41-272\n\nm w Ruth Henderson\n\nGordon 1921— E 10-41-273\n\nm w Donna Crawford (remote cousin)'),
+    (552, '## SOLON LYCURGUS STOUT 1885—\n\n☆15 September 1885 in Easton', '## SOLON LYCURGUS STOUT 1885—\n\nm 10/26/1907 w Amanda Beck\n\n☆15 September 1885 in Easton'),
+    (577, 'Catherine 1811- G 4-32-1.5\n\nPolly G 4-32-1.6', "Catherine 1811- G 4-32-1.5\n\nm h Daniel Reeser 1808-1888 ★Berks co., Pa.\n\nReceived Heidelberg farm in father's will.\n\nPolly G 4-32-1.6"),
+    (645, 'Matilda G 6-61-122.5\n\nRosia M. G 6-61-122.6', 'Matilda G 6-61-122.5\n\nm h John Riegel\n\nRosia M. G 6-61-122.6'),
+    (655, 'm 1/2 1906 w Pearl Solst $ ^{393} $ 1883-', 'm 1/2/1906 w Pearl Solt $ ^{393} $ 1883-'),
+    (711, 'c Marvin Eugene 1942-\n\nG 9-11-481\n\nG 8-11-483 #G 7-11-4215', 'c Marvin Eugene 1942- G 9-11-481\n\nNOTE: Warren Samuel Stout (E 8-11-482) ★1921 ✠1923\n\nG 8-11-483 #G 7-11-4215'),
+    (742, 'c Lillian J 7-11-3140.1\n\nm h Harry W. Ritter Soudertown\n\nSallie J 7-11-3140.3\n\nEllen 1880-p1926 J 7-11-3140.4\n\nAmanda 1882-p1926 J 7-11-3140.5\n\nJ 6-11-341 #J 5-11-34\n\n## Joshua Stout 1854-\n\nc Charles 1877- J 7-11-3411\n\nJoshua J 7-11-3412\n\ndaughter J 7-11-3412.5\n\ndaughter J 7-11-3412.6\n\ndaughter J 7-11-3412.7\n\nWilliam J 7-11-3413\n\nr Kingston. Had daughter, Jeannette.\n\nm h Howard Drasher', 'c Lillian J 7-11-3140.1\n\nm h Willis D. Smith\n\nAnnie J 7-11-3140.2\n\nm h Harry W. Ritter Soudertown\n\nSallie J 7-11-3140.3\n\nm h Jesse W. Slotter\n\nEllen 1880-p1926 J 7-11-3140.4\n\nm h J. E. Frederick\n\nAmanda 1882-p1926 J 7-11-3140.5\n\nm h William W. Weirbach\n\nJ 6-11-341 #J 5-11-34\n\n## Joshua Stout 1854-\n\n★27 April 1854. 1924 Lived in Dorrance, Pa.\n\nc Charles 1877- J 7-11-3411\n\nJoshua J 7-11-3412\n\ndaughter J 7-11-3412.5\n\nm h Forest Eroh\n\ndaughter J 7-11-3412.6\n\nm h Peter Schneer\n\ndaughter J 7-11-3412.7\n\nm h William Stein\n\nWilliam J 7-11-3413\n\nr Kingston. Had daughter, Jeannette.\n\ndaughter J 7-11-3413.5\n\nm h Howard Drasher'),     # OCR dropped 7 marriages and 2 children on p. 708
+    (747, 'Clyde J 7-14-6221\n\nMiriam J 7-14-6222.5', 'Clyde J 7-14-6221\n\nAbner 1893-dy\n\nMiriam J 7-14-6222.5\n\nm h Warren Dech'),
+    (765, 'c Henrietta 1819- K 4-21-0.5\n\nAaron 1821-1891 K 4-21-1\n\nElizabeth 1823-1912 K 4-21-1.5\n\nm 3/30/1848 h Joseph Seyfried\n\nCharles 1828- K 4-21-3', 'c Henrietta 1819- K 4-21-0.5\n\nm h G. Lewis Plattenburger 1809-\n\nAaron 1821-1891 K 4-21-1\n\nElizabeth 1823-1912 K 4-21-1.5\n\nm 3/30/1848 h Joseph Seyfried\n\nAnna Maria 1824- K 4-21-1.6\n\nWilliam Henry 1826-1917 K 4-21-2\n\nCharles 1828- K 4-21-3'),
+    (781, 'm 1925 h Simon Kreider\n\nHenry Stanley 1895- K 6-21-411', 'm 1925 h Simon Kreider\n\nCora Y. 1893-1898\n\nHenry Stanley 1895- K 6-21-411'),
+    (790, '### Clarence G. Stout 1892-\n\nc Ruth K 7-21-4230.5', '### Clarence G. Stout 1892-\n\nm w Bertha Huff\n\n★21 December 1892. r Philippsburg, N.Y.\n\nc Ruth K 7-21-4230.5'),
+    (829, 'c Dorothea Bernice 1920- Q 7-51-4530.5', 'c Dorotha Bernice 1920- Q 7-51-4530.5'),
+    (886, '— Philippine 693', '— Philippine 692'),
+    (919, "<td style='text-align: center; word-wrap: break-word;'>207, 419</td><td style='text-align: center; word-wrap: break-word;'>— (Obediah)</td>", "<td style='text-align: center; word-wrap: break-word;'>307, 419</td><td style='text-align: center; word-wrap: break-word;'>— (Obediah)</td>"),
+    # Dropped bottom footnotes restored from 1951 scan (found via index cross-check)
+    (35, '2. Recorded in First Town Book of Middletown.\n\n---', '1. See Thomas H. Street\'s "Story of Penelope Stout."\n\n2. Recorded in First Town Book of Middletown.\n\n---'),
+    (83, '80. Received 300 acres in Harrison co., (W.) Va. and 154 acres in Hardwick Twp., Sussex co., N. J. jointly\n\n---', '80. Received 300 acres in Harrison co., (W.) Va. and 154 acres in Hardwick Twp., Sussex co., N. J. jointly\n\n81. Mentioned in Uncle David\'s will. N. J. wills, file 2227J.\n\n83. Sister-in-law.\n\n84. Widow of George Griffin; she remarried, thirdly, Jabez Jenkins.\n\n85. Widow of David Leech.\n\n86. Widow of James Jones\n\n87. Widow of John Tilton.\n\n88. "History of Delaware"—Scharf (1888), p 1034.\n\n---'),
+    (145, '? Amassa 1799— E 7-41-2112\n\n---', '? Amassa 1799— E 7-41-2112\n\n156. Dau. Stephen and Annie Hobson.\n\n157. Dau. Thomas and Laura Barnes.\n\n158. Dau. John and Rachel Moon.\n\n159. Remarried Elizabeth Dix and had four more children: Nathan, Washington, Abigail and Zachariah.\n\n---'),
+    (181, 'm 1915 h N...... F. Schmidt\n\n---', 'm 1915 h N...... F. Schmidt\n\n172. Will: Lib. 28, p 503, N. J. wills.\n\n173. Dau. William Randolph and Mary E. (Harris) Hicks. Remarried 31 October 1843, Newton Alexander.\n\n---'),
+    (196, 'm 1824 h William Fox Shamokin, Pa.\n\n---', 'm 1824 h William Fox Shamokin, Pa.\n\n177. Widow of Hiram Cave.\n\n---'),
+    (221, 'Charles Chapin 1871— E 8-32-107\n\n---', 'Charles Chapin 1871— E 8-32-107\n\n190. Dau. Hendrick and Mary (Henry) Cortelyou.\n\n191. Dau. Benjamin F. and Eleanor (vanFleet) Phillips.\n\n192. Dau. Ezra P. and Margaret K. (McGuire) Soule\n\n---'),
+    (241, '199. Dau. John B. and Rebecca (Davis) Conklin.\n\n---', '195. Dau. John and Margaret (Osburn) Sheridan; grand-dau. Thomas and Elizabeth (Stout) Osburn, E 5-41-24.5, q.v.\n\n196. Dau. Robert and Anna Howell.\n\n197. Dau. Solomon and Hannah Allen.\n\n198. Dau. Peter and Abigail Lorrance.\n\n199. Dau. John B. and Rebecca (Davis) Conklin.\n\n---'),
+    (251, 'Angeline 1847—1914 E 8-51-103.5\n\n---', 'Angeline 1847—1914 E 8-51-103.5\n\n205. Dau. Jacob and Hannah (Rondebus) Stern\n\n206. Dau. Garret and Rebecca (Lippincott) White; widow Chas. Packer.\n\n207. Dau. Albert and Susan Amanda (Throckmorton) Wardell.\n\n---'),
+    (263, 'E 8-53-103\n\nE 8-53-104\n\n---', 'E 8-53-103\n\nE 8-53-104\n\n208. Mentioned in Philander K.\'s will as deceased brothers.\n\n209. Brothers say second name was "Phillip."\n\n210. Removed to Milton, Wisconsin.\n\n---'),
+    (279, '☆18 March 1828 in Woodford co., Ky.\n\n---', '☆18 March 1828 in Woodford co., Ky.\n\n214. Dau. Joshua and Elizabeth (Bevis) Davis.\n\n215. Left husband and remarried a Mr. Givens.\n\n---'),
+    (282, 'E 8-56-122.5\n\nE 8-56-123\n\n---', 'E 8-56-122.5\n\nE 8-56-123\n\n218. Dau. Frederick and Lurana (Wheelock) Benham of Genesee co., N. Y.\n\n219. Dau. Cyrus F. and Elizabeth (Fortner) Coon; had daughters: Nellie Preston (married Owen Lowden) and Vina Preston by former marriage.\n\n220. Dau. Addison and Mary (Scovell) Butler of N. Y., residing Courtland.\n\n221. Dau. Hugh and Margaret (Kulp) Rice of Canada; residing Courtland.\n\n---'),
+    (308, 'George Hance 1858— unmarried\n\n---', 'George Hance 1858— unmarried\n\n235. Dau. Daniel and Elizabeth (Martin) Sears.\n\n236. Dau. Noah and Susan (Blackwell) Titus; granddaughter Johnson and Anne (Stout) Titus (#E 5-55-20.4.)\n\n---'),
+    (315, 'Etta\n\nm h Davis\n\n---', 'Etta\n\nm h Davis\n\n237. Dau. George and Sarah Green.\n\n238. Dau. James Thomas and Olive (Stump) Waldo.\n\n---'),
+    (329, '243. Dau. Joseph and Annie (Frary) Hanks of Vermont.', '242. Dau. Johnson and Millicent (Ford) Simpers\n\n243. Dau. Joseph and Annie (Frary) Hanks of Vermont.'),
+    (369, '263. Dau. of William and Mahala Martinez.', '263. Dau. of William and Mahala Martiney.'),
+    (395, 'c. Rev. Lynn B. 1898— E 9-56-155\n\nTwo others.\n\n---', "c. Rev. Lynn B. 1898— E 9-56-155\n\nTwo others.\n\n275. Dau. Caleb and Euphemia Heath of Mill Creek, Mich.\n\n276. Dau. William and Margaret (Carroll) O'Brien, Alpine Twp., Kent co.\n\n277. Dau. Michael and Elizabeth (Hemple) Fisher of Canada; residing in Nelson Twp., Kent co., Mich.\n\n---"),
+    (397, '☆ Kalamazoo. Lived Grand Rapids.\n\n---', '☆ Kalamazoo. Lived Grand Rapids.\n\n280. Dau. Charles and Rena (Phelps) Eldred of Courtland, Mich. She remarried, 15 March 1916, George Roseboom of Grand Rapids.\n\n281. Dau. Farquhar and Erma (Robinson) MacKercher of Cedar Springs. Remarried 28 February 1920, Clare R. Austin of Cedar Springs.\n\n282. Dau. Frank and Harriet (Reed) Richards.\n\n283. Dau. Martin and Minnie (Stein) Gerlock\n\n---'),
+    (452, 'c. Donald Dewey 1922—\n\nE 10-41-221\n\n---', 'c. Donald Dewey 1922— E 10-41-221\n\n307. Dau. of Carrie Johnson by previous marriage; adopted.\n\n308. Widow with son, Frankie Fisher, who goes by name of Stout.\n\n309. Dau. Byron Harvey and Mary Eliza (Tracey) Allred.\n\n---'),
+    (466, 'Merchant at Siler City, N. C. Attended Shiloh Acad-\n\n---', 'Merchant at Siler City, N. C. Attended Shiloh Acad-\n\n315. Descendant of Brigham Young and Lydia Knight.\n\n316. Dau. C. H. and Sarah (McBride) Johnson.\n\n317. Dau. Robert and Sarah (Griffin) Bowman.\n\n---'),
+    (479, 'WILLIAM PATTERSON STOUT\n\nWILLIAM PATTERSON STOUT\n\nm w Mary Elizabeth Brakey\n\nc. Henry Elbert 1873— E 10-51-201\n\n---', 'WILLIAM PATTERSON STOUT\n\nm w Mary Elizabeth Brakey\n\nc. Henry Elbert 1873— E 10-51-201\n\n318. Dau. Martin and Josephine (Taylor) Dailey.\n\n319. Dau. Noah and ____ (Newlin) Limeberry.\n\n320. Dau. Milton and Hattie (Fisher) Lindley; remarried, 26 November 1924, William Pipher 1903—\n\n321. Dau. Milton G. and Alice J. (Beerup) Cornell.\n\n---'),
+    (498, 'c. Leroy 1925— E 10-62-335\n\nPattie Ary 1927\n\nc. Leroy 1925— E 10-62-335\n\nBetty Ann 1927—di\n\n---', 'c. Leroy 1925— E 10-62-335\n\nBetty Ann 1927—di\n\n328. Dau. James M. and Jane (Haisley) Colvin.\n\n---'),
+    (502, '☆31 May 1899. Had family. Miller, Versailles, Ky.\n\n---', '☆31 May 1899. Had family. Miller, Versailles, Ky.\n\n329. Dau. Joseph and Mary E. (Molton) Buell, remarried, 7 November 1907, Claude Grover Todd 1884—, in Clay co., Ind.\n\n330. Dau. Leslie and Iona (Organ) Jenkins.\n\n---'),
+    (510, 'c. Paul\n\nRalph\n\nElizabeth\n\n---', 'c. Paul\n\nRalph\n\nElizabeth\n\n334. Daughter Edward and Gertrude (Wright) Burnside.\n\n335. Daughter J. E. and Mollie (Biggs) White.\n\n---'),
+    (518, 'Edith Louise 1935— E 11-41-201.5\n\n---', 'Edith Louise 1935— E 11-41-201.5\n\n342. Daughter Brazil and Wilhelmina Luker of Samaria, Idaho.\n\n---'),
+    (535, 'm 1934 h Lloyd Hofner + Cincinnati, O.\n\nc. Ennis\n\n---', 'm 1934 h Lloyd Hofner + Cincinnati, O.\n\nc. Ennis\n\n346. Daughter R. H. and Juliette (Buck) Carleton, New York City.\n\n---'),
+    (664, 'George Albert 1920-\n\nm 2/23/1940 w Irene Sills\n\n---', 'George Albert 1920-\n\nm 2/23/1940 w Irene Sills\n\n408. Daughter Joseph and Mary (Callahan) Kammer.\n\n---'),
+    (669, "★13 December 1897 in Jay co., Ind. &gt;Winchester, Ind.</td><td style='text-align: center; word-wrap: break-word;'></td></tr></table>\n\n---", "★13 December 1897 in Jay co., Ind. &gt;Winchester, Ind.</td><td style='text-align: center; word-wrap: break-word;'></td></tr></table>\n\n405. Daughter William H. and Margaret Howe\n\n---"),
+    (707, 'David Michaels 1943- G 9-11-352\n\n---', 'David Michaels 1943- G 9-11-352\n\n420. Daughter Joseph and Mary (Yoder) DeLong\n\n421. Daughter Frank and Nellie Eipper of Springfield, O.\n\n422. Daughter George and Rose (Welker) Koehler\n\n423. Age as in marriage record\n\n---'),
+    (747, 'J 7-14-6320.5\n\nm h .......... Carpenter\n\n---', 'J 7-14-6320.5\n\nm h .......... Carpenter\n\n445. Daughter Monroe and Margaret (Bradford) Crouthmel of Montgomery co., Pa.\n\n---'),
+    (759, '451. Daughter John Keuchlin', '450. Pa. Archives v 26, pp 26, 165, Series III\n\n451. Daughter John Keuchlin'),
+    (759, '452. Daughter Theobald and Veronica Hahn\n\n---', '452. Daughter Theobald and Veronica Hahn\n\n453. Daughter Daniel and Sophie (Happelson) Zinginger\n\n---'),
+    (767, 'Eliza Jane $ ^{456} $\n\nm h Joseph Hyre\n\n---', 'Eliza Jane $ ^{456} $\n\nm h Joseph Hyre\n\n454. Daughter Gottlieb and Anna Maria (Ronnig) Bauer\n\n455. Daughter George and Elizabeth (Handschuh) Doffert\n\n456. Nicknamed "Pet". Disliked her name and substituted "Lyda" in family Bible. Issue: Virgil, David Roman, Emma Jane, Eliza Ann and Mary Eliza who was mother of Mrs. Samuel G. Raber, Youngstown, O., who supplied some of these data.\n\n---'),
+    # Dropped / merged / duplicated person headings and adjacent dropped lines (scan-verified)
+    (47, '### c. Mary\n\nE 3-65\n\nMary E 65\n\nJoseph', 'c. Mary E 3-65\n\nJoseph'),
+    (66, 'E 4-53-2\n\n#E 3-53\n\nm 10/11/1762 w Sarah Stout58 #E 3-31', 'E 4-53-2\n\n#E 3-53\n\nZEBULON STOUT\n\nm 10/11/1762 w Sarah Stout $ ^{58} $ #E 3-31\n\nm w Elizabeth Demott-Sutphen'),
+    (67, 'E 4-53-2.4\n\n#E 3-53\n\nm 3/14/1770 h Francis Carbines', 'E 4-53-2.4\n\n#E 3-53\n\nMARY STOUT\n\nm 3/14/1770 h Francis Carbines'),
+    (77, 'E 4-63-2 #E 3-63\n\nm w Charity Stout', 'E 4-63-2 #E 3-63\n\nNATHANIEL STOUT, SR. —1798\n\nm w Charity Stout'),
+    (92, 'E 5-32-12 #E 4-32-1\n\nm          w Jane Wyckoff', 'E 5-32-12 #E 4-32-1\n\nGARRET STOUT 1769—1836\n\nm          w Jane Wyckoff'),
+    (112, 'E 5-56-14 #E 4-56-1\n\nm 1782 w Rachel Stout', 'E 5-56-14 #E 4-56-1\n\nJOHNATHAN STOUT 1764—1819\n\nm 1782 w Rachel Stout'),
+    (124, 'E 5-62-64 #E 4-62-6\n\nm 10/11/1792 w Jane (Jennie) Waters', 'E 5-62-64 #E 4-62-6\n\nAARON STOUT\n\nm 10/11/1792 w Jane (Jennie) Waters'),
+    (126, 'E 5-64-30.5 #E 4-64-3\n\nm 1799 h Nicholas Reasoner', 'E 5-64-30.5 #E 4-64-3\n\nMARY STOUT 1772—1803\n\nm 1799 h Nicholas Reasoner'),
+    (134, "E 6-12-715 #E 5-12-71\n\nm 11/17/1822 w Isabell Curt's", "E 6-12-715 #E 5-12-71\n\nDAVID STOUT 1796—1855\n\nm 11/17/1822 w Isabell Curt's"),
+    (186, 'E 6-61-515 #E 5-61-51\n\nm 6/15/1821 w Mary Waite', 'E 6-61-515 #E 5-61-51\n\nWILLIAM STOUT 1806—1859\n\nm 6/15/1821 w Mary Waite'),
+    (200, 'E 6-63-321\n\n#E 5-63-32\n\nm    w Jane Caldleugh', 'E 6-63-321\n\n#E 5-63-32\n\nZEBULON BARTON STOUT 1793—\n\nm    w Jane Caldleugh'),
+    (203, 'E 6-64-222 #E 5-64-22\n\nm 9/6/1833 w Celia Bassel', 'E 6-64-222 #E 5-64-22\n\nJAMES M. STOUT 1809—1879\n\nm 9/6/1833 w Celia Bassel'),
+    (315, 't Harrison co. W. Va.\n\n1881—\n\n+ Harrison co., W. Va.\n\nE 7-64-3210.5\n\n#E 6-64-321\n\nE 7-64-3210.3\n\n#E 6-64-321\n\nMARY PRISCILLA STOUT', '+ Harrison co., W. Va.\n\nE 7-64-3210.5\n\n#E 6-64-321\n\nMARY PRISCILLA STOUT'),
+    (363, 'E 8-41-522 #E 7-41-2465\n\nm 11/26/1881 w Mary Frances', 'E 8-41-522 #E 7-41-2465\n\nCHARLES L. STOUT\n\nm 11/26/1881 w Mary Frances'),
+    (366, 'MELVINA STOUTH Lybran Sill', 'MELVINA STOUT\n\nm h Lybran Sill'),
+    (371, "<tr><td style='text-align: center; word-wrap: break-word;'>E 8-51-254</td><td style='text-align: center; word-wrap: break-word;'>#E 7-51-4121</td></tr></table>", "<tr><td style='text-align: center; word-wrap: break-word;'>E 8-51-254</td><td style='text-align: center; word-wrap: break-word;'>#E 7-51-4121</td></tr></table>\n\nRUSSELL STOUT"),
+    (385, 'E 8-55-055 #E 7-55-1132\n\nm 12/27/1903 w Kathron Hamilton', 'E 8-55-055 #E 7-55-1132\n\nALBERT W. STOUT 1872—\n\nm 12/27/1903 w Kathron Hamilton'),
+    (389, 'E 8-55-196 #E 7-55-2113\n\nm 7/5/1899 w Katherine B. Heisel', 'E 8-55-196 #E 7-55-2113\n\nGEORGE W. STOUT 1874—1937\n\nm 7/5/1899 w Katherine B. Heisel'),
+    (394, 'E 8-56-113 #E 7-56-2131\n\nm 10/13/1908 w Lulu Fonger', 'E 8-56-113 #E 7-56-2131\n\nROY STOUT 1884—\n\nm 10/13/1908 w Lulu Fonger'),
+    (400, 'E 8-62-101 #E 7-62-1321\n\nm w Sarah Ann 1826—1864', 'E 8-62-101 #E 7-62-1321\n\nLEVI STOUT 1833—1872\n\nm w Sarah Ann 1826—1864'),
+    (421, 'c. MarshallLetitia', "c. Marshall</td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Letitia"),
+    (421, 'E 8-62-552.6 #E 7-62-4311\n\nm h Marshall Skinner', 'E 8-62-552.6 #E 7-62-4311\n\nALLIE STOUT\n\nm h Marshall Skinner'),
+    (438, 'E 9-11-061 #E 8-11-071\n\nm 7/19/1911 w Alice Humphrey', 'E 9-11-061 #E 8-11-071\n\nCLARENCE C. STOUT 1882—\n\nm 7/19/1911 w Alice Humphrey'),
+    (438, 'E 9-11-062 #E 8-11-071\n\nm          w Nellie Shepard', 'E 9-11-062 #E 8-11-071\n\nWILLIAM T. STOUT 1886—\n\nm          w Nellie Shepard'),
+    (442, 'E 9-32-401 #E 8-32-401\n\nm 12/27/1930 w Margaret Morris 1908— (div 1944)', 'E 9-32-401 #E 8-32-401\n\nGEORGE COLTON STOUT 1907—\n\nm 12/27/1930 w Margaret Morris 1908— (div 1944) +Baton Rouge, La.'),
+    (460, 'E 9-41-201.5 #E 8-41-218\n\nm 6/21/1927 h Zealot A. Millett', 'E 9-41-201.5 #E 8-41-218\n\nVERNONA STOUT 1909—\n\nm 6/21/1927 h Zealot A. Millett'),
+    (484, 'REV. CLARENCE RACINE STOUT 1873—m 6/15/1904 w Alice Greenwood 1876—', 'REV. CLARENCE RACINE STOUT 1873—\n\nm 6/15/1904 w Alice Greenwood 1876—'),
+    (485, '## E 9-55-051 #E 8-55-032\n\nm 10/26/1910 w Anna May Carter', '## E 9-55-051 #E 8-55-032\n\nCLINTON BOWLBY STOUT 1889—\n\nm 10/26/1910 w Anna May Carter'),
+    (505, 'E 9-62-510.5 #E 8-62-513\n\nm h Joseph R. Burroughs', 'E 9-62-510.5 #E 8-62-513\n\nHATTIE S. STOUT 1867—1940\n\nm h Joseph R. Burroughs'),
+    (511, 'E 9-64-213 #E 8-64-211\n\nm 5/2/1927 w Verca C. Torrence 1907— + Meigs co., O.\n\nc. Glen', 'E 9-64-213 #E 8-64-211\n\nFLOYD C. STOUT 1904—\n\nm 5/2/1927 w Verca C. Torrence 1907— + Meigs co., O.\n\n☆25 May 1904 at Long Bottom, Ohio.\n\nc. Glen'),
+    (511, 'E 9-64-214 #E 8-64-211\n\nc. Daniel E 10-64-155', 'E 9-64-214 #E 8-64-211\n\nEARL S. STOUT 1915—\n\nm 1/15/1938 w Ellen Titus\n\n☆11 August 1915 at Coolville, O.\n\nc. Daniel E 10-64-155'),
+    (511, 'E 9-64-215\n\n#E 8-64-212\n\nm 1931 w Carrie A. Baker', 'E 9-64-215\n\n#E 8-64-212\n\nRALPH PLUMLEY STOUT 1900—\n\nm 1931 w Carrie A. Baker'),
+    (511, 'E 9-64-217 #E 8-64-212\n\nm 6/4/1929 w Lucille Forsythe', 'E 9-64-217 #E 8-64-212\n\nELMER CARROLL STOUT 1905—\n\nm 6/4/1929 w Lucille Forsythe'),
+    (512, 'E 9-64-405 #E 8-64-274\n\nm 12/14/1929 w Margaret Calef', 'E 9-64-405 #E 8-64-274\n\nWILLIAM HOBART STOUT 1896—\n\nm 12/14/1929 w Margaret Calef'),
+    (521, 'E 10-41-473 #E 9-41-341\n\nm 8/8/1906 w Irma Jane Ortwein', 'E 10-41-473 #E 9-41-341\n\nRAYMOND B. STOUT 1879—\n\nm 8/8/1906 w Irma Jane Ortwein'),
+    (532, 'E 10-62-551\n\n#E 9-62-506\n\nm w .................... Anzalone', 'E 10-62-551\n\n#E 9-62-506\n\nEARL R. STOUT 1903—\n\nm w .................... Anzalone'),
+    (541, 'VIe #Va\n\nm 11/13/1710 w Anna Katharina Sontag', 'VIe #Va\n\nHANS NICKEL STAUDT 1684—\n\nm 11/13/1710 w Anna Katharina Sontag'),
+    (547, 'B 4-12-2 #B 3-12\n\nm 11/13/1834 w Catharina Kratz362', 'B 4-12-2 #B 3-12\n\nENOS STOUT 1813—1886\n\nm 11/13/1834 w Catharina Kratz $ ^{362} $'),
+    (549, 'B 5-11-31 #B 4-11-3\n\nPresident judge of Bucks co., Pa.', 'B 5-11-31 #B 4-11-3\n\nMAHLON HEDMAN STOUT 1853—\n\nm w\n\nPresident judge of Bucks co., Pa.'),
+    (605, 'G 5-11-13 #G 4-11-1\n\n\n<table', 'G 5-11-13 #G 4-11-1\n\nJohn Stout —1934\n\n<table'),
+    (629, "<tr><td style='text-align: center; word-wrap: break-word;'>G 5-13-61</td><td style='text-align: center; word-wrap: break-word;'>#G 4-13-6</td></tr></table>", "<tr><td style='text-align: center; word-wrap: break-word;'>G 5-13-61</td><td style='text-align: center; word-wrap: break-word;'>#G 4-13-6</td></tr></table>\n\nEdward Henderson Stout"),
+    (629, "<tr><td style='text-align: center; word-wrap: break-word;'>G 5-13-63</td><td style='text-align: center; word-wrap: break-word;'>#G 4-13-6</td></tr></table>", "<tr><td style='text-align: center; word-wrap: break-word;'>G 5-13-63</td><td style='text-align: center; word-wrap: break-word;'>#G 4-13-6</td></tr></table>\n\nWilliam Henry Stout\n\nm w Mary McCoy"),
+    (675, 'G 6-24-282 #G 5-24-28\n\nm 9/6/1884 w Mary Tester\n\n✠23 November 1859 in ✠Berks co., Pa.', 'G 6-24-282 #G 5-24-28\n\nJames Richard Stoudt 1859-1886\n\nm 9/6/1884 w Mary Tester +Berks co., Pa.\n\n★23 November 1859 in Berks co., Pa.'),
+    (677, 'G 6-55-124 #G 5-55-12\n\n## m 1912 w Lina Haven', 'G 6-55-124 #G 5-55-12\n\nBenneville Stoudt 1890-\n\nm 1912 w Lina Haven'),
+    (710, "<tr><td style='text-align: center; word-wrap: break-word;'>Agnes Stout 1914-m</td><td style='text-align: center; word-wrap: break-word;'>1940 h William Ramey</td></tr>", "<tr><td style='text-align: center; word-wrap: break-word;'>Agnes Stout 1914-</td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>m 1940 h William Ramey</td><td style='text-align: center; word-wrap: break-word;'></td></tr>"),
+    (733, "<tr><td style='text-align: center; word-wrap: break-word;'>Peter Staudt 1789-m 3/15/1810 w Mary Geres</td><td style='text-align: center; word-wrap: break-word;'>+Tohiken Ref. Ch.</td></tr>", "<tr><td style='text-align: center; word-wrap: break-word;'>Peter Staudt 1789-</td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>m 3/15/1810 w Mary Geres</td><td style='text-align: center; word-wrap: break-word;'>+Tohiken Ref. Ch.</td></tr>"),
+    (804, 'H 4-16-4\n\n4H 3 16\n\nH 4-16-4    #H 3-16\n\n## Maleachi Stout\n\n## m w Mary Jane Haupt\n\nw Viliary June 1837', 'H 4-16-4    #H 3-16\n\n## Maleachi Stout\n\n## m w Mary Jane Haupt'),
+    # Swallowed/misread parent headers, gutter-clipped parent refs, and table shifts (scan-verified)
+    (42, "<tr><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>E 4-24-</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>E 3-25</td><td style='text-align: center; word-wrap: break-word;'>#E 2-</td></tr>", "<tr><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>E 4-24-1</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>E 3-25</td><td style='text-align: center; word-wrap: break-word;'>#E 2-2</td></tr>"),
+    (42, "<tr><td style='text-align: center; word-wrap: break-word;'>c. David</td><td style='text-align: center; word-wrap: break-word;'>E 4-25-</td></tr>", "<tr><td style='text-align: center; word-wrap: break-word;'>c. David</td><td style='text-align: center; word-wrap: break-word;'>E 4-25-1</td></tr>"),
+    (42, "<tr><td style='text-align: center; word-wrap: break-word;'>E 3-25.5</td><td style='text-align: center; word-wrap: break-word;'>#E 2-</td></tr>", "<tr><td style='text-align: center; word-wrap: break-word;'>E 3-25.5</td><td style='text-align: center; word-wrap: break-word;'>#E 2-2</td></tr>"),
+    (52, 'E 4-11-0.5\n\nESTHER STOUT 1699—p1750\n\n#E 3-1\n\nm 1716', 'E 4-11-0.5\n\n#E 3-11\n\nESTHER STOUT 1699—p1750\n\nm 1716'),
+    (76, '## "OHNATHAN STOUT 1723—', '## JOHNATHAN STOUT 1723—'),
+    (90, '## JOHN STOUT 1768—1830\n\n## m 11/12/1799 w Sarah Hart $ ^{98} $\n\nin 1171271705 W. Sarah Hart', 'E 5-31-11 #E 4-31-1\n\n## JOHN STOUT 1768—1830\n\nm 11/12/1799 w Sarah Hart $ ^{98} $'),
+    (90, "<tr><td style='text-align: center; word-wrap: break-word;'>c. Levi —di Rebecca</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>E 6-31-111.5</td></tr>", "<tr><td style='text-align: center; word-wrap: break-word;'>c. Levi —di</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Rebecca</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>E 6-31-111.5</td></tr>"),
+    (106, "Will&#x27;am</td><td style='text-align: center; word-wrap: break-word;'>E 6-54-434", "William</td><td style='text-align: center; word-wrap: break-word;'>E 6-54-434"),
+    (184, "<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td colspan=\"2\">E 6-56-251 AZARIAH STOUT</td><td style='text-align: center; word-wrap: break-word;'>#E 5-56-25</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>m</td><td style='text-align: center; word-wrap: break-word;'>w</td><td style='text-align: center; word-wrap: break-word;'>Bessom</td></tr><tr><td colspan=\"2\">c. Andrew J. 1845—1907 Kate D.</td><td style='text-align: center; word-wrap: break-word;'>E 7-56-2511 E 7-56-2511.5</td></tr></table>", 'E 6-56-251 #E 5-56-25\n\nAZARIAH STOUT\n\nm w .................... Bessom\n\nc. Andrew J. 1845—1907 E 7-56-2511\n\nKate D. E 7-56-2511.5'),
+    (364, "<tr><td style='text-align: center; word-wrap: break-word;'>E 8-41-532</td><td style='text-align: center; word-wrap: break-word;'>#E 7-41-2467</td></tr></table>", '</table>'),
+    (546, "<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td colspan=\"2\">JACOB STOUT 1778—1833</td></tr>", "B 3-31 #B 2-3\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td colspan=\"2\">JACOB STOUT 1778—1833</td></tr>"),
+    (595, '>G 4-21-I</td>', '>G 4-21-1</td>'),
+    (599, "<tr><td style='text-align: center; word-wrap: break-word;'>G</td><td style='text-align: center; word-wrap: break-word;'>4-55-3</td><td style='text-align: center; word-wrap: break-word;'>‡G 3-55</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Jacob</td><td style='text-align: center; word-wrap: break-word;'>Staudt 1824-1862</td><td style='text-align: center; word-wrap: break-word;'></td></tr>", "<tr><td style='text-align: center; word-wrap: break-word;'>G 4-55-3</td><td style='text-align: center; word-wrap: break-word;'>#G 3-55</td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td colspan=\"3\">Jacob Staudt 1824-1862</td></tr>"),
+    (643, 'Benneville 1890- G 6-55-124\n\nLewis Benneville Stoudt 1854-1913', 'Benneville 1890- G 6-55-124\n\nG 5-55-13 #G 4-55-1\n\nLewis Benneville Stoudt 1854-1913'),
+    (643, 'G 5-55-15\n\nEdwin Benneville Stoudt 1860-', 'G 5-55-15 #G 4-55-1\n\nEdwin Benneville Stoudt 1860-'),
+    (717, ">III n</td><td style='text-align: center; word-wrap: break-word;'># IIb</td></tr></table>\n\n## Johannes Staud 1602-1663\n\nm 9/18 '1632", ">IIIn</td><td style='text-align: center; word-wrap: break-word;'># IIb</td></tr></table>\n\n## Johannes Staud 1602-1663\n\nm 4/29/1623 w Susanne Veickart —1631 +Meisenheim\n\nm 9/18/1632"),
+    (717, "<tr><td style='text-align: center; word-wrap: break-word;'>Anna Katharina 1639-1650-16</td><td style='text-align: center; word-wrap: break-word;'></td></tr></table>\n\n## Illo\n\n## Hans Nikolaus Staud 1605-1670", "<tr><td style='text-align: center; word-wrap: break-word;'>Anna Katharina 1639-</td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Hans Michael 1650-</td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Johann David 1653-1698</td><td style='text-align: center; word-wrap: break-word;'>IVn</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Johannes 1656-</td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>m 7/18/1682 w Maria Margarete Victor</td><td style='text-align: center; word-wrap: break-word;'>+Meisenheim</td></tr><tr><td colspan=\"2\">Weaver</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Anna Elisabeth</td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>m 9/19/1678 h Johann Jacob Fritsch</td><td style='text-align: center; word-wrap: break-word;'></td></tr></table>\n\nIIIo #IIb\n\n## Hans Nikolaus Staud 1605-1670"),
+    (722, 'Vlc\n# Va\nJohannes Staudt 1657-p1715\nm w Catharina ......\nTanner and farmer at Ober-Bosenbach.\nc Jo. Daniel 1692-\nVild\nJohann Heinrich 1693-1759\nVlle\nJohann Nickel 1695-p1741\nVllf\nVln\n# Vn', 'VIc\n#Va\nJohannes Staudt 1657-p1715\nm w Catharina ......\nTanner and farmer at Ober-Bosenbach.\nc Jo. Daniel 1692- VIId\nJohann Heinrich 1693-1759 VIIe\nJohann Nickel 1695-p1741 VIIf\nVIn\n#Vn'),
+    (758, 'c Johann Peter 1712-1795 K I\n\n## KI\n\n#K 0', 'c Johann Peter 1712-1795 K 1\n\n## K 1\n\n#K 0'),
+    (799, '## \u041d 3-12', 'H 3-12 #H 2-1'),
+    (809, "## c Clara\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>m</td><td style='text-align: center; word-wrap: break-word;'>h George Lenhart</td><td style='text-align: center; word-wrap: break-word;'>H 6-16-410.5</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Harvey</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>Moorestown, N.Y.</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Jennie</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>H 6-16-411</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>m</td><td style='text-align: center; word-wrap: break-word;'>h Albert Ely</td><td style='text-align: center; word-wrap: break-word;'>H 6-16-411.5</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Anna</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>Ambler</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>m</td><td style='text-align: center; word-wrap: break-word;'>h Harry Harmer</td><td style='text-align: center; word-wrap: break-word;'>H 6-16-411.6</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Charles M. 1879-</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>Norristown</td></tr><tr><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>H 6-16-412</td></tr></table>", "<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>c Clara</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>H 6-16-410.5</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>m</td><td style='text-align: center; word-wrap: break-word;'>h George Lenhart</td><td style='text-align: center; word-wrap: break-word;'>Moorestown, N.Y.</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Harvey</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>H 6-16-411</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Jennie</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>H 6-16-411.5</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>m</td><td style='text-align: center; word-wrap: break-word;'>h Albert Ely</td><td style='text-align: center; word-wrap: break-word;'>Ambler</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Anna</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>H 6-16-411.6</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>m</td><td style='text-align: center; word-wrap: break-word;'>h Harry Harmer</td><td style='text-align: center; word-wrap: break-word;'>Norristown</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Charles M. 1879-</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>H 6-16-412</td></tr></table>"),
+    (816, 'm w .......... Ott\n\nm                    w ........ Ot  \n9/18/1773 Arrived at Philadelphia. Settled in Lancaster co., Pa.  \nc Daniel 1763-                                                                 Q 2-1  \nQ 2  \n(Godfrey) Daniel Stout -1770', 'm w .......... Ott\n\n9/18/1773 Arrived at Philadelphia. Settled in Lancaster co., Pa.\n\nc Daniel 1763- Q 2-1\n\n## Q 2\n\n## (Godfrey) Daniel Stout -1770'),
+    (820, 'Q 4-77-3 #0 3-77', 'Q 4-77-3 #Q 3-77'),
+    # Final scan-verified German Ancestry Roman-numeral OCR fixes & Cortelyou typo
+    (222, 'Ellen Certelyou', 'Ellen Cortelyou'),
+    (716, '## Diebold "Theobald" Staudt cal51O-pl593', 'I\n\n## Diebold "Theobald" Staudt cal51O-pl593'),
+    (716, 'c Hanns 1545-\n\nIla\n\nJohannes 1560-p1639\n\nIIb\n\nlla # I', 'c Hanns 1545- IIa\n\nJohannes 1560-p1639 IIb\n\nIIa # I'),
+    (716, 'c Johannes 1602-1663\n\nIlln\n\nHans Nikolaus 1605-1670\n\nIllo', 'c Johannes 1602-1663 IIIn\n\nHans Nikolaus 1605-1670 IIIo'),
+    (721, '? Christian 1653-1727\n\nVla\n\nJohann Michael 1655-p1711\n\nVlb\n\nJohannes 1657-p1715\n\nVlc', '? Christian 1653-1727 VIa\n\nJohann Michael 1655-p1711 VIb\n\nJohannes 1657-p1715 VIc'),
+    (721, '>Vln</td>', '>VIn</td>'),
+    (721, '>Vlo</td>', '>VIo</td>'),
+    (721, ">Via</td><td style='text-align: center; word-wrap: break-word;'># Va</td></tr></table>\n\n## Christian Staudt 1653-1727\n\n############ m ca1689 w Maria Salome .......... 1666—1724", ">VIa</td><td style='text-align: center; word-wrap: break-word;'># Va</td></tr></table>\n\n## Christian Staudt 1653-1727"),
+    (721, 'Vib # Va', 'VIb # Va'),
+    (721, 'Johann Michael Staudt 1655-pl711', 'Johann Michael Staudt 1655-p1711'),
+    (722, 'c Aina Eva 1695-', 'c Anna Eva 1695-'),
+    (722, 'VIn\n#Vn\nJohann Nikolaus “Nickel” Staudt', 'VIn\n#Vn\n## Johann Nikolaus “Nickel” Staudt'),
 ]
 
 def jpeg_size(path):
@@ -275,7 +425,7 @@ def jpeg_size(path):
 
 
 # A person's heading in capitals: "JOHN STOUT 1747—1837 (R)", "ANDRÉW SMITH —1794", "(WILLIAM) GASTON STOUT"
-CAPS_NAME = r'^(?!\(R\)\s*$)[A-ZÀ-ÖØ-Þ(](?:[A-ZÀ-ÖØ-Þ.,\s“”"\'()_—-]|(?<=\s)(?:Mc|Mac|De|Du|La|Le|Van)(?=[A-Z])){2,}(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)*(?:\(R\))?\s*$'
+CAPS_NAME = r'^(?!\(R\)\s*$)[A-ZÀ-ÖØ-Þ(](?:[A-ZÀ-ÖØ-Þ.,\s“”"\'()_—-]|(?<=\s)(?:Mc|Mac|De|Du|La|Le|Van)(?=[A-Z])|<sup>[^<]+</sup>){2,}(?:(?:ca|p|a)?[\d—–-]+\??\.?\s*)*(?:\(R\))?\s*$'
 # ... or in ordinary case, as the later chapters print them: "Chester W. Stout 1903-", "Mary Ellen Stout 1920-".
 # Only taken as a heading right after an entry's code, before the entry has a name.
 TITLE_NAME = (r"^(?:(?:\(?[A-Z][a-zà-ÿ'’]+\.?\)?|[A-Z]\([a-z]+\)|[A-Z]\.)\s+){1,5}(?:Mc|Mac|De|Van\s)?[A-Z][a-zà-ÿ'’]+(?:-[A-Z][a-z]+)?"
@@ -290,9 +440,6 @@ RUNNING_HEADER_PATTERNS = [
     re.compile(r'^#{1,3}\s*JOHANN\s+PETER\s+ST[AO]?U[DT]T?\s*$', re.I),
     re.compile(r'^#{1,3}\s*JOHANNES\s+ST[AO]UDT\s*$', re.I),
     re.compile(r'^#\s+JOHANN\s+JACOB\s+STAUDT\s*$'),   # page header (all caps, one #); the chapter title is mixed case
-    re.compile(r'^#{1,3}\s*DANIEL\s+STOUT\s*$'),   # capitals only: "## Daniel Stout" is a person
-    re.compile(r'^#{1,3}\s*NICHOLAS\s+STAUDT\s*$'),   # capitals only: "## Nicholas Staudt" is a person
-    re.compile(r'^#{1,3}\s*JOHN\s+STAUDT\s*$'),   # capitals only: "## John Staudt" is a person
     re.compile(r'^#{1,3}\s*INDEX\s*$', re.I),
     re.compile(r'^#{1,3}\s*STOUT\s+INDEX\s*$', re.I),
     re.compile(r'^<div[^>]*>\s*STOUT\s+INDEX\s*</div>\s*$', re.I),
@@ -300,6 +447,12 @@ RUNNING_HEADER_PATTERNS = [
     re.compile(r'^-{3,}\s*$'),
     re.compile(r'^-\s*[ivxlcdm\d]+\s*-\s*$', re.I),
     re.compile(r'^DD\s+DEDD\s*$'),
+]
+# Running page headers that also appear mid-page as real person headings ("## DANIEL STOUT"): only strip at top of page.
+TOP_OF_PAGE_HEADER_PATTERNS = [
+    re.compile(r'^#{1,3}\s*DANIEL\s+STOUT\s*$'),
+    re.compile(r'^#{1,3}\s*NICHOLAS\s+STAUDT\s*$'),
+    re.compile(r'^#{1,3}\s*JOHN\s+STAUDT\s*$'),
 ]
 
 OCR_GEN_ID_FIXES = {
@@ -309,10 +462,10 @@ OCR_GEN_ID_FIXES = {
 }
 
 GEN_ID_CORE = r'(?:[A-Z]\s*\d+(?:[-.]\d+)*|[IVX]{1,4}[a-z]?|[A-Z]\s*0)'
-# 1) Bare ID line: "E 2-3", "## E 2-3", "<div ...>E 2-2</div>"
-GEN_ID_PAT = re.compile(rf'^(?:(?:#{{1,3}}\s+)|<div[^>]*>\s*)?({GEN_ID_CORE}|GI|HI|KO|QI|SI|UI)\s*(?:</div>)?\s*$')
-# 2) Same-line ID + #Parent: "E 3-11 #E 2-1", "## E 2-4 #E 1"
-GEN_AND_PARENT_PAT = re.compile(rf'^(?:(?:#{{1,3}}\s+)|<div[^>]*>\s*)?({GEN_ID_CORE})\s+#\s*({GEN_ID_CORE}(?:\s*(?:and\s+\(?[A-Z]\)?|\([^)]+\))?)?)\s*(?:</div>)?\s*$')
+# 1) Bare ID line: "E 2-3", "## E 2-3", "<div ...>E 2-2</div>", "E 5-64-61 ."
+GEN_ID_PAT = re.compile(rf'^(?:(?:#{{1,3}}\s+)|<div[^>]*>\s*)?({GEN_ID_CORE}|GI|HI|KO|QI|SI|UI)(?:(?<=\d)\s*\.)?\s*(?:</div>)?\s*$')
+# 2) Same-line ID + #Parent: "E 3-11 #E 2-1", "## E 2-4 #E 1", "E 7-51-1121. #E 6-51-112"
+GEN_AND_PARENT_PAT = re.compile(rf'^(?:(?:#{{1,3}}\s+)|<div[^>]*>\s*)?({GEN_ID_CORE})\s*\.?\s+#\s*({GEN_ID_CORE}(?:\s*(?:and\s+\(?[A-Z]\)?|\([^)]+\))?)?)\s*(?:</div>)?\s*$')
 # 3) Same-line ID + Person Name: "## E 4-55-4 DAVID STOUT", "### E 4-51-3.6 ANNE STOUT"
 GEN_AND_NAME_PAT = re.compile(rf'^(?:#{{1,3}}\s+)({GEN_ID_CORE})\s+([A-Z][A-Za-z.\s“”"\'()-]+(?:\d{{4}}.*)?)\s*$')
 # 4) Parent ref line: "#E 1", "#VIa and A"
@@ -364,6 +517,7 @@ def clean_inline(s):
     s = re.sub(r'^#{1,6}\s*$', '', s)
     s = re.sub(r'\s*®', ' (R)', s)       # the book's circled R (Revolutionary War), as the OCR writes it elsewhere
     s = re.sub(r'^#{4,}\s*', '', s)
+    s = re.sub(r'[♯≠](?=\s*[A-Z]\s*\d)', '#', s)   # OCR sharp/neq misread of "#" before a parent code
     if '<table' not in s and '<tr' not in s:
         s = clean_dot_leaders(s)
         s = re.sub(r'[ \t]{2,}', ' ', s)
@@ -402,7 +556,7 @@ def smart_title_case_name(name):
         if lw.startswith("o'") and len(w) > 2:
             return "O'" + w[2].upper() + w[3:].lower()
         return w[0].upper() + w[1:].lower()
-    res = re.sub(r"[A-Za-z']+", fix_word, name)
+    res = re.sub(r"<[^>]+>|[A-Za-z']+", lambda m: m.group(0) if m.group(0).startswith("<") else fix_word(m), name)
     if res and res[0].islower():
         res = res[0].upper() + res[1:]
     return res
@@ -567,16 +721,30 @@ def split_leading_header_from_table(tbl_html):
 ENTRY_NAME_CELL_PAT = re.compile(r"^[A-Z][A-Z.'\s“”\"()-]{3,}(?:\s+[\d—–-].*)?$")
 
 
-def split_entry_table(tbl_html):
+def split_entry_table(tbl_html, in_card_top=False):
     """The OCR sometimes swallowed whole entries into one table: a [code | #parent] row, the NAME row, marriages,
     notes, then the children. Return the lines those entries would have been, or None if there are none."""
     rows = [[(t.strip(), cs) for t, cs in r] for r in parse_table_rows(tbl_html)]
     cells = [[t for t, _ in r if t] for r in rows]
 
+    def is_name_row(c, allow_title=False):
+        if not c or re.match(r'^(?:c|t|m|w|h)\.?\s', c[0]):
+            return False
+        if ENTRY_NAME_CELL_PAT.match(c[0]):
+            return True
+        if allow_title and len(c) <= 2:
+            joined = " ".join(c)
+            if len(joined) < 75 and re.match(TITLE_NAME, joined) and not CHILD_LINE_PAT.match(joined):
+                return True
+        return False
+
     def is_hdr(i):
         c = cells[i]
-        return (len(c) >= 2 and re.fullmatch(GEN_ID_CORE, c[0]) and re.match(r'^#', c[1])
-                and i + 1 < len(cells) and cells[i+1] and ENTRY_NAME_CELL_PAT.match(cells[i+1][0]))
+        if not (len(c) >= 2 and re.fullmatch(GEN_ID_CORE + r'\.?', c[0]) and re.match(r'^[#♯≠]\s*' + GEN_ID_CORE, c[1])):
+            return False
+        if i == len(cells) - 1:
+            return len(c) == 2
+        return is_name_row(cells[i+1], allow_title=True)
 
     def as_table(rs):
         body = "".join("<tr>" + "".join(f'<td colspan="{cs}">{escape_preserving_tags(t)}</td>' for t, cs in r) + "</tr>"
@@ -587,7 +755,7 @@ def split_entry_table(tbl_html):
     if tbl_html.startswith("<table><tr><td colspan"):
         return None
     starts = [i for i in range(len(cells)) if is_hdr(i)]
-    lead_name = bool(cells) and len(cells[0]) <= 2 and ENTRY_NAME_CELL_PAT.match(cells[0][0]) and not re.match(r'^c\.?\s', cells[0][0])
+    lead_name = bool(cells) and len(cells[0]) <= 2 and is_name_row(cells[0], allow_title=in_card_top)
     if not starts and not lead_name:
         return None
     out = []
@@ -597,8 +765,10 @@ def split_entry_table(tbl_html):
     for a, b in zip(bounds, bounds[1:]):
         k = a
         if a >= 0:
-            out.append(f"__ENTRY_HDR__|{pretty_id(cells[a][0])}|{cells[a][1].lstrip('#').strip()}")
+            out.append(f"__ENTRY_HDR__|{pretty_id(cells[a][0])}|{cells[a][1].lstrip('#♯≠').strip()}")
         k = a + 1
+        if k >= b:
+            continue
         out.append("__PERSON__|" + " ".join(cells[k]))
         k += 1
         while k < b and not re.match(r'^(?:c\.?|t\.)\s', cells[k][0] if cells[k] else "") and not CHILD_LINE_PAT.match(" ".join(cells[k])):
@@ -687,7 +857,7 @@ def is_structural_line(s, mode):
             return True
         if CHILD_LINE_PAT.match(s):
             return True
-        if re.match(r'^(?:m\.?\b|w\b|h\b|c\.?\s|★|☆|\+|Δ|✠|\d{1,3}\.\s+[A-Z])', s):
+        if re.match(r'^(?:m\.?\b|w\b|h\b|c\.?\s|r\s+[A-Z]|★|☆|\+|Δ|✠|\d{1,3}\.\s+[A-Z])', s):
             return True
         if re.match(CAPS_NAME, s) and len(s) < 75:
             return True
@@ -889,17 +1059,21 @@ def build():
                 bp = p - PAGE_OFFSET
                 if 1 <= bp <= 813:
                     lines.append(f"__ORIG_PAGE__|{bp}")
+            at_page_top = True
             for raw_line in pages[p].splitlines():
                 s = raw_line.strip()
                 if not s:
                     continue
                 if any(pat.match(s) for pat in RUNNING_HEADER_PATTERNS):
                     continue
+                if at_page_top and any(pat.match(s) for pat in TOP_OF_PAGE_HEADER_PATTERNS):
+                    continue
                 if re.match(r'^\d{1,3}$', s) and mode != "index":
                     continue
                 s = clean_inline(s)
                 if not s:
                     continue
+                at_page_top = False
                 lines.append(s)
 
         norm = []
@@ -939,6 +1113,14 @@ def build():
                     norm.append(f"__ENTRY_HDR__|{gid}|{pref}")
                     i += 1
                     continue
+                # Same-line "E 4-61-3 E 3-61" (missing "#" between child code and parent code)
+                m_g2 = re.fullmatch(rf'(?:#{{1,3}}\s+)?({GEN_ID_CORE})\s+({GEN_ID_CORE})', s)
+                if m_g2:
+                    g1, g2 = pretty_id(m_g2.group(1)), pretty_id(m_g2.group(2))
+                    if g1[0] == g2[0] and gen_number(g1) and gen_number(g2) and gen_number(g1) == gen_number(g2) + 1:
+                        norm.append(f"__ENTRY_HDR__|{g1}|{g2}")
+                        i += 1
+                        continue
                 # Same-line "## E 4-55-4 DAVID STOUT"
                 m_gn = GEN_AND_NAME_PAT.match(s)
                 if m_gn:
@@ -1002,6 +1184,7 @@ def build():
     # PASS 1: Preprocess all chapters & collect ALL unique family-tree anchors
     preprocessed = {}
     gen_id_href = {}
+    chapter_gen_id_href = {}
     used_xml_ids = {}
 
     for fname, title, sub, pnums, mode, grp in chapter_specs:
@@ -1018,14 +1201,17 @@ def build():
                 if s.startswith("__ENTRY_HDR__|"):
                     _, gid, _ = s.split("|", 2)
                     cid = canonical_id(gid)
-                    if cid and cid not in gen_id_href:
+                    if cid:
                         xml_id = f"id-{cid}"
                         if xml_id not in used_xml_ids[fname]:
-                            gen_id_href[cid] = f"{fname}#{xml_id}"
+                            href = f"{fname}#{xml_id}"
+                            chapter_gen_id_href[(fname, cid)] = href
+                            gen_id_href.setdefault(cid, href)
                             used_xml_ids[fname].add(xml_id)
 
     tree_link_count = 0
     index_link_count = 0
+    current_fname = ""
 
     def resolve_tree_link(ref_text, label_prefix="", label_suffix=""):
         nonlocal tree_link_count
@@ -1034,9 +1220,10 @@ def build():
         if not m:
             return None
         cid = canonical_id(m.group(1))
-        href = gen_id_href.get(cid)
+        href = chapter_gen_id_href.get((current_fname, cid)) or gen_id_href.get(cid)
         if not href and "." in cid:
-            href = gen_id_href.get(cid.replace(".", "-", 1))
+            alt = cid.replace(".", "-", 1)
+            href = chapter_gen_id_href.get((current_fname, alt)) or gen_id_href.get(alt)
         if href:
             tree_link_count += 1
             disp = pretty_id(m.group(1))
@@ -1388,6 +1575,8 @@ def build():
         return out
 
     def render_chapter(fname, chapter_title, subtitle, mode, reflowed):
+        nonlocal current_fname
+        current_fname = fname
         blocks = []
         if chapter_title:
             sub_html = f'<p class="chapter-subtitle">{html.escape(subtitle)}</p>' if subtitle else ''
@@ -1448,7 +1637,7 @@ def build():
                 continue
 
             if mode == "genealogy" and s.startswith("<table"):
-                parts = split_entry_table(s)
+                parts = split_entry_table(s, in_card_top=in_card_top)
                 if parts:
                     queue[qi:qi] = parts
                     continue
@@ -1557,7 +1746,7 @@ def build():
                 card_start = len(blocks)
                 card_ids = (gid, pref)
                 id_attr = ""
-                if cid and f"id-{cid}" not in emitted_ids and gen_id_href.get(cid) == f"{fname}#id-{cid}":
+                if cid and f"id-{cid}" not in emitted_ids and chapter_gen_id_href.get((fname, cid)) == f"{fname}#id-{cid}":
                     id_attr = f' id="id-{cid}"'
                     emitted_ids.add(f"id-{cid}")
 
@@ -1628,6 +1817,11 @@ def build():
                 if inner and mode == "genealogy" and re.match(r'^m\.?\s', inner):
                     close_card_top()
                     blocks.append(format_marriage_and_maybe_bio(inner))
+                elif (inner and mode == "genealogy" and in_card_top and len(inner) < 75
+                      and ((re.match(CAPS_NAME, inner) and not inner.startswith(("THE ", "ONLY ", "NOTE")))
+                           or re.match(TITLE_NAME, inner))):
+                    blocks.append(format_person_heading(inner))
+                    close_card_top()
                 elif inner:
                     blocks.append(f'<p class="caption">{escape_preserving_tags(inner)}</p>')
                 continue
