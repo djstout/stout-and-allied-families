@@ -57,7 +57,7 @@ The counts above won't notice if a rule quietly drops words. Before a larger cha
 EPUB. Afterwards, compare the words in the two builds:
 
 ```sh
-cp "build/Stout and Allied Families.epub" /tmp/before.epub
+cp "build/Stout & Allied Families.epub" /tmp/before.epub
 # … change and rebuild …
 python3 - <<'EOF'
 import zipfile, re, html
@@ -69,7 +69,7 @@ def words(p):
             t = html.unescape(re.sub(r'<[^>]+>', ' ', z.read(n).decode()))
             c.update(re.findall(r"[A-Za-z][A-Za-z'’.-]+|\d+", t))
     return c
-a, b = words("/tmp/before.epub"), words("build/Stout and Allied Families.epub")
+a, b = words("/tmp/before.epub"), words("build/Stout & Allied Families.epub")
 print("lost:  ", sorted(((w, a[w] - b[w]) for w in a if a[w] > b[w]), key=lambda x: -x[1])[:30])
 print("gained:", sorted(((w, b[w] - a[w]) for w in b if b[w] > a[w]), key=lambda x: -x[1])[:30])
 EOF
@@ -92,7 +92,7 @@ Mac is quickest), and check:
 Run that too before sharing the book. On a Mac, `brew install epubcheck` installs it along with Java. Then:
 
 ```sh
-epubcheck "build/Stout and Allied Families.epub"
+epubcheck "build/Stout & Allied Families.epub"
 ```
 
 Expected result (EPUBCheck 5.4.0, December 2026): `No errors or warnings detected.`

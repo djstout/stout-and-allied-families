@@ -4,7 +4,7 @@ OCR problems are left. Run it after every change to build_epub.py and compare wi
 docs/checking-the-book.md.
 
 Usage:
-    python3 scripts/check_epub.py                      # checks build/Stout and Allied Families.epub
+    python3 scripts/check_epub.py                      # checks build/Stout & Allied Families.epub
     python3 scripts/check_epub.py some.epub
     python3 scripts/check_epub.py --show raw_spouse    # also print examples of one problem
 """
@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path
 from xml.dom import minidom
 
-DEFAULT = Path(__file__).resolve().parent.parent / "build" / "Stout and Allied Families.epub"
+DEFAULT = Path(__file__).resolve().parent.parent / "build" / "Stout & Allied Families.epub"
 
 
 def text(s):
@@ -75,7 +75,7 @@ def main():
         "flattened_children": [b for b in bios if len(re.findall(r'\b[A-Z] \d+(?:-\d+)+', text(b))) >= 3],
         # page headers that leaked into the text
         "running_header": [p for p in paras
-                           if re.fullmatch(r'Richard Stout of\.? New Jersey\.?|Stout and Allied Families', text(p), re.I)],
+                           if re.fullmatch(r'Richard Stout of\.? New Jersey\.?|Stout (?:and|&) Allied Families', text(p), re.I)],
         # two index entries on one line: "— Philipp 688 — — Susannah 697"
         "index_merged": [p for p in index_entries if re.search(r'\d\s*—\s*—', text(p))],
         # an anchored person card with nothing in it (the person is in the next card)

@@ -5,3 +5,6 @@ build/*.tmp.epub
 
 # The scanned book: 60 MB and never changes. Keep a copy of it outside this folder.
 original/*.pdf
+
+# The typeset PDF: 23 MB, rebuilt from the EPUB, attached to the releases
+build/*.pdf

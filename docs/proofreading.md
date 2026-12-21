@@ -31,7 +31,7 @@ where the OCR had dropped a whole line.
 
 ## 2. Look at the scan
 
-The worklist gives the **PDF page**. Open `original/Stout and Allied Families, Vol. 1 (1951) - scan.pdf` at that
+The worklist gives the **PDF page**. Open `original/Stout & Allied Families, Vol. 1 (1951) - scan.pdf` at that
 page. Preview: ⌥⌘G and type the page number.
 
 ## 3. Record what you find
@@ -65,5 +65,5 @@ python3 scripts/build_epub.py && python3 scripts/check_epub.py && python3 script
 To look at many pages quickly, `pdftoppm` (from `brew install poppler`) renders single pages as images:
 
 ```sh
-pdftoppm -f 511 -l 511 -r 110 -png "original/Stout and Allied Families, Vol. 1 (1951) - scan.pdf" /tmp/page
+pdftoppm -f 511 -l 511 -r 110 -png "original/Stout & Allied Families, Vol. 1 (1951) - scan.pdf" /tmp/page
 ```

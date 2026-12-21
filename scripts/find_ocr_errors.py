@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from people import PAGE_OFFSET, canonical, read_epub, text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-EPUB = ROOT / "build" / "Stout and Allied Families.epub"
+EPUB = ROOT / "build" / "Stout & Allied Families.epub"
 OUT = ROOT / "proofreading" / "worklist.md"
 BOOK_ERRORS = ROOT / "proofreading" / "book-errors.md"     # checked, and wrong in the book itself: not listed again
 

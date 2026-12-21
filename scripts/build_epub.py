@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Build the modernized Kindle & Mobile Reader's Edition EPUB3 of
-'Stout and Allied Families' (Vol. 1, 1951) by Capt. Herald F. Stout, USN.
+'Stout & Allied Families' (Vol. 1, 1951) by Capt. Herald F. Stout, USN.
 
 Usage:
     python3 scripts/build_epub.py
 
-Reads the OCR text in original/ and the artwork in artwork/, writes build/Stout and Allied Families.epub.
+Reads the OCR text in original/ and the artwork in artwork/, writes build/Stout & Allied Families.epub.
 See docs/how-the-build-works.md.
 """
 
@@ -23,10 +23,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))   # the sibling modules
 from reader_aids import add_reader_aids, people_index_files
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW_MD = ROOT / "original" / "Stout and Allied Families, Vol. 1 (1951) - OCR.md"
+RAW_MD = ROOT / "original" / "Stout & Allied Families, Vol. 1 (1951) - OCR.md"
 COVER_SRC = ROOT / "artwork" / "cover.jpg"
 IMG_DIR = ROOT / "artwork" / "illustrations"
-OUT_EPUB = ROOT / "build" / "Stout and Allied Families.epub"
+OUT_EPUB = ROOT / "build" / "Stout & Allied Families.epub"
 
 # The OCR text holds 52 images, numbered in order of appearance (0-51). These 20 are kept as illustrations:
 # number -> (caption, file in artwork/illustrations/). The rest are drop caps and printer's ornaments.
@@ -1349,7 +1349,7 @@ def build():
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en">
 <head>
   <meta charset="utf-8"/>
-  <title>{html.escape(chapter_title or "Stout and Allied Families")}</title>
+  <title>{html.escape(chapter_title or "Stout & Allied Families")}</title>
   <link rel="stylesheet" type="text/css" href="styles/book.css"/>
 </head>
 <body>
@@ -1393,14 +1393,14 @@ def build():
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 <head>
   <meta charset="utf-8"/>
-  <title>Stout and Allied Families</title>
+  <title>Stout &amp; Allied Families</title>
   <link rel="stylesheet" type="text/css" href="styles/book.css"/>
 </head>
 <body>
   <div class="title-page">
     <p class="edition-tag">Reader&#x2019;s Edition</p>
     <h1 class="book-title">STOUT</h1>
-    <p class="book-subtitle">and Allied Families</p>
+    <p class="book-subtitle">&amp; Allied Families</p>
     <p class="title-meta">Volume One · 1951</p>
     <hr class="ornament-rule"/>
     <p class="book-author">Herald F. Stout</p>
@@ -1531,7 +1531,15 @@ a {
 /* Title Page */
 .title-page {
   text-align: center;
-  margin-top: 10%;
+  text-indent: 0;
+  margin: 10% 0 0 0;
+  padding: 0;
+}
+.title-page p, .title-page h1 {
+  text-align: center;
+  text-indent: 0;
+  margin-left: 0;
+  margin-right: 0;
 }
 .edition-tag {
   font-size: 0.78em;
@@ -1541,13 +1549,18 @@ a {
   margin: 0 0 1em 0;
   text-indent: 0;
   text-align: center;
+  padding-left: 0.16em;
 }
 .book-title {
   font-size: 2.15em;
   letter-spacing: 0.1em;
+  /* letter-spacing also follows the last letter: the same space before the first keeps the word centred */
+  padding: 0 0 0 0.1em;
   color: #1f4b82;
   margin: 0 0 0.15em 0;
   font-weight: bold;
+  text-align: center;
+  text-indent: 0;
 }
 .book-subtitle {
   font-size: 1.3em;
@@ -1564,6 +1577,7 @@ a {
   margin: 0.5em 0 1.2em 0;
   text-indent: 0;
   text-align: center;
+  padding-left: 0.12em;
 }
 .ornament-rule {
   border: none;
@@ -2078,7 +2092,7 @@ p.figcaption, p.caption {
     <meta name="dtb:totalPageCount" content="0"/>
     <meta name="dtb:maxPageNumber" content="0"/>
   </head>
-  <docTitle><text>Stout and Allied Families</text></docTitle>
+  <docTitle><text>Stout &amp; Allied Families</text></docTitle>
   <navMap>
 {ncx_points}
   </navMap>
@@ -2104,16 +2118,16 @@ p.figcaption, p.caption {
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="BookId" xml:lang="en">
   <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     <dc:identifier id="BookId">{book_uid}</dc:identifier>
-    <dc:title>Stout and Allied Families</dc:title>
+    <dc:title>Stout &amp; Allied Families</dc:title>
     <dc:creator id="creator">Herald F. Stout</dc:creator>
     <meta refines="#creator" property="role" scheme="marc:relators">aut</meta>
     <meta refines="#creator" property="file-as">Stout, Herald F.</meta>
     <dc:language>en</dc:language>
     <dc:date>1951</dc:date>
     <dc:publisher>The Eagle Press, Dover, Ohio (Reader&#x2019;s Edition)</dc:publisher>
-    <dc:description>Volume One of Stout and Allied Families by Captain Herald F. Stout, United States Navy (1951). Responsive Kindle &amp; Mobile Reader&#x2019;s Edition with decoded plain-English entries, table-free person cards, interactive Parent/Child family-tree links, clickable Table of Contents, linked Index, and restored upright maps and family photographs.</dc:description>
+    <dc:description>Volume One of Stout &amp; Allied Families by Captain Herald F. Stout, United States Navy (1951). Responsive Kindle &amp; Mobile Reader&#x2019;s Edition with decoded plain-English entries, table-free person cards, interactive Parent/Child family-tree links, clickable Table of Contents, linked Index, and restored upright maps and family photographs.</dc:description>
     <meta property="dcterms:modified">{datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}</meta>
-    <dc:source>Stout and Allied Families, Volume One. Dover, Ohio: The Eagle Press, 1951. Scan: Internet Archive, stoutalliedfamil00stou (Allen County Public Library Genealogy Center).</dc:source>
+    <dc:source>Stout &amp; Allied Families, Volume One. Dover, Ohio: The Eagle Press, 1951. Scan: Internet Archive, stoutalliedfamil00stou (Allen County Public Library Genealogy Center).</dc:source>
     <meta property="schema:accessMode">textual</meta>
     <meta property="schema:accessMode">visual</meta>
     <meta property="schema:accessModeSufficient">textual</meta>

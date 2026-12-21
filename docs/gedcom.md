@@ -1,23 +1,23 @@
 # The GEDCOM export
 
-`build/Stout and Allied Families.ged` is the family in GEDCOM 5.5.1, the format genealogy programs import (Ancestry,
+`build/Stout & Allied Families.ged` is the family in GEDCOM 5.5.1, the format genealogy programs import (Ancestry,
 FamilySearch, MyHeritage, Gramps, RootsMagic, Family Tree Maker, …).
 
 ```sh
 python3 scripts/build_epub.py       # the export reads the built EPUB
-python3 scripts/export_gedcom.py    # writes build/Stout and Allied Families.ged
+python3 scripts/export_gedcom.py    # writes build/Stout & Allied Families.ged
 ```
 
 ## What's in it
 
-About 13,000 people and 6,800 families:
+About 13,000 people and 6,000 families:
 
 - **Everyone with a card**, with:
   - their name and the book's code (as `REFN`, so you can find them in the book);
   - their sex, and birth, death and burial dates and places, where the book gives them;
   - a Revolutionary War event if marked `(R)`;
   - the card's text as a note;
-  - a citation: *Stout and Allied Families*, page and PDF page.
+  - a citation: *Stout & Allied Families*, page and PDF page.
 - **Every child listed** in a card who has no card of their own, with their years and their own marriages.
 - **Every spouse** the book names, with their years where given.
 - **Families** for each marriage, with the date and place.
@@ -37,6 +37,14 @@ About 13,000 people and 6,800 families:
   state or country ("Hopewell, N. J."). When it can't tell where the place ends, it leaves the place out; the full
   text is still in the note.
 
+- **Misread codes.** A code in a children's list can be misread so it points to somebody else's entry. A child is
+  linked to the entry with that code only if the entry is one generation down and doesn't name a different parent
+  who has an entry of their own; otherwise the child gets a record of their own from the list. Each person is a
+  child in one family at most.
+- **Entries split across two cards** (same code, same first name) are one person.
+- **Names** lose OCR debris: footnote numbers stuck to them ("Stout209"), years, stray marks. A spouse line without
+  a readable name makes no spouse and no empty family; the marriage stays in the note.
+
 ## Use it carefully
 
 The text comes from an AI OCR, so the file carries its misreadings (see
@@ -52,5 +60,5 @@ mode:
 
 ```sh
 python3 -m venv /tmp/gedenv && /tmp/gedenv/bin/pip install python-gedcom
-/tmp/gedenv/bin/python -c "from gedcom.parser import Parser; p = Parser(); p.parse_file('build/Stout and Allied Families.ged', strict=True); print(len(p.get_root_child_elements()), 'records')"
+/tmp/gedenv/bin/python -c "from gedcom.parser import Parser; p = Parser(); p.parse_file('build/Stout & Allied Families.ged', strict=True); print(len(p.get_root_child_elements()), 'records')"
 ```

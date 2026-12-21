@@ -1,10 +1,11 @@
 # Stout & Allied Families — Reader's Edition
 
-An EPUB3 edition of **Stout and Allied Families**, Volume One (1951), by Captain Herald F. Stout, United States
+An EPUB3 edition of **Stout & Allied Families**, Volume One (1951), by Captain Herald F. Stout, United States
 Navy. It's rebuilt from an AI OCR of the scanned book so it reads comfortably on a phone or an e-reader (Kindle
 Colorsoft with KOReader, Apple Books, Moon+ Reader, ReadEra).
 
-The finished book is **`build/Stout and Allied Families.epub`**.
+The finished book is **`build/Stout & Allied Families.epub`**. There's also a typeset PDF of it
+(`build/Stout & Allied Families.pdf`, made by `scripts/build_pdf.py`; not kept in git) and a GEDCOM file.
 
 ## What the edition adds
 
@@ -20,7 +21,7 @@ The finished book is **`build/Stout and Allied Families.epub`**.
   modes are respected.
 - **Print page numbers.** "Go to page" in Apple Books and KOReader uses the 1951 page numbers, and each page
   marker also gives the page of the scan (`orig. p. 24 · scan p. 58`).
-- **A GEDCOM file** for genealogy programs: about 13,000 people and 6,800 families, each citing the book page
+- **A GEDCOM file** for genealogy programs: about 13,000 people and 6,000 families, each citing the book page
   (see [docs/gedcom.md](docs/gedcom.md)).
 - **The illustrations** — 20 maps, photographs and coats of arms, upright, with captions — and a new cover.
 
@@ -30,8 +31,8 @@ The finished book is **`build/Stout and Allied Families.epub`**.
 Stout & Allied Families/
 ├── README.md                     this file
 ├── original/                     the book as received — never edited
-│   ├── Stout and Allied Families, Vol. 1 (1951) - scan.pdf   the scanned book, 932 pages
-│   └── Stout and Allied Families, Vol. 1 (1951) - OCR.md     the AI OCR of that scan, as it came out
+│   ├── Stout & Allied Families, Vol. 1 (1951) - scan.pdf   the scanned book, 932 pages
+│   └── Stout & Allied Families, Vol. 1 (1951) - OCR.md     the AI OCR of that scan, as it came out
 ├── artwork/
 │   ├── cover.jpg                 the edition's cover
 │   └── illustrations/            the 20 illustrations, named by book page (p503-…, p552-…)
@@ -40,6 +41,7 @@ Stout & Allied Families/
 │   ├── people.py                 reads the person cards back out as records
 │   ├── reader_aids.py            ancestry lines and the Index of People
 │   ├── export_gedcom.py          writes the GEDCOM file for genealogy programs
+│   ├── build_pdf.py              typesets the EPUB as a 6 × 9 inch PDF (needs WeasyPrint)
 │   ├── check_epub.py             checks the EPUB and counts known problems
 │   └── find_ocr_errors.py        writes the proofreading worklist
 ├── proofreading/
@@ -53,8 +55,9 @@ Stout & Allied Families/
 │   ├── gedcom.md                 the GEDCOM export
 │   └── known-issues.md           what's still imperfect, and why
 └── build/
-    ├── Stout and Allied Families.epub
-    └── Stout and Allied Families.ged
+    ├── Stout & Allied Families.epub
+    ├── Stout & Allied Families.ged
+    └── Stout & Allied Families.pdf   (not in git: 23 MB; attached to the releases)
 ```
 
 All the corrections live in `scripts/build_epub.py`. The files in `original/` stay exactly as they came, so the
@@ -65,11 +68,12 @@ edition can always be rebuilt from scratch and every change to the text can be t
 Python 3 (tested with 3.15), nothing to install:
 
 ```sh
-python3 scripts/build_epub.py     # about a second; writes build/Stout and Allied Families.epub
+python3 scripts/build_epub.py     # about a second; writes build/Stout & Allied Families.epub
 python3 scripts/check_epub.py     # should report 0 XML errors and 0 broken links
 python3 scripts/export_gedcom.py  # the GEDCOM file
+python3 scripts/build_pdf.py      # the PDF, about two minutes (brew install weasyprint)
 python3 scripts/find_ocr_errors.py  # the proofreading worklist
-epubcheck "build/Stout and Allied Families.epub"   # the official validator (brew install epubcheck)
+epubcheck "build/Stout & Allied Families.epub"   # the official validator (brew install epubcheck)
 ```
 
 ## History

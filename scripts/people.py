@@ -5,7 +5,7 @@ records, for the people index and ancestry lines (build_epub.py), the proofreadi
 and the GEDCOM export (export_gedcom.py).
 
     from people import read_epub, read_chapters
-    book = read_epub("build/Stout and Allied Families.epub")
+    book = read_epub("build/Stout & Allied Families.epub")
     for p in book.people: print(p.code, p.name, p.born_year, p.page)
 """
 import html

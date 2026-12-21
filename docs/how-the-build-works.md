@@ -1,7 +1,7 @@
 # How the build works
 
-`scripts/build_epub.py` reads `original/Stout and Allied Families, Vol. 1 (1951) - OCR.md` and the files in
-`artwork/`, and writes `build/Stout and Allied Families.epub`. It uses only the Python standard library and runs in
+`scripts/build_epub.py` reads `original/Stout & Allied Families, Vol. 1 (1951) - OCR.md` and the files in
+`artwork/`, and writes `build/Stout & Allied Families.epub`. It uses only the Python standard library and runs in
 about a second. It never modifies its inputs.
 
 The notation it decodes is described in [the-books-notation.md](the-books-notation.md).
@@ -16,6 +16,7 @@ The notation it decodes is described in [the-books-notation.md](the-books-notati
 | `scripts/check_epub.py` | checks a built EPUB (see [checking-the-book.md](checking-the-book.md)) |
 | `scripts/find_ocr_errors.py` | the proofreading worklist (see [proofreading.md](proofreading.md)) |
 | `scripts/export_gedcom.py` | the GEDCOM file (see [gedcom.md](gedcom.md)) |
+| `scripts/build_pdf.py` | the PDF: joins the EPUB's chapters into one document, keeps the links working inside it, and typesets it with WeasyPrint at 6 × 9 inches, with running heads, page numbers, a contents page with page numbers, and the indexes in two columns |
 
 ## The steps
 
