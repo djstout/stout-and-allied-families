@@ -1,0 +1,1736 @@
+#!/usr/bin/env python3
+"""Build the modernized Kindle & Mobile Reader's Edition EPUB3 of
+'Stout and Allied Families' (Vol. 1, 1951) by Capt. Herald F. Stout, USN.
+
+Usage:
+    python3 scripts/build_epub.py
+"""
+
+import os
+import re
+import html
+import uuid
+import zipfile
+from pathlib import Path
+from html.parser import HTMLParser
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW_MD = ROOT / "source" / "stoutalliedfamil00stou.md"
+COVER_SRC = ROOT / "source" / "cover.jpg"
+IMG_DIR = ROOT / "source" / "images"
+OUT_EPUB = ROOT / "build" / "Stout and Allied Families.epub"
+
+KEEP_IDS = {
+    12: "Hunterdon County, New Jersey, in the Year 1739",
+    13: "Hunterdon County, New Jersey, in the Year 1776",
+    16: "German Ancestry in the Palatinate to Bavaria",
+    22: "Families Around Stoutsville and Amanda Township, Ohio (Map 1)",
+    23: "Circleville and Washington Township, Pickaway County, Ohio (Map 2)",
+    25: "Plat of Stoutsville, Clear Creek Township, Ohio (ca. 1850)",
+    26: "Dutch Hollow Church and Cemetery & Stout Cemetery (1825), Pickaway County, Ohio",
+    27: "Northern Northampton County, Pennsylvania",
+    28: "German Regional Coats of Arms (Nürnberg, Hessen, Ostfranken, Rheinfranken)",
+    29: "Old Stout Cemetery, Pickaway County, Ohio",
+    30: "Mr. and Mrs. Percy Ray Stout and Family",
+    31: "Dr. John Joseph Stoudt",
+    33: "View of the Town of Stout, Iowa",
+    35: "The Staudt Family Ensign",
+    38: "The Old Stoutt Homestead, near Strasburg, Ohio",
+    39: "Canal Dover and Vicinity, Tuscarawas County, Ohio",
+    40: "Children of Jefferson Stoutt",
+    41: "The Finley Arms",
+    42: "Herald F. Stout Family",
+    44: "Historic Stout Homestead",
+}
+
+PAGE_OFFSET = 34  # Verified constant offset: scan_page = orig_book_page + 34
+
+RUNNING_HEADER_PATTERNS = [
+    re.compile(r'^#{1,3}\s*RICH\s*ARD\s+STOUT\s+OF\s+NEW\s+JERSEY\s*$', re.I),
+    re.compile(r'^#{1,3}\s*STOUT\s+AND\s+ALLIED\s+FAMILIES\s*$', re.I),
+    re.compile(r'^#{1,3}\s*JOHANN\s+MICHAEL\s+ST[AO]UDT\s*$', re.I),
+    re.compile(r'^#{1,3}\s*JOHANN\s+PETER\s+ST[AO]?U[DT]T?\s*$', re.I),
+    re.compile(r'^#{1,3}\s*JOHANNES\s+ST[AO]UDT\s*$', re.I),
+    re.compile(r'^#{1,3}\s*DANIEL\s+STOUT\s*$', re.I),
+    re.compile(r'^#{1,3}\s*NICHOLAS\s+STAUDT\s*$', re.I),
+    re.compile(r'^#{1,3}\s*JOHN\s+STAUDT\s*$', re.I),
+    re.compile(r'^#{1,3}\s*INDEX\s*$', re.I),
+    re.compile(r'^#{1,3}\s*STOUT\s+INDEX\s*$', re.I),
+    re.compile(r'^<div[^>]*>\s*STOUT\s+INDEX\s*</div>\s*$', re.I),
+    re.compile(r'^<div[^>]*>\s*INDEX\s*</div>\s*$', re.I),
+    re.compile(r'^-{3,}\s*$'),
+    re.compile(r'^-\s*[ivxlcdm\d]+\s*-\s*$', re.I),
+    re.compile(r'^DD\s+DEDD\s*$'),
+]
+
+OCR_GEN_ID_FIXES = {
+    "GI": "G 1", "HI": "H 1", "KO": "K 0", "QI": "Q 1",
+    "SI": "S 1", "UI": "U 1", "B1": "B 1", "D1": "D 1",
+    "E1": "E 1", "F1": "F 1", "E0": "E 0", "C1": "C 1",
+}
+
+GEN_ID_CORE = r'(?:[A-Z]\s*\d+(?:[-.]\d+)*|[IVX]{1,4}[a-z]?|[A-Z]\s*0)'
+# 1) Bare ID line: "E 2-3", "## E 2-3", "<div ...>E 2-2</div>"
+GEN_ID_PAT = re.compile(rf'^(?:(?:#{{1,3}}\s+)|<div[^>]*>\s*)?({GEN_ID_CORE}|GI|HI|KO|QI|SI|UI)\s*(?:</div>)?\s*$')
+# 2) Same-line ID + #Parent: "E 3-11 #E 2-1", "## E 2-4 #E 1"
+GEN_AND_PARENT_PAT = re.compile(rf'^(?:(?:#{{1,3}}\s+)|<div[^>]*>\s*)?({GEN_ID_CORE})\s+#\s*({GEN_ID_CORE}(?:\s*(?:and\s+\(?[A-Z]\)?|\([^)]+\))?)?)\s*(?:</div>)?\s*$')
+# 3) Same-line ID + Person Name: "## E 4-55-4 DAVID STOUT", "### E 4-51-3.6 ANNE STOUT"
+GEN_AND_NAME_PAT = re.compile(rf'^(?:#{{1,3}}\s+)({GEN_ID_CORE})\s+([A-Z][A-Za-z.\s“”"\'()-]+(?:\d{{4}}.*)?)\s*$')
+# 4) Parent ref line: "#E 1", "#VIa and A"
+PARENT_REF_PAT = re.compile(rf'^#\s*({GEN_ID_CORE}(?:\s*(?:and\s+\(?[A-Z]\)?|\([^)]+\))?)?)\s*$')
+# 5) 1-row 2-cell header table: <table><tr><td>E 2-1</td><td>#E 1</td></tr></table>
+HEADER_TABLE_PAT = re.compile(
+    rf'^<table[^>]*>\s*<tr[^>]*>\s*<td[^>]*>\s*({GEN_ID_CORE})\s*</td>\s*<td[^>]*>\s*(#?\s*{GEN_ID_CORE}[^<]*)\s*</td>\s*</tr>\s*</table>\s*$'
+)
+REF_CODE_CELL_PAT = re.compile(r'^(?:#?\s*[A-Z]\s*\d+(?:[-.]\d*)*\.?|unmarried|d\.?\s*[iy]\.?|no\s+issue|sp|dy|di|kia|\?)\s*$', re.I)
+
+KEEP_UPPER = {"II", "III", "IV", "VI", "VII", "VIII", "USN", "USA", "USMC", "MD", "DD", "LLD", "PHD", "B.A.", "M.A."}
+KEEP_LOWER = {"the", "of", "van", "von", "de", "der", "la", "le", "and", "or", "in", "at"}
+
+
+def canonical_id(raw_id):
+    s = raw_id.strip().rstrip(".")
+    s = OCR_GEN_ID_FIXES.get(s, s)
+    s = s.lstrip("#").strip()
+    s = re.sub(r'\s+', '', s)
+    s = re.sub(r'[^A-Za-z0-9._-]', '', s)
+    return s
+
+
+def pretty_id(raw_id):
+    s = raw_id.strip().rstrip(".")
+    s = OCR_GEN_ID_FIXES.get(s, s)
+    s = s.lstrip("#").strip()
+    s = re.sub(r'^([A-Z])(\d)', r'\1 \2', s)
+    return s
+
+
+def clean_dot_leaders(s):
+    s = re.sub(r'_{4,}', '—', s)
+    s = re.sub(r'-{5,}', '—', s)
+    s = re.sub(r'\.{4,}', '—', s)
+    s = re.sub(r'(?:\.\s+){3,}\.?', '—', s)
+    return s
+
+
+def clean_inline(s):
+    s = re.sub(r'\$\s*\^\s*\{([^}]+)\}\s*\$', r'<sup>\1</sup>', s)
+    s = re.sub(r'\$\s*\^\s*([0-9a-zA-Z*†]+)\s*\$', r'<sup>\1</sup>', s)
+    s = re.sub(r'\$\s*\\(?:triangle|Delta)\s*\$', 'Δ', s)
+    s = re.sub(r'\$\s*\\star\s*\$', '★', s)
+    s = re.sub(r'\$\s*\\times\s*\$', '×', s)
+    s = re.sub(r'\$\s*\\frac\{(\d+)\}\{(\d+)\}\s*\$', r'\1/\2', s)
+    s = re.sub(r'^#{1,6}\s*$', '', s)
+    s = re.sub(r'^#{4,}\s*', '', s)
+    if '<table' not in s and '<tr' not in s:
+        s = clean_dot_leaders(s)
+        s = re.sub(r'[ \t]{2,}', ' ', s)
+        s = re.sub(r'^m\s+\.\s+', 'm. ', s)
+    return s.strip()
+
+
+def escape_preserving_tags(s):
+    tokens = []
+    def protect(m):
+        tokens.append(m.group(0))
+        return f"\x00TAG{len(tokens)-1}\x00"
+    s = re.sub(r'</?(?:sup|sub|strong|em|b|i|span|a)(?:\s+(?:class|href|id)="[^"]*")*>|<br\s*/?>', protect, s)
+    s = html.escape(s, quote=False)
+    for i, tok in enumerate(tokens):
+        s = s.replace(f"\x00TAG{i}\x00", tok)
+    return s
+
+
+def smart_title_case_name(name):
+    letters = [c for c in name if c.isalpha()]
+    if not letters or sum(1 for c in letters if c.isupper()) / len(letters) < 0.72:
+        return name
+    def fix_word(m):
+        w = m.group(0)
+        uw, lw = w.upper(), w.lower()
+        if uw in KEEP_UPPER:
+            return uw
+        if lw in KEEP_LOWER:
+            return lw
+        if lw.startswith("mc") and len(w) > 3:
+            return "Mc" + w[2].upper() + w[3:].lower()
+        if lw.startswith("o'") and len(w) > 2:
+            return "O'" + w[2].upper() + w[3:].lower()
+        return w[0].upper() + w[1:].lower()
+    res = re.sub(r"[A-Za-z']+", fix_word, name)
+    if res and res[0].islower():
+        res = res[0].upper() + res[1:]
+    return res
+
+
+def normalize_dates(s):
+    s = re.sub(r'\bca\.?\s*(\d{4})\b', r'c. \1', s)
+    s = re.sub(r'[—–-]\s*p(\d{4})\b', r'–before \1', s)
+    s = re.sub(r'\bp(\d{4})\b', r'before \1', s)
+    s = re.sub(r'[—–-]\s*a(\d{4})\b', r'–after \1', s)
+    s = re.sub(r'(\d{4})\s*[—-]\s*(\d{4})', r'\1–\2', s)
+    s = re.sub(r'(\d{4})\s*[—-](?=\s|$|\)|,)', r'\1–', s)
+    s = re.sub(r'(?<!\d)[—–-]\s*(\d{4})\b', r'd. \1', s)
+    s = re.sub(r'[—–-]\s*dy\b', ' (died young)', s)
+    s = re.sub(r'[—–-]\s*di\b', ' (died in infancy)', s)
+    s = re.sub(r'\bkia\b', 'killed in action', s)
+    s = re.sub(r'\(sep\)', '(separated)', s)
+    s = re.sub(r'\(div\)', '(divorced)', s)
+    return s
+
+
+def format_person_heading(raw_line):
+    s = raw_line.strip()
+    has_rev = bool(re.search(r'\(R\)', s))
+    s = re.sub(r'\s*\(R\)\s*', ' ', s).strip()
+    m_dt = re.search(r'\s+((?:ca\.?\s*|p|a)?\d{3,4}[.\d]?\s*[—–-]\s*(?:(?:p|a)?\d{3,4}|dy|di)?|[—–-]\s*(?:p|a)?\d{4})\s*$', s)
+    dates_str = ""
+    if m_dt:
+        dates_str = normalize_dates(m_dt.group(1).strip())
+        name_part = s[:m_dt.start()].strip()
+    else:
+        name_part = s
+    name_clean = smart_title_case_name(name_part)
+    parts_html = [escape_preserving_tags(name_clean)]
+    if dates_str:
+        parts_html.append(f' <span class="life-dates">({html.escape(dates_str)})</span>')
+    if has_rev:
+        parts_html.append(' <span class="rev-badge">Revolutionary War</span>')
+    return f'<h2 class="person-name">{"".join(parts_html)}</h2>'
+
+
+def format_bio_inline_text(s):
+    s = escape_preserving_tags(normalize_dates(s.strip()))
+    s = re.sub(r'(?:^|\s)[★☆]\s*', lambda m: (' ' if m.group(0).startswith(' ') else '') + '<span class="field-label">Born:</span> ', s)
+    s = re.sub(r'(?:^|\s)✠\s*', lambda m: (' ' if m.group(0).startswith(' ') else '') + '<span class="field-label">Died:</span> ', s)
+    s = re.sub(r'(?:^|\s)[Δ△]\s*', lambda m: (' ' if m.group(0).startswith(' ') else '') + '<span class="field-label">Buried:</span> ', s)
+    return s
+
+
+def format_bio_paragraph(s):
+    s = format_bio_inline_text(s)
+    s = re.sub(r'^bpt\.?\s+', '<span class="field-label">Baptized:</span> ', s, flags=re.I)
+    s = re.sub(r'^\+\s+', '<span class="field-label">Married at:</span> ', s)
+    s = re.sub(r'^r\s+(?=[A-Z])', '<span class="field-label">Resided:</span> ', s)
+    return f'<p class="bio">{s}</p>'
+
+
+def format_marriage_and_maybe_bio(s):
+    s = normalize_dates(s.strip())
+    bio_rest = ""
+    m_split = re.search(r'(\.\s+)(?=(?:Held|Lived|Born|Settled|Removed|Moved|Served|Farmer|Merchant|Doctor|Minister|Lawyer|Teacher|Will\b|1[5-9]\d\d\b|★|☆|✠|Δ))', s)
+    if m_split and m_split.start() > 12:
+        bio_rest = s[m_split.end():].strip()
+        s = s[:m_split.start()+1].strip()
+
+    # Strip leading "m." or "m . " cleanly (fixes "Married: . 1645")
+    m_mar = re.match(r'^m(?:\s*\.)?\s*(?:([^\swh.][^\s]*(?:\s+\d{4})?)\s+)?(?:(w|h)\b\.?\s*)?(.*)$', s)
+    if m_mar:
+        date_part = (m_mar.group(1) or "").strip()
+        rest = (m_mar.group(3) or "").strip()
+        rest = re.sub(r'\s*\+\s*', ' — at ', rest)
+        if date_part and not re.match(r'^(?:w|h)$', date_part):
+            body = f"{date_part}, {rest}" if rest else date_part
+        else:
+            body = rest if rest else "(unknown)"
+        mar_html = f'<p class="marriage"><span class="field-label">Married:</span> {escape_preserving_tags(body)}</p>'
+    else:
+        mar_html = f'<p class="marriage">{escape_preserving_tags(s)}</p>'
+
+    if bio_rest:
+        return mar_html + "\n" + format_bio_paragraph(bio_rest)
+    return mar_html
+
+
+class SimpleTableParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows = []
+        self._row = None
+        self._cell = None
+        self._cell_attrs = {}
+
+    def handle_starttag(self, tag, attrs):
+        t = tag.lower()
+        if t == "tr":
+            self._row = []
+        elif t in ("td", "th") and self._row is not None:
+            self._cell = []
+            self._cell_attrs = dict(attrs)
+        elif self._cell is not None and t in ("sup", "sub", "strong", "em", "b", "i"):
+            self._cell.append(f"<{t}>")
+        elif self._cell is not None and t == "br":
+            self._cell.append(" ")
+
+    def handle_endtag(self, tag):
+        t = tag.lower()
+        if t in ("td", "th") and self._cell is not None:
+            txt = re.sub(r'\s+', ' ', "".join(self._cell).strip())
+            colspan = int(self._cell_attrs.get("colspan", 1) or 1)
+            self._row.append((txt, colspan))
+            self._cell = None
+        elif t == "tr" and self._row is not None:
+            self.rows.append(self._row)
+            self._row = None
+        elif self._cell is not None and t in ("sup", "sub", "strong", "em", "b", "i"):
+            self._cell.append(f"</{t}>")
+
+    def handle_data(self, data):
+        if self._cell is not None:
+            self._cell.append(data)
+
+
+def parse_table_rows(tbl_html):
+    t = re.sub(r'\$\s*\^\s*\{([^}]+)\}\s*\$', r'<sup>\1</sup>', tbl_html)
+    t = re.sub(r'\$\s*\^\s*([0-9a-zA-Z*†]+)\s*\$', r'<sup>\1</sup>', t)
+    t = re.sub(r'\$\s*\\(?:triangle|Delta)\s*\$', 'Δ', t)
+    p = SimpleTableParser()
+    p.feed(t)
+    return p.rows
+
+
+def split_leading_header_from_table(tbl_html):
+    """If a multi-row OCR table begins with <tr><td>E 2-2</td><td>#E 1</td></tr>, extract that header!"""
+    rows = parse_table_rows(tbl_html)
+    if not rows or len(rows) < 2:
+        return None, tbl_html
+    first = [txt.strip() for txt, _ in rows[0] if txt.strip()]
+    if len(first) == 2 and re.fullmatch(GEN_ID_CORE, first[0]) and re.match(rf'^#?\s*{GEN_ID_CORE}', first[1]):
+        gid = pretty_id(first[0])
+        pref = first[1].lstrip("#").strip()
+        # Strip the first <tr>...</tr> from tbl_html
+        rest = re.sub(r'<tr[^>]*>.*?</tr>', '', tbl_html, count=1, flags=re.S)
+        return f"__ENTRY_HDR__|{gid}|{pref}", rest
+    return None, tbl_html
+
+
+def is_structural_line(s, mode):
+    if not s:
+        return True
+    if s.startswith(("<table", "<div", "__IMG_", "__ENTRY_HDR__", "__ORIG_PAGE__", '<p class="idx-letter')):
+        return True
+    if re.match(r'^#{1,3}\s+', s):
+        return True
+    if mode == "genealogy":
+        if PARENT_REF_PAT.match(s) or GEN_ID_PAT.match(s) or GEN_AND_PARENT_PAT.match(s) or GEN_AND_NAME_PAT.match(s):
+            return True
+        if re.match(r'^(?:m\.?\b|w\b|h\b|c\.?\s|★|☆|\+|Δ|✠|\d{1,3}\.\s+[A-Z])', s):
+            return True
+        if re.match(r'^[A-Z][A-Z.\s“”"\'()-]{2,}(?:[\d—–-]+\s*)*(?:\(R\))?\s*$', s) and len(s) < 75:
+            return True
+    if mode == "prose":
+        if re.match(r'^(?:\([a-z]\)|[A-Z]\.\s)', s):
+            return True
+    return False
+
+
+def should_join_lines(prev, curr, mode):
+    if not prev or not curr:
+        return False
+    if prev.startswith(("<table", "<div", "__IMG_", "__ENTRY_HDR__", "__ORIG_PAGE__", "#")) or curr.startswith(("<table", "<div", "__IMG_", "__ENTRY_HDR__", "__ORIG_PAGE__", "#")):
+        return False
+    if re.search(r'[A-Za-z]{2,}-$', prev) and not prev.endswith(("—", "--")) and curr[0].islower():
+        if not is_structural_line(curr, mode):
+            return True
+    if is_structural_line(prev, mode) or is_structural_line(curr, mode):
+        return False
+    if curr[0].islower() or curr[0] in ",.;:)]":
+        return True
+    if not re.search(r'[.!?:;”"\')]$', prev):
+        if len(prev) >= 34 or prev.endswith(","):
+            return True
+        if re.search(r'\b(?:the|a|an|of|to|in|for|by|with|and|or|at|from|as|are|is|was|were|due|his|her|their|our|that|which|who|where|when|this|these|those)$', prev, re.I):
+            return True
+    if mode == "genealogy":
+        if re.match(r'^(?:1[5-9]\d\d\b|Will\b|Born\b|Lived\b|Settled\b|Married\b|Buried\b|Pensioned\b|Served\b|Farmer|Merchant|Doctor|Minister|Lawyer|Teacher|Carpenter|Removed\b|Moved\b|Died\b|He\b|She\b|They\b|His\b|Her\b|In\s+1\d\d\d\b|At\s+)', curr):
+            if len(prev) >= 35 or re.match(r'^(?:1[5-9]\d\d\b|Ran\b|Born\b|Lived\b|Settled\b|Marriage\b|★|☆)', prev):
+                return True
+        if len(prev) >= 42 and not re.match(r'^(?:Only\s+one|Children|Note:)', curr):
+            return True
+    return False
+
+
+def join_wrapped_text(prev, curr):
+    if re.search(r'[A-Za-z]{2,}-$', prev) and not prev.endswith(("—", "--")) and curr and curr[0].islower():
+        return prev[:-1] + curr
+    return prev + " " + curr
+
+
+def build():
+    raw = RAW_MD.read_text(encoding="utf-8")
+
+    img_idx = 0
+    def img_placeholder(m):
+        nonlocal img_idx
+        tok = f"__IMG_{img_idx:02d}__"
+        img_idx += 1
+        return tok
+
+    raw = re.sub(
+        r'<div[^>]*>\s*<img\b[^>]*src="[^"]+"[^>]*>\s*</div>|<img\b[^>]*src="[^"]+"[^>]*>',
+        img_placeholder,
+        raw
+    )
+    assert img_idx == 52, f"Expected 52 images, got {img_idx}"
+
+    # Drop caps & targeted OCR corrections
+    raw = raw.replace("__IMG_03__", "")
+    raw = raw.replace(
+        "O MY WIFE— WHO HAS PUT UP WITH ME AND MY PURSUIT OF GENEALOGY FOR OVER TWEN-OUR YEARS.",
+        "To my wife—who has put up with me and my pursuit of genealogy for over twenty-four years."
+    )
+    raw = re.sub(r'__IMG_05__\s*WHILE\b', 'While', raw)
+    raw = re.sub(r'__IMG_07__\s*HIS BOOK', 'This book', raw)
+    raw = re.sub(r'__IMG_08__\s*ENEALOGY Has', 'Genealogy has', raw)
+    raw = re.sub(r'__IMG_09__\s*I S T O R Y Tells', 'History tells', raw)
+    raw = re.sub(r'__IMG_10__\s*RIGINALLY,\s*Most', 'Originally, most', raw)
+    raw = re.sub(r'__IMG_11__\s*HUNTERDON Is', 'Hunterdon is', raw)
+    raw = re.sub(r'__IMG_14__\s*HILE There', 'While there', raw)
+    raw = re.sub(r'__IMG_15__\s*NOW ALL MEN', 'Know all men', raw)
+    raw = raw.replace("__IMG_34__", "#")
+    raw = raw.replace("__IMG_50__", 'B')
+    raw = raw.replace("__IMG_51__", '<p class="idx-letter-heading">S</p>')
+
+    raw = raw.replace("Richard and Penelope Princin) Stout.\n\n(Van Princeton) Stout.",
+                      "Richard and Penelope (van Princin / Van Princeton) Stout.")
+    raw = raw.replace("cal51O-pl593", "ca1510–p1593")
+    raw = raw.replace("-pl805", "–p1805")
+    raw = raw.replace("S H O U T", "STOUT")
+    raw = raw.replace("THE EAGLE PRESS\n\nDover . . . . . Ohio", "The Eagle Press, Dover, Ohio")
+
+    for idx in range(52):
+        if idx not in KEEP_IDS:
+            raw = raw.replace(f"__IMG_{idx:02d}__", "")
+
+    parts = re.split(r'<!-- Page (\d+) -->', raw)
+    pages = {int(parts[i]): parts[i+1].strip() for i in range(1, len(parts), 2)}
+
+    if 537 in pages:
+        pages[537] = re.sub(r'^#\s*German Ancestry\s*\n+IN THE\s*\n+PALATINATE TO BAVARIA\s*', '', pages[537], flags=re.I)
+    if 815 in pages:
+        pages[815] = re.sub(r'^(?:DD DEDD\s*\n+)?#\s*The STOUTS\s*\n+of the\s*\n+SHENANDOAH\s*', '', pages[815], flags=re.I)
+    if 20 in pages:
+        pages[20] = re.sub(r'^#\s*PREREVOLUTION GERMAN IMMIGRANTS\s*\n+#\s*at Philadelphia\s*', '## Pre-Revolutionary German Immigrants at Philadelphia\n\n', pages[20], flags=re.I)
+    if 21 in pages:
+        pages[21] = re.sub(r'^#\s*NATURALIZATIONS\s*\n+#\s*Philadelphia\s*\n+1740—1770\s*', '## Naturalizations at Philadelphia (1740–1770)\n\n', pages[21], flags=re.I)
+    if 553 in pages:
+        pages[553] = re.sub(r'^##\s*SECTION C JOHN GEORGE STAUDT\s*\n+', '', pages[553], flags=re.I)
+        pages[553] = re.sub(r'^##\s*C 1 #VIa and A JOHANN GEORGE STAUDT 1713—1788', '## C 1\n\n#VIa and A\n\n## JOHANN GEORGE STAUDT 1713—1788', pages[553])
+
+    stout_idx_start = 890
+    for p in range(852, 929):
+        if p in pages and "STOUT INDEX" in pages[p]:
+            stout_idx_start = p
+            break
+
+    chapter_specs = [
+        ("ch03_notes.xhtml", "Notes on Form of the Book", None, [13], "prose", "Introductory"),
+        ("ch04_preface.xhtml", "Preface", None, list(range(14, 17)), "prose", "Introductory"),
+        ("ch05_introduction.xhtml", "Introduction", None, list(range(17, 20)), "prose", "Introductory"),
+        ("ch06_german_immigrants.xhtml", "Pre-Revolutionary German Immigrants & Naturalizations", "Philadelphia, 1739–1770", [20, 21], "prose", "Introductory"),
+        ("ch07_professions.xhtml", "Analysis of Professions", None, [23, 24], "prose", "Introductory"),
+        ("ch08_hunterdon.xhtml", "Hunterdon County, New Jersey", "With 1739 & 1776 Maps and Notes on Other States", list(range(25, 30)), "prose", "Introductory"),
+        ("ch09_penelope.xhtml", "The Story of Penelope Stout", None, [31, 32], "prose", "Introductory"),
+        ("ch10_will.xhtml", "Will of Richard Stout", None, [34], "prose", "Introductory"),
+        ("ch11_richard_gen1_4.xhtml", "Richard Stout of New Jersey — Generations 1–4", "Origins in England & Early New Jersey (Orig. pp. 1–49)", list(range(35, 84)), "genealogy", "English Line"),
+        ("ch12_richard_gen5.xhtml", "Richard Stout of New Jersey — Generation 5", "Orig. pp. 50–95", list(range(84, 130)), "genealogy", "English Line"),
+        ("ch13_richard_gen6.xhtml", "Richard Stout of New Jersey — Generation 6", "Orig. pp. 96–176", list(range(130, 211)), "genealogy", "English Line"),
+        ("ch14_richard_gen7.xhtml", "Richard Stout of New Jersey — Generation 7", "Orig. pp. 177–292", list(range(211, 327)), "genealogy", "English Line"),
+        ("ch15_richard_gen8.xhtml", "Richard Stout of New Jersey — Generation 8", "Orig. pp. 293–403", list(range(327, 438)), "genealogy", "English Line"),
+        ("ch16_richard_gen9_11.xhtml", "Richard Stout of New Jersey — Generations 9–11", "Orig. pp. 404–501", list(range(438, 536)), "genealogy", "English Line"),
+        ("ch17_german_ancestry.xhtml", "German Ancestry in the Palatinate to Bavaria", None, list(range(537, 542)), "genealogy", "German & Allied Lines"),
+        ("ch18_johann_jacob.xhtml", "Johann Jacob Staudt of Bucks County, Pa.", None, list(range(544, 553)), "genealogy", "German & Allied Lines"),
+        ("ch19_john_george.xhtml", "John George Staudt", None, [553], "genealogy", "German & Allied Lines"),
+        ("ch20_johann_mathias.xhtml", "Johann Mathias Staudt of Berks County, Pa.", "Bern and Heidelberg Townships", list(range(556, 561)), "genealogy", "German & Allied Lines"),
+        ("ch21_johannes_stoudt.xhtml", "Johannes Stoudt of Schuylkill County, Pa.", "1702–1773", list(range(562, 569)), "genealogy", "German & Allied Lines"),
+        ("ch22_johann_michael_1.xhtml", "Johann Michael Staudt of Berks County, Pa. — Part I", "1712–1776 (with Stoutsville & Pickaway Co. Maps)", list(range(570, 645)), "genealogy", "German & Allied Lines"),
+        ("ch23_johann_michael_2.xhtml", "Johann Michael Staudt of Berks County, Pa. — Part II", "Continued (with Photos & German Regional Arms)", list(range(645, 715)), "genealogy", "German & Allied Lines"),
+        ("ch24_peter_staudt.xhtml", "Peter Staudt of Bucks County & Ludwig Daniel Staudt", "Including Bosenbach German Ancestry", list(range(716, 756)), "genealogy", "German & Allied Lines"),
+        ("ch25_johann_peter_northampton.xhtml", "Johann Peter Staut (Stout) of Northampton County, Pa.", "With Canal Dover Map, Finley Arms & Family Photos", list(range(758, 797)), "genealogy", "German & Allied Lines"),
+        ("ch26_johann_peter_phila.xhtml", "Johann Peter Staudt of Philadelphia County, Pa.", "Northern Liberties, 1699–1777", list(range(798, 814)), "genealogy", "German & Allied Lines"),
+        ("ch27_shenandoah.xhtml", "The Stouts of the Shenandoah", None, list(range(815, 834)), "genealogy", "German & Allied Lines"),
+        ("ch28_nicholas_staudt.xhtml", "Nicholas Staudt of Ohio", "1809–1881", list(range(836, 844)), "genealogy", "German & Allied Lines"),
+        ("ch29_john_staudt.xhtml", "John Staudt of Northampton County, Pa.", None, list(range(846, 848)), "genealogy", "German & Allied Lines"),
+        ("ch30_index_general.xhtml", "General Index (Allied Families)", "Tap any page number to jump directly to that page", list(range(851, stout_idx_start)), "index", "Indexes"),
+        ("ch31_index_stout.xhtml", "Stout Index", "Tap any page number to jump directly to that page", list(range(stout_idx_start, 929)), "index", "Indexes"),
+    ]
+
+    # Map every original book page 1..813 -> target href
+    book_page_href = {}
+    for fname, title, sub, pnums, mode, _ in chapter_specs:
+        if mode == "genealogy":
+            for sp in pnums:
+                bp = sp - PAGE_OFFSET
+                if 1 <= bp <= 813 and sp in pages and pages[sp].strip():
+                    book_page_href[bp] = f"{fname}#p{bp}"
+
+    for bp in range(1, 814):
+        if bp not in book_page_href:
+            for nxt in range(bp + 1, 815):
+                if nxt in book_page_href:
+                    book_page_href[bp] = book_page_href[nxt]
+                    break
+            if bp not in book_page_href:
+                for prv in range(bp - 1, 0, -1):
+                    if prv in book_page_href:
+                        book_page_href[bp] = book_page_href[prv]
+                        break
+
+    def preprocess_chapter_lines(page_nums, mode):
+        lines = []
+        for p in page_nums:
+            if p not in pages or not pages[p].strip():
+                continue
+            if mode == "genealogy":
+                bp = p - PAGE_OFFSET
+                if 1 <= bp <= 813:
+                    lines.append(f"__ORIG_PAGE__|{bp}")
+            for raw_line in pages[p].splitlines():
+                s = raw_line.strip()
+                if not s:
+                    continue
+                if any(pat.match(s) for pat in RUNNING_HEADER_PATTERNS):
+                    continue
+                if re.match(r'^\d{1,3}$', s) and mode != "index":
+                    continue
+                s = clean_inline(s)
+                if not s:
+                    continue
+                lines.append(s)
+
+        norm = []
+        i = 0
+        while i < len(lines):
+            s = lines[i]
+            if mode == "genealogy":
+                # Merge split marriage lines (`m`/`iii`/`n` + `w`/`h`)
+                if re.match(r'^(?:m\.?|iii|n)(?:\s+[\d/ca.-]+)?$', s) and i + 1 < len(lines) and re.match(r'^(?:w|h)\b', lines[i+1]):
+                    prefix = re.sub(r'^(?:iii|n)\b', 'm', s)
+                    norm.append(prefix + " " + lines[i+1])
+                    i += 2
+                    continue
+                # Same-line "E 3-11 #E 2-1"
+                m_gp = GEN_AND_PARENT_PAT.match(s)
+                if m_gp:
+                    gid = pretty_id(m_gp.group(1))
+                    pref = m_gp.group(2).strip().lstrip("#").strip()
+                    norm.append(f"__ENTRY_HDR__|{gid}|{pref}")
+                    i += 1
+                    continue
+                # Same-line "## E 4-55-4 DAVID STOUT"
+                m_gn = GEN_AND_NAME_PAT.match(s)
+                if m_gn:
+                    gid = pretty_id(m_gn.group(1))
+                    pname = m_gn.group(2).strip()
+                    norm.append(f"__ENTRY_HDR__|{gid}|")
+                    norm.append(f"## {pname}")
+                    i += 1
+                    continue
+                # 1-row 2-cell header table OR multi-row table starting with ID + #Parent
+                if s.startswith("<table"):
+                    m_ht = HEADER_TABLE_PAT.match(s)
+                    if m_ht:
+                        gid = pretty_id(m_ht.group(1))
+                        pref = m_ht.group(2).strip().lstrip("#").strip()
+                        norm.append(f"__ENTRY_HDR__|{gid}|{pref}")
+                        i += 1
+                        continue
+                    hdr_tok, rest_tbl = split_leading_header_from_table(s)
+                    if hdr_tok:
+                        norm.append(hdr_tok)
+                        norm.append(rest_tbl)
+                        i += 1
+                        continue
+            norm.append(s)
+            i += 1
+
+        paired = []
+        i = 0
+        while i < len(norm):
+            s = norm[i]
+            if mode == "genealogy" and not PARENT_REF_PAT.match(s) and not s.startswith("__ENTRY_HDR__"):
+                m_gid = GEN_ID_PAT.match(s)
+                if m_gid:
+                    gid = pretty_id(m_gid.group(1))
+                    if i + 1 < len(norm) and PARENT_REF_PAT.match(norm[i+1]):
+                        pref = PARENT_REF_PAT.match(norm[i+1]).group(1).strip()
+                        paired.append(f"__ENTRY_HDR__|{gid}|{pref}")
+                        i += 2
+                        continue
+                    if i + 2 < len(norm) and PARENT_REF_PAT.match(norm[i+2]) and not GEN_ID_PAT.match(norm[i+1]) and not norm[i+1].startswith(("__ORIG_PAGE__", "__ENTRY_HDR__")):
+                        pref = PARENT_REF_PAT.match(norm[i+2]).group(1).strip()
+                        paired.append(f"__ENTRY_HDR__|{gid}|{pref}")
+                        paired.append(norm[i+1])
+                        i += 3
+                        continue
+                    paired.append(f"__ENTRY_HDR__|{gid}|")
+                    i += 1
+                    continue
+            paired.append(s)
+            i += 1
+
+        reflowed = []
+        for s in paired:
+            if reflowed and should_join_lines(reflowed[-1], s, mode):
+                reflowed[-1] = join_wrapped_text(reflowed[-1], s)
+            else:
+                reflowed.append(s)
+        return reflowed
+
+    # PASS 1: Preprocess all chapters & collect ALL unique family-tree anchors
+    preprocessed = {}
+    gen_id_href = {}
+    used_xml_ids = {}
+
+    for fname, title, sub, pnums, mode, grp in chapter_specs:
+        lines = preprocess_chapter_lines(pnums, mode)
+        preprocessed[fname] = lines
+        used_xml_ids[fname] = set()
+        if mode == "genealogy":
+            for s in lines:
+                if s.startswith("__ENTRY_HDR__|"):
+                    _, gid, _ = s.split("|", 2)
+                    cid = canonical_id(gid)
+                    if cid and cid not in gen_id_href:
+                        xml_id = f"id-{cid}"
+                        if xml_id not in used_xml_ids[fname]:
+                            gen_id_href[cid] = f"{fname}#{xml_id}"
+                            used_xml_ids[fname].add(xml_id)
+
+    tree_link_count = 0
+    index_link_count = 0
+
+    def resolve_tree_link(ref_text, label_prefix="", label_suffix=""):
+        nonlocal tree_link_count
+        raw_ref = ref_text.strip().lstrip("#").strip().rstrip(".")
+        m = re.match(r'^([A-Z]\s*\d+(?:[-.]\d+)*|[IVX]{1,4}[a-z]?|[A-Z]\s*0)', raw_ref)
+        if not m:
+            return None
+        cid = canonical_id(m.group(1))
+        href = gen_id_href.get(cid)
+        if not href and "." in cid:
+            href = gen_id_href.get(cid.replace(".", "-", 1))
+        if href:
+            tree_link_count += 1
+            disp = pretty_id(m.group(1))
+            return f'<a class="tree-link" href="{href}">{html.escape(label_prefix + disp + label_suffix)}</a>'
+        return None
+
+    def linkify_page_numbers(text):
+        nonlocal index_link_count
+        escaped = html.escape(text, quote=False)
+        def repl(m):
+            nonlocal index_link_count
+            num = int(m.group(1))
+            suffix = m.group(2) or ""
+            if 1 <= num <= 813 and num in book_page_href:
+                index_link_count += 1
+                return f'<a class="idx-link" href="{book_page_href[num]}">{num}{suffix}</a>'
+            return m.group(0)
+        return re.sub(r'(?<![0-9A-Za-z])(\d{1,3})(n)?(?![0-9A-Za-z])', repl, escaped)
+
+    def format_single_child_line(s):
+        clean = re.sub(r'^c\.?\s+', '', s.strip())
+        m_ref = re.search(r'\s+([A-Z]\s*\d+(?:[-.]\d+)*\.?)\s*$', clean)
+        ref_html = ""
+        if m_ref:
+            ref = m_ref.group(1)
+            clean = clean[:m_ref.start()].strip()
+            lnk = resolve_tree_link(ref, "", " →")
+            ref_html = f' <span class="child-ref-wrap">{lnk}</span>' if lnk else f' <span class="child-ref-plain">{html.escape(pretty_id(ref))}</span>'
+        clean = normalize_dates(clean)
+        return f'<p class="single-child"><span class="field-label">Child:</span> {escape_preserving_tags(clean)}{ref_html}</p>'
+
+    def render_children_card(tbl_html):
+        rows = parse_table_rows(tbl_html)
+        if not rows:
+            return ""
+        items_html = []
+        has_real_child = False
+        is_continuation = False
+
+        for row in rows:
+            non_empty = [clean_dot_leaders(txt) for txt, _ in row if txt.strip()]
+            if not non_empty:
+                continue
+            joined_all = " ".join(non_empty).strip()
+            if re.match(r'^Children\s*\(continued\):?$', joined_all, re.I):
+                is_continuation = True
+                continue
+
+            if len(non_empty) == 1:
+                txt = non_empty[0]
+                if re.match(r'^(?:m\.?\b|w\b|h\b)', txt):
+                    sp_clean = re.sub(r'^m(?:\s*\.)?\s*(?:([^\swh.][^\s]*)\s+)?(?:w|h)\b\.?\s*',
+                                      lambda m: f"Married {m.group(1)}, " if m.group(1) else "Married ",
+                                      normalize_dates(txt))
+                    sp_clean = re.sub(r'\s*\+\s*', ' — at ', sp_clean)
+                    items_html.append(f'  <li class="child-spouse-item">{escape_preserving_tags(sp_clean)}</li>')
+                else:
+                    items_html.append(f'  <li class="child-note-item">{format_bio_inline_text(txt)}</li>')
+                continue
+
+            last = non_empty[-1]
+            if REF_CODE_CELL_PAT.match(last) or re.match(r'^#?[A-Z]\s*\d', last):
+                left = " ".join(non_empty[:-1])
+                right = last
+            elif len(non_empty) == 2:
+                left, right = non_empty[0], non_empty[1]
+            else:
+                if len(last) <= 16:
+                    left = " ".join(non_empty[:-1])
+                    right = last
+                else:
+                    left = " ".join(non_empty)
+                    right = ""
+
+            left = re.sub(r'\s{2,}', ' ', left).strip()
+            left_clean = re.sub(r'^(?:c\.|t\.)\s+', '', left)
+            left_clean = re.sub(r'^c\s+(?=[A-Z])', '', left_clean)
+            left_clean = normalize_dates(left_clean)
+
+            if re.match(r'^(?:m\.?\b|w\b|h\b)', left_clean):
+                sp_clean = re.sub(r'^m(?:\s*\.)?\s*(?:([^\swh.][^\s]*)\s+)?(?:w|h)\b\.?\s*',
+                                  lambda m: f"Married {m.group(1)}, " if m.group(1) else "Married ",
+                                  left_clean)
+                sp_clean = re.sub(r'\s*\+\s*', ' — at ', sp_clean)
+                ref_html = ""
+                if right:
+                    lnk = resolve_tree_link(right, "", " →")
+                    ref_html = f' <span class="child-ref-wrap">{lnk}</span>' if lnk else f' <span class="child-status">({html.escape(normalize_dates(right))})</span>'
+                items_html.append(f'  <li class="child-spouse-item">{escape_preserving_tags(sp_clean)}{ref_html}</li>')
+                continue
+
+            has_real_child = True
+            right_html = ""
+            if right:
+                r_low = right.strip().lower().rstrip(".")
+                if r_low in ("dy", "d.y"):
+                    right_html = ' <span class="child-status">— died young</span>'
+                elif r_low in ("di", "d.i"):
+                    right_html = ' <span class="child-status">— died in infancy</span>'
+                elif r_low == "unmarried":
+                    right_html = ' <span class="child-status">— unmarried</span>'
+                elif r_low == "kia":
+                    right_html = ' <span class="child-status">— killed in action</span>'
+                else:
+                    lnk = resolve_tree_link(right, "", " →")
+                    if lnk:
+                        right_html = f' <span class="child-ref-wrap">{lnk}</span>'
+                    else:
+                        right_html = f' <span class="child-ref-plain">{html.escape(pretty_id(right))}</span>'
+
+            items_html.append(f'  <li class="child-item"><span class="child-name">{escape_preserving_tags(left_clean)}</span>{right_html}</li>')
+
+        if not items_html:
+            return ""
+        lbl = "Children (continued)" if is_continuation else ("Children" if has_real_child else "Family")
+        return f'<div class="children-box">\n<p class="children-label">{lbl}</p>\n<ul class="children-list">\n' + "\n".join(items_html) + '\n</ul>\n</div>'
+
+    def render_index_table(tbl_html, seen_letters):
+        rows = parse_table_rows(tbl_html)
+        if not rows:
+            return ""
+        max_cols = max(sum(cs for _, cs in r) for r in rows)
+
+        def make_letter_id(ch):
+            ch = ch.upper()
+            if ch not in seen_letters:
+                seen_letters.add(ch)
+                return f' id="idx-{ch}"'
+            return ""
+
+        if max_cols <= 2:
+            out_lines = []
+            for row in rows:
+                cells = [clean_dot_leaders(txt) for txt, _ in row]
+                if len(cells) == 1:
+                    txt = cells[0].strip()
+                    if txt == "Ⅶ":
+                        txt = "M"
+                    if re.fullmatch(r'[A-Z]', txt):
+                        out_lines.append(f'<p class="idx-letter-heading"{make_letter_id(txt)}>{txt}</p>')
+                    elif txt:
+                        out_lines.append(f'<p class="idx-entry">{linkify_page_numbers(txt)}</p>')
+                elif len(cells) >= 2:
+                    name_c, pg_c = cells[0].strip(), cells[1].strip()
+                    m_l = re.match(r'^([A-Z])[a-z]', name_c)
+                    pid = make_letter_id(m_l.group(1)) if (m_l and m_l.group(1) not in seen_letters) else ""
+                    sep = " — " if (name_c and pg_c) else ""
+                    out_lines.append(f'<p class="idx-entry"{pid}><span class="idx-name">{linkify_page_numbers(name_c)}</span>{sep}<span class="idx-pgs">{linkify_page_numbers(pg_c)}</span></p>')
+            return '<div class="idx-block">\n' + "\n".join(out_lines) + '\n</div>'
+
+        grid = []
+        for row in rows:
+            expanded = []
+            for txt, cs in row:
+                expanded.append(clean_dot_leaders(txt))
+                for _ in range(cs - 1):
+                    expanded.append("")
+            while len(expanded) < max_cols:
+                expanded.append("")
+            grid.append(expanded)
+
+        entries = []
+        if max_cols in (4, 6):
+            for c in range(0, max_cols, 2):
+                for r in grid:
+                    a = r[c].strip()
+                    b = r[c+1].strip() if c + 1 < max_cols else ""
+                    combined = f"{a} — {b}" if (a and b) else (a or b)
+                    if combined:
+                        entries.append(combined)
+        else:
+            for c in range(max_cols):
+                for r in grid:
+                    val = r[c].strip()
+                    if val:
+                        entries.append(val)
+
+        merged = []
+        for e in entries:
+            if e == "Ⅶ":
+                merged.append("__LETTER__M")
+                continue
+            if re.fullmatch(r'[A-Z]', e):
+                merged.append(f"__LETTER__{e}")
+                continue
+            if merged and not merged[-1].startswith("__LETTER__") and re.match(r'^\d[\d,\s n-]*$', e):
+                merged[-1] = merged[-1] + ", " + e
+            else:
+                merged.append(e)
+
+        out_lines = []
+        for m in merged:
+            if m.startswith("__LETTER__"):
+                ch = m[10:]
+                out_lines.append(f'<p class="idx-letter-heading"{make_letter_id(ch)}>{html.escape(ch)}</p>')
+            else:
+                m_g = re.match(r'^(?:—\s*)?([A-Z])[a-z.]', m)
+                pid = make_letter_id(m_g.group(1)) if (m_g and m_g.group(1) not in seen_letters and m != "STOUT") else ""
+                out_lines.append(f'<p class="idx-entry"{pid}>{linkify_page_numbers(m)}</p>')
+        return '<div class="idx-block">\n' + "\n".join(out_lines) + '\n</div>'
+
+    def render_prose_table(tbl_html):
+        rows = parse_table_rows(tbl_html)
+        if not rows:
+            return ""
+        # Shorten verbose period column headers on the Professions table so it fits narrow phone screens!
+        compact_hdrs = {
+            "Pre-Revolutionary Period": "Pre-Rev.",
+            "Revolutionary Period": "Rev.",
+            "Post-Revolutionary Period": "Post-Rev.",
+            "19th Century": "19th c.",
+            "20th Century": "20th c.",
+        }
+        out = []
+        for i, row in enumerate(rows):
+            tag = "th" if i == 0 else "td"
+            cells = []
+            for txt, cs in row:
+                label = clean_dot_leaders(txt)
+                if i == 0:
+                    label = compact_hdrs.get(label, label)
+                cells.append(f'<{tag}' + (f' colspan="{cs}"' if cs > 1 else '') + f'>{escape_preserving_tags(label)}</{tag}>')
+            out.append(f'<tr>{"".join(cells)}</tr>')
+        return '<table class="prose-table">\n' + "\n".join(out) + '\n</table>'
+
+    def render_figure(idx):
+        cap = KEEP_IDS[idx]
+        return f'<div class="figure"><img src="images/img_{idx:02d}.jpg" alt="{html.escape(cap)}"/><p class="figcaption">{html.escape(cap)}</p></div>'
+
+    def render_chapter(fname, chapter_title, subtitle, mode, reflowed):
+        blocks = []
+        if chapter_title:
+            sub_html = f'<p class="chapter-subtitle">{html.escape(subtitle)}</p>' if subtitle else ''
+            blocks.append(f'<div class="chapter-header"><h1>{html.escape(chapter_title)}</h1>{sub_html}</div>')
+
+        idx_bar_pos = None
+        seen_letters = set()
+        if mode == "index":
+            idx_bar_pos = len(blocks)
+            blocks.append("__AZ_BAR__")
+
+        emitted_ids = set()
+        first_checked = False
+        first_prose_p = True
+        in_person_card = False
+        in_card_top = False
+
+        def close_card_top():
+            nonlocal in_card_top
+            if in_card_top:
+                blocks.append('</div>')
+                in_card_top = False
+
+        def close_card():
+            nonlocal in_person_card
+            close_card_top()
+            if in_person_card:
+                blocks.append('</div>')
+                in_person_card = False
+
+        for s in reflowed:
+            if not s:
+                continue
+
+            if s.startswith("__ORIG_PAGE__|"):
+                close_card_top()
+                bp = s.split("|", 1)[1]
+                blocks.append(f'<p id="p{bp}" class="orig-page">orig. p. {bp}</p>')
+                continue
+
+            if s.startswith("__ENTRY_HDR__|"):
+                close_card()
+                _, gid, pref = s.split("|", 2)
+                cid = canonical_id(gid)
+                id_attr = ""
+                if cid and f"id-{cid}" not in emitted_ids and gen_id_href.get(cid) == f"{fname}#id-{cid}":
+                    id_attr = f' id="id-{cid}"'
+                    emitted_ids.add(f"id-{cid}")
+
+                pref_html = ""
+                if pref:
+                    lnk = resolve_tree_link(pref, "↑ Parent: ", "")
+                    if lnk:
+                        pref_html = f' <span class="parent-wrap">{lnk}</span>'
+                    else:
+                        pref_html = f' <span class="parent-plain">↑ Parent: {html.escape(pretty_id(pref))}</span>'
+
+                blocks.append(f'<div class="person-card"{id_attr}>')
+                blocks.append('<div class="card-top">')
+                blocks.append(f'<div class="card-meta"><span class="gen-badge">{html.escape(gid)}</span>{pref_html}</div>')
+                in_person_card = True
+                in_card_top = True
+                continue
+
+            m_img = re.fullmatch(r'__IMG_(\d{2})__', s)
+            if m_img:
+                idx = int(m_img.group(1))
+                if idx in KEEP_IDS:
+                    close_card()
+                    blocks.append(render_figure(idx))
+                continue
+
+            if "__IMG_" in s:
+                s = re.sub(r'__IMG_(\d{2})__', lambda m: render_figure(int(m.group(1))) if int(m.group(1)) in KEEP_IDS else "", s)
+
+            if s.startswith("<table"):
+                if mode == "index":
+                    blocks.append(render_index_table(s, seen_letters))
+                elif mode == "prose":
+                    blocks.append(render_prose_table(s))
+                else:
+                    blocks.append(render_children_card(s))
+                continue
+
+            if s.startswith('<div class="figure"'):
+                close_card()
+                blocks.append(s)
+                continue
+
+            if s.startswith('<p class="idx-letter-heading"'):
+                m_l = re.search(r'>([A-Z])<', s)
+                if m_l and m_l.group(1) not in seen_letters:
+                    ch = m_l.group(1)
+                    seen_letters.add(ch)
+                    blocks.append(f'<p class="idx-letter-heading" id="idx-{ch}">{ch}</p>')
+                else:
+                    blocks.append(s)
+                continue
+
+            m_div = re.fullmatch(r'<div[^>]*>(.*)</div>', s)
+            if m_div:
+                inner = m_div.group(1).strip()
+                if inner:
+                    blocks.append(f'<p class="caption">{escape_preserving_tags(inner)}</p>')
+                continue
+
+            plain = re.sub(r'^#{1,3}\s*', '', s).strip()
+            if not first_checked:
+                first_checked = True
+                if plain.lower() == (chapter_title or "").lower():
+                    continue
+
+            if mode == "genealogy":
+                m_pr = PARENT_REF_PAT.match(s)
+                if m_pr:
+                    pref = m_pr.group(1).strip()
+                    lnk = resolve_tree_link(pref, "↑ Parent: ", "")
+                    blocks.append(f'<p class="parent-ref-line">{lnk if lnk else "↑ Parent: " + html.escape(pretty_id(pref))}</p>')
+                    continue
+
+            m_h = re.match(r'^(#{1,3})\s+(.+)$', s)
+            if m_h:
+                lvl = len(m_h.group(1))
+                htxt = m_h.group(2).strip()
+                if mode == "genealogy":
+                    if re.match(r'^m\.?\b', htxt):
+                        close_card_top()
+                        blocks.append(format_marriage_and_maybe_bio(htxt))
+                    elif re.match(r'^c\.?\s', htxt):
+                        close_card_top()
+                        blocks.append(format_single_child_line(htxt))
+                    else:
+                        blocks.append(format_person_heading(htxt))
+                        close_card_top()
+                else:
+                    tag = "h2" if lvl <= 2 else "h3"
+                    blocks.append(f'<{tag}>{escape_preserving_tags(htxt)}</{tag}>')
+                    first_prose_p = True
+                continue
+
+            if mode == "genealogy":
+                if re.match(r'^[A-Z][A-Z.\s“”"\'()-]{2,}(?:[\d—–-]+\s*)*(?:\(R\))?\s*$', s) and len(s) < 75 and not s.startswith(("THE ", "ONLY ", "NOTE")):
+                    blocks.append(format_person_heading(s))
+                    close_card_top()
+                    continue
+                close_card_top()
+                if re.match(r'^\d{1,3}\.\s+[A-Z]', s):
+                    blocks.append(f'<p class="footnote">{escape_preserving_tags(normalize_dates(s))}</p>')
+                    continue
+                if re.match(r'^m\.?\b', s):
+                    blocks.append(format_marriage_and_maybe_bio(s))
+                    continue
+                if re.match(r'^c\.?\s+', s):
+                    blocks.append(format_single_child_line(s))
+                    continue
+                blocks.append(format_bio_paragraph(s))
+            elif mode == "index":
+                blocks.append(f'<p class="idx-note">{escape_preserving_tags(s)}</p>')
+            else:
+                cls = ' class="first-para"' if first_prose_p else ' class="prose"'
+                first_prose_p = False
+                blocks.append(f'<p{cls}>{escape_preserving_tags(s)}</p>')
+
+        close_card()
+
+        if idx_bar_pos is not None:
+            if seen_letters:
+                letters_sorted = sorted(seen_letters)
+                links = " ".join(f'<a href="#idx-{ch}">{ch}</a>' for ch in letters_sorted)
+                blocks[idx_bar_pos] = f'<div class="az-bar">{links}</div>'
+            else:
+                blocks[idx_bar_pos] = ""
+
+        body_html = "\n".join(b for b in blocks if b)
+        return f'''<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>{html.escape(chapter_title or "Stout and Allied Families")}</title>
+  <link rel="stylesheet" type="text/css" href="styles/book.css"/>
+</head>
+<body>
+{body_html}
+</body>
+</html>'''
+
+    def extract_body(xhtml_str):
+        m = re.search(r'<body>(.*)</body>', xhtml_str, re.S)
+        return m.group(1) if m else ""
+
+    chapters = []
+
+    # 0. Full-bleed SVG Cover
+    cover_xhtml = '''<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Cover</title>
+  <style type="text/css">
+    @page { margin: 0; padding: 0; }
+    html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: #142238; }
+    div { height: 100%; width: 100%; text-align: center; }
+    svg { width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <div>
+    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="100%" height="100%" viewBox="0 0 832 1248" preserveAspectRatio="xMidYMid meet">
+      <image width="832" height="1248" xlink:href="images/cover.jpg"/>
+    </svg>
+  </div>
+</body>
+</html>'''
+    chapters.append(("cover.xhtml", "Cover", cover_xhtml, False))
+
+    # 1. Title Page
+    title_xhtml = '''<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Stout and Allied Families</title>
+  <link rel="stylesheet" type="text/css" href="styles/book.css"/>
+</head>
+<body>
+  <div class="title-page">
+    <p class="edition-tag">Reader&#x2019;s Edition</p>
+    <h1 class="book-title">STOUT</h1>
+    <p class="book-subtitle">and Allied Families</p>
+    <p class="title-meta">Volume One · 1951</p>
+    <hr class="ornament-rule"/>
+    <p class="book-author">Herald F. Stout</p>
+    <p class="book-author-sub">Captain, United States Navy</p>
+    <p class="colophon-small">Originally printed by The Eagle Press, Dover, Ohio</p>
+  </div>
+</body>
+</html>'''
+    chapters.append(("ch01_title.xhtml", "Title Page", title_xhtml, True))
+
+    # 1b. Clickable In-Book Contents
+    toc_groups = [
+        ("Front Matter &amp; Introductory", [
+            ("ch02_front_matter.xhtml", "Dedication, Acknowledgment, Symbols &amp; Bibliography"),
+        ] + [(fn, html.escape(t)) for fn, t, _, _, _, grp in chapter_specs if grp == "Introductory"]),
+        ("The English Line (by Generation)", [(fn, html.escape(t)) for fn, t, _, _, _, grp in chapter_specs if grp == "English Line"]),
+        ("German &amp; Allied Lines", [(fn, html.escape(t)) for fn, t, _, _, _, grp in chapter_specs if grp == "German & Allied Lines"]),
+        ("Clickable Indexes", [(fn, html.escape(t)) for fn, t, _, _, _, grp in chapter_specs if grp == "Indexes"]),
+    ]
+    toc_body_parts = [
+        '<div class="chapter-header"><h1>Contents</h1><p class="chapter-subtitle">Interactive Reader&#x2019;s Edition</p></div>',
+        '<div class="readers-note"><p class="first-para"><strong>Navigating this edition:</strong> Tap any chapter below, tap any <strong>Child (→)</strong> or <strong>Parent (↑)</strong> code inside a family entry to walk up and down the Stout family tree, or tap any page number in the Indexes to jump directly to that page.</p></div>',
+    ]
+    for grp_title, grp_items in toc_groups:
+        toc_body_parts.append(f'<h2 class="toc-group">{grp_title}</h2>')
+        toc_body_parts.append('<ul class="toc-list">')
+        for href, label in grp_items:
+            toc_body_parts.append(f'  <li><a href="{href}">{label}</a></li>')
+        toc_body_parts.append('</ul>')
+
+    inbook_toc_xhtml = f'''<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Contents</title>
+  <link rel="stylesheet" type="text/css" href="styles/book.css"/>
+</head>
+<body>
+{chr(10).join(toc_body_parts)}
+</body>
+</html>'''
+    chapters.append(("ch01b_toc.xhtml", "Contents", inbook_toc_xhtml, True))
+
+    # 2. Front Matter (2-column phone-safe symbol guide!)
+    ack_body = extract_body(render_chapter("ack", "Acknowledgment", None, "prose", preprocess_chapter_lines([8, 9], "prose")))
+    bib_body = extract_body(render_chapter("bib", "Source Bibliography", None, "prose", preprocess_chapter_lines([12], "prose")))
+
+    symbols_html = '''<div class="chapter-header"><h1>Guide to Original Abbreviations</h1><p class="chapter-subtitle">Expanded into plain English throughout this edition</p></div>
+<table class="sym-table">
+  <tr><td class="sym-key">c. / ca</td><td>circa (about)</td></tr>
+  <tr><td class="sym-key">bpt</td><td>baptized</td></tr>
+  <tr><td class="sym-key">before / p</td><td>prior to date</td></tr>
+  <tr><td class="sym-key">after / a</td><td>after date</td></tr>
+  <tr><td class="sym-key">dy / di</td><td>died young / died in infancy</td></tr>
+  <tr><td class="sym-key">kia</td><td>killed in action</td></tr>
+  <tr><td class="sym-key">(R)</td><td>Revolutionary War service</td></tr>
+  <tr><td class="sym-key">Twp. / co.</td><td>township / county</td></tr>
+  <tr><td class="sym-key">?</td><td>contested; generally accepted</td></tr>
+</table>'''
+
+    front_xhtml = f'''<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Front Matter</title>
+  <link rel="stylesheet" type="text/css" href="styles/book.css"/>
+</head>
+<body>
+  <div class="dedication">
+    <h2>Dedication</h2>
+    <p class="first-para"><em>To my wife—who has put up with me and my pursuit of genealogy for over twenty-four years.</em></p>
+  </div>
+  <hr class="section-rule"/>
+  {ack_body}
+  <hr class="section-rule"/>
+  {symbols_html}
+  <hr class="section-rule"/>
+  {bib_body}
+</body>
+</html>'''
+    chapters.append(("ch02_front_matter.xhtml", "Dedication, Symbols & Bibliography", front_xhtml, True))
+
+    for fname, title, sub, pnums, mode, _ in chapter_specs:
+        chapters.append((fname, title, render_chapter(fname, title, sub, mode, preprocessed[fname]), True))
+
+    # Phone + Kindle Colorsoft Responsive Stylesheet (Day, Sepia, and Dark-mode safe!)
+    book_css = '''/* Responsive Kindle Colorsoft + Mobile Phone Stylesheet
+   Inherits user font family & size; safe in Day, Sepia, and Dark modes. */
+body {
+  margin: 0;
+  padding: 0 0.25em;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+a {
+  color: #1f4b82;
+  text-decoration: underline;
+}
+
+/* Title Page */
+.title-page {
+  text-align: center;
+  margin-top: 10%;
+}
+.edition-tag {
+  font-size: 0.78em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8b6324;
+  margin: 0 0 1em 0;
+  text-indent: 0;
+  text-align: center;
+}
+.book-title {
+  font-size: 2.15em;
+  letter-spacing: 0.1em;
+  color: #1f4b82;
+  margin: 0 0 0.15em 0;
+  font-weight: bold;
+}
+.book-subtitle {
+  font-size: 1.3em;
+  font-style: italic;
+  margin: 0 0 0.8em 0;
+  text-indent: 0;
+  text-align: center;
+}
+.title-meta {
+  font-size: 0.86em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.78;
+  margin: 0.5em 0 1.2em 0;
+  text-indent: 0;
+  text-align: center;
+}
+.ornament-rule {
+  border: none;
+  border-top: 2px solid #8b6324;
+  width: 28%;
+  margin: 1.2em auto;
+}
+.book-author {
+  font-size: 1.18em;
+  letter-spacing: 0.05em;
+  font-weight: bold;
+  color: #1f4b82;
+  margin: 0.9em 0 0.2em 0;
+  text-indent: 0;
+  text-align: center;
+}
+.book-author-sub {
+  font-size: 0.9em;
+  font-style: italic;
+  margin: 0 0 2em 0;
+  text-indent: 0;
+  text-align: center;
+}
+.colophon-small {
+  font-size: 0.78em;
+  opacity: 0.72;
+  margin-top: 2.5em;
+  text-indent: 0;
+  text-align: center;
+}
+
+/* Reader's Note & In-Book TOC (thumb-friendly on phone screens!) */
+.readers-note {
+  border-left: 3px solid #8b6324;
+  padding: 0.45em 0.85em;
+  margin: 0.6em 0 1.1em 0;
+  font-size: 0.9em;
+}
+.readers-note p {
+  margin: 0;
+  text-align: left;
+  text-indent: 0;
+}
+h2.toc-group {
+  font-size: 0.86em;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #8b6324;
+  margin: 1.1em 0 0.4em 0;
+  border-bottom: 1px solid #c9bea8;
+  padding-bottom: 0.2em;
+}
+ul.toc-list {
+  list-style: none;
+  margin: 0 0 0.7em 0;
+  padding: 0;
+  page-break-inside: auto;
+}
+ul.toc-list li {
+  margin: 0.42em 0;
+  padding: 0.08em 0;
+  line-height: 1.35;
+}
+ul.toc-list a {
+  color: #1f4b82;
+  text-decoration: none;
+}
+
+.dedication {
+  text-align: center;
+  margin: 2em 0.8em;
+}
+.dedication h2 {
+  color: #1f4b82;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.92em;
+}
+.dedication p {
+  text-align: center;
+  text-indent: 0;
+}
+
+/* Chapter Headers */
+.chapter-header {
+  text-align: center;
+  margin: 0.7em 0 1.3em 0;
+  padding-bottom: 0.6em;
+  border-bottom: 2px solid #1f4b82;
+  page-break-after: avoid;
+}
+.chapter-header h1 {
+  font-size: 1.35em;
+  line-height: 1.25;
+  color: #1f4b82;
+  margin: 0 0 0.25em 0;
+  font-weight: bold;
+}
+.chapter-subtitle {
+  font-size: 0.86em;
+  font-style: italic;
+  opacity: 0.75;
+  margin: 0;
+  text-align: center;
+  text-indent: 0;
+}
+
+.section-rule {
+  border: none;
+  border-top: 1px solid #bdb7aa;
+  width: 40%;
+  margin: 1.6em auto;
+}
+
+h2 {
+  font-size: 1.1em;
+  color: #1f4b82;
+  margin: 1.15em 0 0.35em 0;
+  page-break-after: avoid;
+}
+h3 {
+  font-size: 1em;
+  margin: 0.85em 0 0.25em 0;
+  page-break-after: avoid;
+}
+
+/* Book Prose (auto-hyphenated so narrow phone screens never get white rivers!) */
+p.prose {
+  margin: 0 0 0.32em 0;
+  text-indent: 1.2em;
+  text-align: left;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  orphans: 2;
+  widows: 2;
+}
+p.first-para {
+  margin: 0 0 0.32em 0;
+  text-indent: 0;
+  text-align: left;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  orphans: 2;
+  widows: 2;
+}
+
+/* Subtle original-book page marker (target for index jumps) */
+p.orig-page {
+  font-size: 0.68em;
+  opacity: 0.58;
+  text-align: right;
+  text-indent: 0;
+  margin: 0.8em 0 0.1em 0;
+  page-break-after: avoid;
+}
+
+/* Table-free Person Cards (scales fluidly from 360px phones to 7" Kindle!) */
+.person-card {
+  margin: 1.1em 0 1.35em 0;
+  padding-top: 0.65em;
+  border-top: 1px solid #b8c2cf;
+}
+.card-top {
+  page-break-inside: avoid;
+  break-inside: avoid;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+.card-meta {
+  margin: 0 0 0.25em 0;
+  line-height: 1.6;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+.gen-badge {
+  font-weight: bold;
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  background-color: #1f4b82;
+  padding: 0.14em 0.48em;
+}
+.parent-wrap, .parent-plain {
+  font-size: 0.84em;
+  margin-left: 0.55em;
+}
+.parent-plain { opacity: 0.72; }
+.parent-ref-line {
+  font-size: 0.84em;
+  margin: 0.15em 0 0.25em 0;
+  text-indent: 0;
+}
+a.tree-link {
+  color: #1f4b82;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.08em 0.12em;
+}
+h2.person-name {
+  font-size: 1.12em;
+  font-weight: bold;
+  color: #1f4b82;
+  margin: 0.2em 0 0.3em 0;
+  line-height: 1.28;
+  page-break-after: avoid;
+}
+.life-dates {
+  font-weight: normal;
+  font-size: 0.88em;
+  opacity: 0.78;
+}
+.rev-badge {
+  font-size: 0.7em;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  color: #8b6324;
+  border: 1px solid #8b6324;
+  padding: 0.05em 0.32em;
+  margin-left: 0.25em;
+}
+.field-label {
+  font-weight: bold;
+}
+p.marriage {
+  margin: 0.2em 0 0.4em 0;
+  text-indent: 0;
+  text-align: left;
+}
+p.bio {
+  margin: 0.25em 0 0.45em 0;
+  text-indent: 0;
+  text-align: left;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  orphans: 2;
+  widows: 2;
+}
+p.single-child {
+  margin: 0.35em 0 0.45em 0;
+  padding-left: 0.7em;
+  border-left: 2px solid #9aa8ba;
+  text-indent: 0;
+  text-align: left;
+}
+
+/* Reflowable Children List */
+.children-box {
+  margin: 0.55em 0 0.65em 0;
+  padding: 0.25em 0 0.25em 0.75em;
+  border-left: 2px solid #9aa8ba;
+}
+p.children-label {
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8b6324;
+  margin: 0 0 0.3em 0;
+  text-indent: 0;
+  page-break-after: avoid;
+}
+ul.children-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+li.child-item {
+  margin: 0.35em 0;
+  padding: 0;
+  line-height: 1.48;
+}
+li.child-spouse-item {
+  margin: 0.04em 0 0.32em 0.9em;
+  font-size: 0.92em;
+  font-style: italic;
+  opacity: 0.85;
+}
+li.child-note-item {
+  margin: 0.2em 0 0.25em 0.5em;
+  font-size: 0.88em;
+  opacity: 0.85;
+}
+.child-ref-wrap {
+  font-size: 0.86em;
+  margin-left: 0.35em;
+  white-space: nowrap;
+}
+.child-ref-plain {
+  font-size: 0.84em;
+  opacity: 0.68;
+  margin-left: 0.35em;
+  white-space: nowrap;
+}
+.child-status {
+  font-size: 0.88em;
+  font-style: italic;
+  opacity: 0.75;
+}
+
+p.footnote {
+  font-size: 0.84em;
+  opacity: 0.82;
+  margin: 0.3em 0;
+  padding-left: 0.7em;
+  border-left: 2px solid #c9bea8;
+  text-indent: 0;
+  text-align: left;
+}
+sup {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+/* Compact phone-safe tables (used ONLY for Symbols & Analysis of Professions) */
+table.sym-table, table.prose-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5em 0 0.9em 0;
+  font-size: 0.86em;
+}
+table.sym-table td, table.prose-table td, table.prose-table th {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.28em 0.25em;
+  border-bottom: 1px solid #c8cdd4;
+}
+table.prose-table {
+  font-size: 0.74em;
+}
+table.prose-table th {
+  font-weight: bold;
+  color: #1f4b82;
+  border-bottom: 2px solid #1f4b82;
+}
+table.sym-table td.sym-key {
+  font-weight: bold;
+  color: #1f4b82;
+  width: 28%;
+}
+
+/* Thumb-friendly Clickable Index & A-Z Jump Bar */
+.az-bar {
+  text-align: center;
+  font-size: 0.95em;
+  line-height: 2.1;
+  margin: 0.4em 0 1em 0;
+  padding: 0.45em 0.25em;
+  border-top: 1px solid #b8c2cf;
+  border-bottom: 1px solid #b8c2cf;
+}
+.az-bar a {
+  color: #1f4b82;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 0.15em 0.32em;
+  display: inline-block;
+}
+p.idx-note {
+  font-size: 0.86em;
+  font-style: italic;
+  opacity: 0.8;
+  margin: 0.4em 0 0.8em 0;
+  text-indent: 0;
+}
+.idx-block { margin: 0.3em 0 0.8em 0; }
+p.idx-entry {
+  margin: 0.22em 0;
+  padding: 0.1em 0 0.22em 0;
+  border-bottom: 1px solid #d8dde4;
+  font-size: 0.9em;
+  line-height: 1.65;
+  text-indent: 0;
+  text-align: left;
+}
+p.idx-letter-heading {
+  font-weight: bold;
+  font-size: 1.2em;
+  color: #1f4b82;
+  margin: 0.95em 0 0.3em 0;
+  padding-bottom: 0.15em;
+  border-bottom: 2px solid #8b6324;
+  text-indent: 0;
+  page-break-after: avoid;
+}
+a.idx-link {
+  color: #1f4b82;
+  text-decoration: underline;
+  padding: 0.08em 0.12em;
+}
+
+/* Illustrations & Maps */
+div.figure {
+  text-align: center;
+  margin: 1.2em auto;
+  page-break-inside: avoid;
+}
+div.figure img {
+  max-width: 100%;
+  height: auto;
+}
+p.figcaption, p.caption {
+  font-size: 0.84em;
+  font-style: italic;
+  opacity: 0.78;
+  text-align: center;
+  text-indent: 0;
+  margin: 0.35em 0 0 0;
+}
+'''
+
+    toc_entries = [(fname, title) for fname, title, _, in_toc in chapters if in_toc]
+    nav_items = "\n".join(f'      <li><a href="{fname}">{html.escape(title)}</a></li>' for fname, title in toc_entries)
+    nav_xhtml = f'''<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Table of Contents</title>
+  <link rel="stylesheet" type="text/css" href="styles/book.css"/>
+</head>
+<body>
+  <nav epub:type="toc" id="toc">
+    <h1>Contents</h1>
+    <ol>
+{nav_items}
+    </ol>
+  </nav>
+</body>
+</html>'''
+
+    book_uid = "urn:uuid:" + str(uuid.uuid5(uuid.NAMESPACE_DNS, "stout-and-allied-families-readers-edition-1951"))
+    ncx_points = "\n".join(
+        f'''    <navPoint id="navPoint-{i+1}" playOrder="{i+1}">
+      <navLabel><text>{html.escape(title)}</text></navLabel>
+      <content src="{fname}"/>
+    </navPoint>'''
+        for i, (fname, title) in enumerate(toc_entries)
+    )
+    toc_ncx = f'''<?xml version="1.0" encoding="utf-8"?>
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">
+  <head>
+    <meta name="dtb:uid" content="{book_uid}"/>
+    <meta name="dtb:depth" content="1"/>
+    <meta name="dtb:totalPageCount" content="0"/>
+    <meta name="dtb:maxPageNumber" content="0"/>
+  </head>
+  <docTitle><text>Stout and Allied Families</text></docTitle>
+  <navMap>
+{ncx_points}
+  </navMap>
+</ncx>'''
+
+    manifest_items = [
+        '    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
+        '    <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>',
+        '    <item id="css" href="styles/book.css" media-type="text/css"/>',
+        '    <item id="cover-image" href="images/cover.jpg" media-type="image/jpeg" properties="cover-image"/>',
+    ]
+    for idx in sorted(KEEP_IDS):
+        manifest_items.append(f'    <item id="img_{idx:02d}" href="images/img_{idx:02d}.jpg" media-type="image/jpeg"/>')
+
+    spine_items = []
+    for i, (fname, _, _, _) in enumerate(chapters):
+        cid = "cover" if fname == "cover.xhtml" else f"ch_{i:02d}"
+        manifest_items.append(f'    <item id="{cid}" href="{fname}" media-type="application/xhtml+xml"/>')
+        spine_items.append(f'    <itemref idref="{cid}"/>')
+
+    content_opf = f'''<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="BookId" xml:lang="en">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:identifier id="BookId">{book_uid}</dc:identifier>
+    <dc:title>Stout and Allied Families</dc:title>
+    <dc:creator id="creator">Herald F. Stout</dc:creator>
+    <meta refines="#creator" property="role" scheme="marc:relators">aut</meta>
+    <meta refines="#creator" property="file-as">Stout, Herald F.</meta>
+    <dc:language>en</dc:language>
+    <dc:date>1951</dc:date>
+    <dc:publisher>The Eagle Press, Dover, Ohio (Reader&#x2019;s Edition)</dc:publisher>
+    <dc:description>Volume One of Stout and Allied Families by Captain Herald F. Stout, United States Navy (1951). Responsive Kindle &amp; Mobile Reader&#x2019;s Edition with decoded plain-English entries, table-free person cards, interactive Parent/Child family-tree links, clickable Table of Contents, linked Index, and restored upright maps and family photographs.</dc:description>
+    <meta property="dcterms:modified">2026-12-20T22:45:00Z</meta>
+    <meta name="cover" content="cover-image"/>
+  </metadata>
+  <manifest>
+{chr(10).join(manifest_items)}
+  </manifest>
+  <spine toc="ncx">
+{chr(10).join(spine_items)}
+  </spine>
+  <guide>
+    <reference type="cover" title="Cover" href="cover.xhtml"/>
+    <reference type="toc" title="Contents" href="ch01b_toc.xhtml"/>
+  </guide>
+</package>'''
+
+    container_xml = '''<?xml version="1.0" encoding="UTF-8"?>
+<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
+  <rootfiles>
+    <rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>
+  </rootfiles>
+</container>'''
+
+    OUT_EPUB.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(OUT_EPUB, "w") as zf:
+        zf.writestr("mimetype", "application/epub+zip", compress_type=zipfile.ZIP_STORED)
+        zf.writestr("META-INF/container.xml", container_xml, compress_type=zipfile.ZIP_DEFLATED)
+        zf.writestr("OEBPS/content.opf", content_opf, compress_type=zipfile.ZIP_DEFLATED)
+        zf.writestr("OEBPS/nav.xhtml", nav_xhtml, compress_type=zipfile.ZIP_DEFLATED)
+        zf.writestr("OEBPS/toc.ncx", toc_ncx, compress_type=zipfile.ZIP_DEFLATED)
+        zf.writestr("OEBPS/styles/book.css", book_css, compress_type=zipfile.ZIP_DEFLATED)
+        zf.write(COVER_SRC, "OEBPS/images/cover.jpg", compress_type=zipfile.ZIP_DEFLATED)
+        for idx in sorted(KEEP_IDS):
+            zf.write(IMG_DIR / f"img_{idx:02d}.jpg", f"OEBPS/images/img_{idx:02d}.jpg", compress_type=zipfile.ZIP_DEFLATED)
+        for fname, _, content, _ in chapters:
+            zf.writestr(f"OEBPS/{fname}", content, compress_type=zipfile.ZIP_DEFLATED)
+
+    print(f"Built {OUT_EPUB} ({OUT_EPUB.stat().st_size / 1024 / 1024:.2f} MB)")
+    print(f"  Unique family-tree entry anchors : {len(gen_id_href):,}")
+    print(f"  Interactive Parent/Child links   : {tree_link_count:,}")
+    print(f"  Interactive Index page links     : {index_link_count:,}")
+
+
+if __name__ == "__main__":
+    build()
