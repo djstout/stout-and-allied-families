@@ -47,10 +47,13 @@ The notation it decodes is described in [the-books-notation.md](the-books-notati
    - `index`: the two indexes, rendered as entries with page links.
 
 4. **Line clean-up** (`preprocess_chapter_lines`), for each chapter:
-   - Running page headers are dropped (`RUNNING_HEADER_PATTERNS`).
+   - Running page headers are dropped (`RUNNING_HEADER_PATTERNS`). Headers that also occur mid-page as real person
+     headings (`## DANIEL STOUT`, `NICHOLAS STAUDT`, `JOHN STAUDT`) are listed in `TOP_OF_PAGE_HEADER_PATTERNS` and
+     only stripped at the top of a page.
    - Lines the OCR broke mid-sentence are joined back up. `is_structural_line` decides which lines must stay on
-     their own: codes, headings, marriages, child lines, and so on.
-   - Every way the OCR wrote a person's code (`E 2-3`, `## E 2-4 #E 1`, a one-row table, and others) becomes one
+     their own: codes, headings, marriages, child lines, `r Place` residence lines, and so on.
+   - Every way the OCR wrote a person's code (`E 2-3`, `## E 2-4 #E 1`, `E 7-51-1121. #E 6-51-112`, `♯`/`≠` for `#`,
+     same-line missing-`#` pairs like `E 4-61-3 E 3-61`, a one-row table, and others) becomes one
      `__ENTRY_HDR__|code|parent` marker.
    - Marriage marks are joined to their spouses, in order (`m` / `m` / `w A` / `w B` → `m w A`, `m w B`). A spouse
      line with no `m` before it is treated as a marriage too.
@@ -58,22 +61,27 @@ The notation it decodes is described in [the-books-notation.md](the-books-notati
 
    - **Entry or child code?** (`mark_child_codes`) A code with no `#parent` and no name after it is usually a
      child's code from a children table the OCR broke into lines. It's marked `__CHILDCODE__` and joins the child
-     named on the line before. The exception is a code of the same generation as the card it's in: that's the next
-     entry, whose heading the OCR dropped. Its parent is then worked out from the code (E 5-62-33 → E 4-62-3).
+     named on the line before (consecutive stacked `__CHILDCODE__` runs pair top-to-bottom in place when the counts
+     match). Exceptions are a two-code missing-`#` header followed by a name (`H 7-13-1122.5` / `H 6-13-112` / Name),
+     or a code of the same generation as the card it's in: that's the next entry, whose heading the OCR dropped, and
+     its parent is worked out from the code (`E 5-62-33` → `E 4-62-3`).
 
-5. **Anchors.** Before rendering anything, every code in every chapter is registered in `gen_id_href`. This
-   includes entries hidden inside tables (`split_entry_table`), so a link from any chapter can reach any person.
-   If a code appears twice, the first one wins.
+5. **Anchors.** Before rendering anything, every code in every chapter is registered in both `chapter_gen_id_href`
+   (per chapter) and `gen_id_href` (global). This includes entries hidden inside tables (`split_entry_table`), so a
+   link from any chapter can reach any person. `resolve_tree_link` checks the current chapter first before falling
+   back globally, which keeps the two separate Roman-numeral German Ancestry tables (`ch17` and `ch24`) from
+   colliding.
 
 6. **Rendering** (`render_chapter`). In genealogy chapters:
-   - Each `__ENTRY_HDR__` opens a **person card**: code badge, `↑ Parent` link, then the name heading. If the book
-     prints a code twice (a small box, then the heading), the second replaces the empty card the first opened.
+   - Each `__ENTRY_HDR__` opens a **person card**: code badge, `↑ Parent` link, then the name heading (ALL-CAPS
+     `CAPS_NAME`, mixed-case `TITLE_NAME` at the top of a card, or a centered `<div>` heading). If the book prints a
+     code twice (a small box, then the heading), the second replaces the empty card the first opened.
    - `m …` lines become **Married:** lines (`format_marriage_and_maybe_bio`).
    - Children come from tables (`render_children_card`) or from lines of their own (`CHILD_LINE_PAT`). Runs of them
      are gathered into one **Children** list. A child's code becomes a link if that child has an entry. A code the
      OCR cut short (`E 4-52-`) is shown but not linked, so it can't point at the wrong person.
-   - A table holding whole entries (code row, NAME row, marriages, notes, children) is split back into entries by
-     `split_entry_table`.
+   - A table holding whole entries (code row, ALL-CAPS or mixed-case NAME row, marriages, notes, children) or ending
+     with a trailing `[code | #parent]` row for the next entry is split back into entries by `split_entry_table`.
    - Other lines become paragraphs, with the symbols written out (`format_bio_paragraph`).
 
    In the indexes (`render_index_table`), the OCR'd table columns are read top to bottom, as printed. A cell holding
@@ -104,8 +112,9 @@ Always rebuild and run the checker afterwards (see [checking-the-book.md](checki
 python3 scripts/build_epub.py && python3 scripts/check_epub.py
 ```
 
-**Fix an OCR mistake in the text.** Add a `raw = raw.replace("wrong", "right")` line to the targeted corrections
-in step 2. Make the "wrong" text long enough to be unique. Don't edit the file in `original/`.
+**Fix an OCR mistake in the text.** Add a `(pdf_page, "wrong", "right")` tuple to `PROOFREADING` near the top of
+`scripts/build_epub.py` (see [proofreading.md](proofreading.md)). Make the "wrong" text long enough to appear
+exactly once in the OCR file — the build stops if it doesn't. Don't edit the files in `original/`.
 
 **Fix a mistake that happens in many places.** Find the rule responsible in the steps above, and change the rule
 rather than adding dozens of one-off replacements. Then compare the full text before and after (see the checking

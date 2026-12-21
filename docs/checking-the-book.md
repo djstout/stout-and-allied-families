@@ -18,8 +18,8 @@ As of December 2026:
 mimetype first and stored : yes
 XML errors                : 0
 broken internal links     : 0
-person cards              : 2564
-family-tree links         : 19586
+person cards              : 2623
+family-tree links         : 23936
 index page links          : 16451
 known problems left:
   married_unknown           : 0

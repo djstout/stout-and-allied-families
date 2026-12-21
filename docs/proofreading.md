@@ -25,9 +25,9 @@ What it checks:
 | Parent codes that match no entry | every ↑ Parent should exist |
 | Index page numbers that may be misread | an indexed name is on the page the index gives |
 
-The worklist doesn't prove anything; it says where to look. When this was set up, a sample of eight items checked
-against the scan found five OCR errors, one mistake in the book itself, one that needed the next page, and one
-where the OCR had dropped a whole line.
+The worklist doesn't prove anything; it says where to look. Across proofreading passes so far, it has dropped from
+784 items to 185 (295 scan-verified fixes in `PROOFREADING` and 80 confirmed 1951 book print mistakes logged in
+`proofreading/book-errors.md`).
 
 ## 2. Look at the scan
 
@@ -48,8 +48,9 @@ PROOFREADING = [
 
 The OCR text must appear exactly once in the OCR file; the build stops if it doesn't, so a correction can never
 silently stop applying. Copy a few words around the mistake from the OCR file to make it unique. Write the
-replacement the way the OCR would have written it correctly (ALL-CAPS headings, `—` dashes, `m` / `w` / `h`
-shorthand), so the build's rules handle it like any other entry.
+replacement the way the OCR would have written it correctly (ALL-CAPS headings in the earlier chapters or mixed-case
+headings in the later German chapters, `—` dashes, `m` / `w` / `h` shorthand), so the build's rules handle it like
+any other entry.
 
 **If the book itself is wrong** (the scan prints the mistake), add it to `proofreading/book-errors.md`, and leave
 the text as printed. An edition shouldn't silently rewrite its source.

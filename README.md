@@ -31,7 +31,7 @@ rebuilds the whole book from a scan, so you can read it on a phone and move thro
 |---|---|
 | [**EPUB**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.epub) | For a phone, tablet or e-reader: Apple Books, KOReader, Moon+ Reader, ReadEra, Thorium and others. This is the edition at its best: the family tree and indexes are a tap away. |
 | [**PDF**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.pdf) | For a computer, or for printing: 1,652 pages at 6 × 9 inches, with every link working. |
-| [**GEDCOM**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.ged) | The family tree as data, for genealogy software: 13,060 people and 6,028 families, each citing the book page. [What's a GEDCOM file?](#whats-a-gedcom-file) |
+| [**GEDCOM**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.ged) | The family tree as data, for genealogy software: 13,173 people and 6,153 families, each citing the book page. [What's a GEDCOM file?](#whats-a-gedcom-file) |
 
 ### The original book
 
@@ -48,8 +48,8 @@ AI OCR text this edition is built from (made with ScanRead.AI) are also attached
 
 - **A family tree you can walk.** Every person has their own entry. Tap **↑ Parent** to go up a generation, a
   child's code (`E 6-12-712 →`) to go down, or any name in the entry's **Line** to jump to that ancestor.
-- **An Index of People.** About 12,000 names from A to Z: everyone with an entry, every child listed, and every
-  spouse, each linking straight to the right place.
+- **An Index of People.** Over 12,700 entries (12,709) from A to Z: everyone with an entry, every child listed, and
+  every spouse, each linking straight to the right place.
 - **Working indexes.** The book's General and Stout indexes have an A–Z bar, and each of their 16,451 page
   numbers jumps to that page of the original.
 - **Plain English.** The book's shorthand is written out: ★ Born, ✠ Died, Δ Buried, `m w` / `m h` Married, `dy`
@@ -90,16 +90,20 @@ linked some children to the wrong parents.
 
 ## How accurate is it?
 
-The text comes from an AI reading (OCR) of a 75-year-old scan, made with ScanRead.AI. Most of it is right, but there are misread dates,
-names and codes. The build fixes what it can, and lists the rest:
+The text comes from an AI reading (OCR) of a 75-year-old scan, made with ScanRead.AI. Every automated anomaly found
+across the book has been checked against the 1951 scan and Apple Vision second-pass OCR: 295 scan-verified corrections
+now live in `PROOFREADING` in `scripts/build_epub.py` (restoring dropped pages, headings, marriages, children, and 31
+pages of bottom footnotes), and all 2,623 person cards have their printed headings.
 
-- [`proofreading/worklist.md`](proofreading/worklist.md) lists about 780 places a computer check found suspicious:
-  impossible dates, children out of order, names that differ between a list and an entry, and so on. Each gives the
-  page of the scan to check.
-- [`proofreading/book-errors.md`](proofreading/book-errors.md) records mistakes in the book itself, which this
-  edition keeps as printed.
+- [`proofreading/worklist.md`](proofreading/worklist.md) is down from 784 to 185 remaining items — 0 missing or
+  garbled names, 0 impossible or conflicting dates, and 0 differing names between parent lists and entries. The
+  remaining 185 (17 unusual codes, 15 unmatched parent references, and 153 index page numbers) are almost entirely
+  inconsistencies printed in the 1951 book itself.
+- [`proofreading/book-errors.md`](proofreading/book-errors.md) records 80 scan-confirmed mistakes in the 1951 book
+  itself, which this edition keeps as printed.
 
-Before you rely on a fact, especially in the GEDCOM file, check it against the scan. Every entry gives its page.
+Even so, an unindexed typo or misread digit can slip past automated checks. Before you rely on a fact — especially in
+the GEDCOM file — check it against the scan. Every entry gives its page.
 
 ### Found a mistake?
 

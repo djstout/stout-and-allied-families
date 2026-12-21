@@ -10,7 +10,7 @@ python3 scripts/export_gedcom.py    # writes build/Stout & Allied Families.ged
 
 ## What's in it
 
-About 13,000 people and 6,000 families:
+13,173 people and 6,153 families (6,795 births with a date, 2,758 places):
 
 - **Everyone with a card**, with:
   - their name and the book's code (as `REFN`, so you can find them in the book);
@@ -25,8 +25,8 @@ About 13,000 people and 6,000 families:
 ## How it decides things
 
 - **Sex.** It comes from the book's `w` (wife) / `h` (husband) where a marriage line gives it. Otherwise it follows
-  the book's numbering: daughters' codes are decimals (E 3-21.5), sons' are whole numbers. About 1,500 people stay
-  unknown.
+  the book's numbering: daughters' codes are decimals (E 3-21.5), sons' are whole numbers. 1,058 people stay unknown
+  (6,364 male, 5,751 female).
 - **Which marriage the children belong to.** When a person married once, the children go in that family. When they
   married more than once, the book doesn't say, so the children go in a family with that parent alone, with a note.
 - **Surnames.** Children of a Stout take the family name. Children of a daughter's line take her husband's surname

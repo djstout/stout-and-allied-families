@@ -6,22 +6,31 @@ described in [proofreading.md](proofreading.md).
 
 ## Misread names, years and codes
 
-The worklist has about 780 items: about 100 missing names, about 160 codes that don't fit the parent's, about 120
-parent codes with no entry, about 230 doubtful index numbers, and others. These are leads, not confirmed errors.
-In a sample of eight checked against the scan, five were OCR errors, one was the book's own mistake, and two
-needed more context. The confirmed ones are fixed in `PROOFREADING` in `scripts/build_epub.py`.
+The worklist started at 784 items and is now down to **185**, with 295 scan-verified OCR fixes in `PROOFREADING`
+(`scripts/build_epub.py`) and 80 confirmed 1951 book print mistakes recorded in `proofreading/book-errors.md`:
+
+- **0** missing names, **0** garbled names, **0** impossible dates, **0** children born too early or too late, **0**
+  years or names differing between parent lists and entries, and **0** children out of birth order.
+- **17** codes that don't fit the parent's (all printed that way in the 1951 book: cross-references or author
+  numbering jumps).
+- **15** parent codes that match no entry (compound/alias references such as `VIa and A` or `VIId (J 1)`, plus
+  children whose parent's own code is a confirmed 1951 print typo like `E 6-56-16`, `J 6-13-611`, or `K 5-11-23`).
+- **153** index page numbers whose name doesn't appear on that page (almost entirely off-by-one or misprinted page
+  numbers in the 1951 indexes themselves).
 
 ## Names taken from the parent's list
 
-When the OCR dropped a person's heading, the build names the card from the parent's list of children, plus the
-parent's surname, or the husband's for a daughter's line (about 170 cards). The printed heading may give more,
-such as a middle name or a death year. The rest, about 100, still have no name and are in the worklist.
+When the OCR drops a person's heading, `reader_aids.py` can infer the card's name from the parent's list of children
+plus the parent's surname (or the husband's for a daughter's line). After proofreading against the scan, **0 cards**
+currently rely on inferred names and **0** are unnamed across all 2,623 person cards — every entry carries its printed
+heading.
 
 ## Lines the OCR dropped or invented
 
-Occasionally the OCR left out a line (Henrietta Stout's marriage to Oscar S. Hurley, p. 217) or invented one ("John
-Reed Ives 1976", p. 87). Nothing can detect these reliably. The index check catches some dropped names, because the
-index says a name is on a page where the text no longer has it.
+The OCR occasionally dropped a line, a footnote, or even a full page (printed p. 659 / PDF 693) or invented stray
+text. Cross-checking the indexes and an Apple Vision second-pass OCR against the scan caught and restored p. 659, 31
+pages of dropped bottom footnotes, and dozens of dropped marriages, spouses and children, though rare unindexed
+omissions could still exist.
 
 ## Repeated lines
 
