@@ -53,7 +53,10 @@ h2, h3, h4 { bookmark-level: none; }
 /* person cards and figures keep together where they can */
 .person-card { page-break-inside: auto; }
 .card-top, .figure { page-break-inside: avoid; }
-.figure img { max-height: 6.8in; }
+.pdf-figure { page-break-inside: avoid; text-align: center; margin: 0.8em 0; }
+.pdf-figure img { max-width: 100%; max-height: 6.3in; }
+.pdf-figure .figcaption { margin: 0.35em 0 0 0; text-align: center; text-indent: 0; font-style: italic; }
+.pdf-figure .fignote { margin: 0.2em 0 0 0; text-align: center; text-indent: 0; font-size: 0.85em; opacity: 0.8; }
 a { color: #1f4b82; text-decoration: none; }
 
 /* the running head reads the whole title: keep the dash between its two parts in the text, out of sight */
@@ -74,6 +77,21 @@ span.people-code { font-size: 0.85em; }
 
 def body_of(x):
     return x[x.index(">", x.index("<body")) + 1:x.rindex("</body>")]
+
+
+def svg_figure_to_html(m):
+    """The EPUB draws each picture and its captions as one SVG so e-readers keep them on one page. WeasyPrint
+    doesn't draw images inside SVG, and keeps an ordinary figure together anyway: use a plain picture and captions."""
+    svg = m.group(1)
+    src = re.search(r'xlink:href="([^"]+)"', svg).group(1)
+    alt = re.search(r'aria-label="([^"]*)"', svg).group(1)
+
+    def lines(cls):
+        t = re.search(rf'<text class="{cls}"[^>]*>(.*?)</text>', svg, re.S)
+        return " ".join(re.findall(r'<tspan[^>]*>(.*?)</tspan>', t.group(1))) if t else ""
+    cap, note = lines("figcaption-svg"), lines("fignote-svg")
+    return (f'<div class="figure pdf-figure"><img src="{src}" alt="{alt}"/>'
+            f'<p class="figcaption">{cap}</p>' + (f'<p class="fignote">{note}</p>' if note else "") + "</div>")
 
 
 def main():
@@ -101,7 +119,7 @@ def main():
             f, _, frag = target.partition("#")
             f = stem(f) if f else here
             return f'href="#{f}--{frag}"' if frag else f'href="#{f}"'
-        return re.sub(r'href="([^"]+)"', href, x)
+        return re.sub(r'(?<![:\w])href="([^"]+)"', href, x)
 
     sections = []
     for f in files:
@@ -110,7 +128,8 @@ def main():
         if here == "cover":
             sections.append('<section class="cover-page" id="cover"><img src="images/cover.jpg" alt="Cover"/></section>')
             continue
-        b = fix_links(body_of(x), here)
+        b = re.sub(r'<div class="figure"[^>]*>(<svg.*?</svg>)</div>', svg_figure_to_html, body_of(x), flags=re.S)
+        b = fix_links(b, here)
         if here == "ch01b_toc":
             b = b.replace("Interactive Reader&#x2019;s Edition", "Reader&#x2019;s Edition")
             b = re.sub(r'<div class="readers-note">.*?</div>',

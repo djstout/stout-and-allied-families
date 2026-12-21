@@ -192,6 +192,9 @@ def read_chapters(chapters):
         for i, m in enumerate(marks):
             end = marks[i + 1].start() if i + 1 < len(marks) else len(body)
             pages[int(m.group(1))] = pages.get(int(m.group(1)), "") + " " + text(body[m.end():end])
+        # a picture can sit after the entry it was printed in: its caption belongs to the page it's printed on
+        for f in re.finditer(r'<div class="figure" data-page="(\d+)">(.*?)</svg></div>', body, re.S):
+            pages[int(f.group(1))] = pages.get(int(f.group(1)), "") + " " + text(f.group(2))
         starts = [m for m in CARD_SPLIT.finditer(body)]
         for i, m in enumerate(starts):
             end = starts[i + 1].start() if i + 1 < len(starts) else len(body)

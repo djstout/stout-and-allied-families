@@ -25,7 +25,15 @@ The notation it decodes is described in [the-books-notation.md](the-books-notati
 
 1. **Images → placeholders.** Each of the 52 `<img>` tags becomes `__IMG_00__` … `__IMG_51__`, numbered in
    order. The build stops if there aren't exactly 52, because the numbering would shift. `ILLUSTRATIONS` at the top
-   of the script lists the 20 kept, with their caption and file. The others are removed.
+   of the script lists the 20 kept, with their caption, file and, if the book prints one under the picture, that
+   caption too. The others are removed. Text the OCR read off the pictures themselves (map labels, the names on the
+   coats of arms, printed captions) is listed in `PICTURE_TEXT` by PDF page and taken out of the running text.
+
+   Each picture is drawn with its captions as one SVG graphic, so a reader never splits the picture across pages or
+   leaves its caption on the next one, and the graphic scales to fit the screen. A picture printed in the middle of
+   a family entry goes after the entry (or before the next section heading), so the entry stays whole; a sentence
+   it cut in two ("1926 Graduate (BSc) US" | picture | "Naval Academy") is joined again. In the prose chapters a
+   picture that lands mid-paragraph goes after the paragraph.
 
 2. **Targeted corrections.** A short list of fixes for specific OCR mistakes: drop-cap words the OCR split ("HIS
    BOOK" → "This book"), the dedication, a few garbled dates, and chapter title pages. Search for
@@ -105,6 +113,8 @@ doc) to make sure nothing else changed.
 **Change or add an illustration.**
 1. Put the image in `artwork/illustrations/`, named `p<printed page>-<short-description>.jpg`.
 2. Edit its entry in `ILLUSTRATIONS`. The number is the image's position among the OCR's 52 `<img>` tags.
+3. If the OCR turned words on the picture into text, list those lines under the PDF page in `PICTURE_TEXT`. A line
+   the page has twice is listed twice.
 
 **Move a chapter boundary or rename a chapter.** Edit `chapter_specs`. The page lists are PDF page numbers.
 

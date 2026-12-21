@@ -15,6 +15,8 @@ import html
 import uuid
 import datetime
 import zipfile
+import struct
+import textwrap
 from pathlib import Path
 from html.parser import HTMLParser
 import sys
@@ -40,19 +42,61 @@ ILLUSTRATIONS = {
     26: ('Dutch Hollow Church and Cemetery & Stout Cemetery (1825), Pickaway County, Ohio', "p569-dutch-hollow-church-and-stout-cemetery-ohio.jpg"),
     27: ('Northern Northampton County, Pennsylvania', "p601-northern-northampton-county-pa.jpg"),
     28: ('German Regional Coats of Arms (Nürnberg, Hessen, Ostfranken, Rheinfranken)', "p623-german-regional-coats-of-arms.jpg"),
-    29: ('Old Stout Cemetery, Pickaway County, Ohio', "p661-old-stout-cemetery-pickaway-county-ohio.jpg"),
-    30: ('Mr. and Mrs. Percy Ray Stout and Family', "p672-percy-ray-stout-and-family.jpg"),
+    29: ('Old Stout Cemetery, Pickaway County, Ohio', "p661-old-stout-cemetery-pickaway-county-ohio.jpg",
+         "See diagram on page 569 and table on page 570."),
+    30: ('Mr. and Mrs. Percy Ray Stout and Family', "p672-percy-ray-stout-and-family.jpg",
+         "Front row, left to right: Mr. and Mrs. Percy Ray Stout (p 645), Mrs. Simon S. Stout, Mrs. Louis A. Stout, "
+         "Simon S. Stout (p 657); back row: Mr. and Mrs. Guy B. Stout (p 614), Louis A. Stout (p 628)."),
     31: ('Dr. John Joseph Stoudt', "p679-dr-john-joseph-stoudt.jpg"),
-    33: ('View of the Town of Stout, Iowa', "p684-town-of-stout-iowa.jpg"),
+    33: ('View of the Town of Stout, Iowa', "p684-town-of-stout-iowa.jpg", "See page 189."),
     35: ('The Staudt Family Ensign', "p721-staudt-family-ensign.jpg"),
-    38: ('The Old Stoutt Homestead, near Strasburg, Ohio', "p727-old-stoutt-homestead-strasburg-ohio.jpg"),
+    38: ('The Old Stoutt Homestead, near Strasburg, Ohio', "p727-old-stoutt-homestead-strasburg-ohio.jpg",
+         "Built by Christian Stoutt about 1820. Frame house on Pennsylvania style. Located on old Bolivar Road "
+         "about one-half mile south of Strasburg, O."),
     39: ('Canal Dover and Vicinity, Tuscarawas County, Ohio', "p730-canal-dover-and-vicinity-ohio.jpg"),
-    40: ('Children of Jefferson Stoutt', "p754-children-of-jefferson-stoutt.jpg"),
+    40: ('Children of Jefferson Stoutt', "p754-children-of-jefferson-stoutt.jpg",
+         "Ed, Ev, Grover, Belle, Lloyd. K 5-11-24, pp 749–51."),
     41: ('The Finley Arms', "p758-finley-arms.jpg"),
-    42: ('Herald F. Stout Family', "p760-herald-f-stout-family.jpg"),
+    42: ('Herald F. Stout Family', "p760-herald-f-stout-family.jpg", "K 7-11-2431"),
     44: ('Historic Stout Homestead', "p767-historic-stout-homestead.jpg"),
 }
-KEEP_IDS = {k: caption for k, (caption, _) in ILLUSTRATIONS.items()}
+# (caption, file[, the caption printed in the book, shown under ours])
+KEEP_IDS = {k: v[0] for k, v in ILLUSTRATIONS.items()}
+
+# Text the OCR read off the pictures themselves (map labels, a coat of arms' names, captions printed under photos):
+# {PDF page: [lines]}. It's taken out of the running text; the picture shows it, and printed captions worth keeping
+# are the third item in ILLUSTRATIONS. Each line must be on the page as many times as it's listed, or the build stops.
+PICTURE_TEXT = {
+    26: ["HUNTERDON COUNTY", "NEW JERSEY", "IN THE YEAR 1739"],
+    27: ["HUNTERDON COUNTY", "NEW JERSEY", "IN THE YEAR 1776."],
+    602: ["# PLAT OF STOUTSVILLE", "LAID OUT BY BENJAMIN STOUT", "~about 1850~", "Jno. Stout's 4th Addition",
+          "tion CLEAR CREEK TOWNSHIP Benj. Stout's", "Jno. Stout's Original Plat", "3rd Add.",
+          "FIRST HOUSE, Lots 10 and 11", "FIRST MILL, Lot 68 0 1 2 3 4 5 10", "FIRST P. O., Lot 69",
+          "SCALE of FEET in HUNDREDS"],
+    603: ["DUTCH HOLLOW", "CHURCH", "and", "42", "15 14 13 12 11 10 9 8", "□ □ □ □ □ □ □ □ □",
+          "26 25 24 23 22 21 20 19 18 17 16", "□ □ □ □ □ □ □ □ □ □ □ □", "5-6-7", "STOUT", "CEMETERY", "CEMETERY",
+          "WASHINGTON TWP.",
+          "PICKAWAY COUNTY", "OHIO", "1825", "BUILT BY", "36 □ 37 GEO. STOUT", "Sandstone wall from \"Devil's Backbone\"",
+          "IRON GATE"],
+    634: ["READING", "ensylvania, and", "vicinity", "Stoucks"],
+    635: ["Northern", "NORTHAMPTON COUNTY", "Pennsylvania"],
+    657: ["II. Westfranken. XI. Bayern", "VI. Oberfachsen.", "Nürnberg.", "VII. Heſſen.", "Bayreuth.", "Bayreuth.",
+          "H.S.", "I. Ostfranken,",
+          "IV.", "Theinfranken.", "Speyer.", "Worms"],
+    695: ["OLD STOUT CEMETERY, PICKAWAY CO., OHIO", "See diagram on page 569 and table on page 570."],
+    706: ['<div style="text-align: center;">Front row, left to right: Mr. and Mrs. Percy Ray Stout (p 645), Mrs. Simon '
+          'S. Stout, Mrs. Louis A. Stout, Simon S. Stout (p 657); back row: Mr. and Mrs. Guy B. Stout (p 614), Louis A. '
+          'Stout (p 628).</div>'],
+    713: ["### Dr. John Joseph Stoudt"],
+    718: ['<div style="text-align: center;">View of town of Stout, Iowa (See page 189)</div>'],
+    755: ["The Staudt Family Ensign"],
+    761: ["## The Old Stoutt Homestead", "Built by Christian Stoutt about 1820", "Frame house on Pennsylvania style",
+          "Located on old Bolivar Road about", "one-half mile south of Strasburg, O."],
+    764: ["CANAL DOVER", "and vicinity", "TUSCARAWAS COUNTY", "OHIO", "(All Military Land Grant)"],
+    788: ["pp 749-51 Ed, Ev Grover Belle Lloyd", "Children of Jefferson Stoutt - K 5-11-24"],
+    792: ["THE FINLEY ARMS"],
+    794: ['<div style="text-align: center;">Herald F. Stout family - K 7-11-2431</div>'],
+}
 
 # Corrections confirmed against the scan (see docs/proofreading.md): (PDF page, OCR text, what the scan says).
 # Each OCR text must appear exactly once in the OCR file, or the build stops.
@@ -64,6 +108,22 @@ PROOFREADING = [
     (121, "John Reed Ives 1976 E 6-62-333.5\n\n", ""),     # not in the scan: invented by the OCR
     (511, "PERIE L. STOCKY 1011", "PERIE E. STOUT 1911—"),
 ]
+
+def jpeg_size(path):
+    """(width, height) of a JPEG, read from its frame header."""
+    data = Path(path).read_bytes()
+    i = 2
+    while i < len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            h, w = struct.unpack(">HH", data[i + 5:i + 9])
+            return w, h
+        i += 2 + struct.unpack(">H", data[i + 2:i + 4])[0]
+    raise ValueError(f"no JPEG frame header in {path}")
+
 
 PAGE_OFFSET = 34  # Verified constant offset: scan_page = orig_book_page + 34
 
@@ -513,6 +573,21 @@ def build():
         if n != 1:
             raise SystemExit(f"PROOFREADING (PDF page {pdf_page}): the OCR text appears {n} times, not once: {wrong[:60]!r}")
         raw = raw.replace(wrong, right)
+
+    def drop_picture_text(m):
+        page, body = int(m.group(1)), m.group(2)
+        if page not in PICTURE_TEXT:
+            return m.group(0)
+        lines = body.split("\n")
+        listed = PICTURE_TEXT[page]
+        for gone in dict.fromkeys(listed):
+            hits = [i for i, l in enumerate(lines) if l.strip() == gone]
+            if len(hits) != listed.count(gone):
+                raise SystemExit(f"PICTURE_TEXT (PDF page {page}): {gone!r} is on the page {len(hits)} times, "
+                                 f"not {listed.count(gone)}")
+            lines = [l for l in lines if l.strip() != gone]
+        return f"<!-- Page {page} -->" + "\n".join(lines)
+    raw = re.sub(r'<!-- Page (\d+) -->(.*?)(?=<!-- Page \d+ -->|\Z)', drop_picture_text, raw, flags=re.S)
 
     img_idx = 0
     def img_placeholder(m):
@@ -1064,11 +1139,90 @@ def build():
         return '<table class="prose-table">\n' + "\n".join(out) + '\n</table>'
 
     def render_figure(idx):
+        """The picture and its caption drawn as one SVG graphic. Readers never split a single graphic across pages,
+        so the caption always sits under its picture, and the graphic scales to fit the screen (see the CSS)."""
         cap = KEEP_IDS[idx]
-        return f'<div class="figure"><img src="images/img_{idx:02d}.jpg" alt="{html.escape(cap)}"/><p class="figcaption">{html.escape(cap)}</p></div>'
+        note = ILLUSTRATIONS[idx][2] if len(ILLUSTRATIONS[idx]) > 2 else ""
+        w, h = jpeg_size(IMG_DIR / ILLUSTRATIONS[idx][1])
+        fs = round(w * 0.036)                                   # caption size, relative to the picture's width
+        lines = textwrap.wrap(cap, max(20, int(w / (fs * 0.5))))
+        lh = round(fs * 1.3)
+        top = h + round(fs * 0.6)
+        y = top
+        text = ""
+        for t in lines:
+            y += lh
+            text += f'<tspan x="{w // 2}" y="{y - round(fs * 0.3)}">{html.escape(t)}</tspan>'
+        note_svg = ""
+        if note:
+            nfs = round(fs * 0.82)
+            nlh = round(nfs * 1.3)
+            y += round(nfs * 0.4)
+            for t in textwrap.wrap(note, max(24, int(w / (nfs * 0.5)))):
+                y += nlh
+                note_svg += f'<tspan x="{w // 2}" y="{y - round(nfs * 0.3)}">{html.escape(t)}</tspan>'
+            note_svg = (f'<text class="fignote-svg" text-anchor="middle" font-size="{nfs}" '
+                        f'fill="currentColor">{note_svg}</text>')
+        H = y + round(fs * 0.3)
+        alt = cap + (f". {note}" if note else "")
+        printed = re.match(r'p(\d+)-', ILLUSTRATIONS[idx][1])      # the book page it's printed on ("p672-…")
+        page_attr = f' data-page="{printed.group(1)}"' if printed else ""
+        return (f'<div class="figure"{page_attr}><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+                f'class="figure-svg" role="img" aria-label="{html.escape(alt)}" viewBox="0 0 {w} {H}" '
+                f'preserveAspectRatio="xMidYMid meet" width="100%">'
+                f'<title>{html.escape(alt)}</title>'
+                f'<image width="{w}" height="{h}" xlink:href="images/img_{idx:02d}.jpg"/>'
+                f'<text class="figcaption-svg" text-anchor="middle" font-size="{fs}" font-style="italic" '
+                f'fill="currentColor">{text}</text>{note_svg}</svg></div>')
 
     PART_LABELS = {"Introductory": "Introductory", "English Line": "The English Line",
                    "German & Allied Lines": "German &amp; Allied Lines", "Indexes": "Indexes"}
+
+    def rejoin_around_figures(blocks):
+        """An illustration printed on its own page lands mid-sentence ("the township of Hope-" [maps] "well from
+        Hunterdon County"). Join the two halves of the paragraph and put the illustrations after it."""
+        out, i = [], 0
+        para = re.compile(r'^<p class="(?:prose|first-para)">(.*)</p>$', re.S)
+        while i < len(blocks):
+            b = blocks[i]
+            m = para.match(b or "")
+            j = i + 1
+            between = []
+            while j < len(blocks) and (blocks[j] or "").startswith(('<div class="figure"', '<p id="p')):
+                between.append(blocks[j])
+                j += 1
+            nxt = para.match(blocks[j] or "") if j < len(blocks) else None
+            if (m and between and any(x.startswith('<div class="figure"') for x in between) and nxt
+                    and not re.search(r'[.!?:;”"’)]\s*$', m.group(1)) and re.match(r'^[a-z]', nxt.group(1))):
+                first, second = m.group(1), nxt.group(1)
+                joined = first[:-1] + second if first.endswith("-") else first + " " + second
+                out.append(b[:b.index(">") + 1] + joined + "</p>")
+                out.extend(between)
+                i = j + 1
+                continue
+            out.append(b)
+            i += 1
+        return out
+
+    def rejoin_cut_bios(blocks):
+        """Join a biography paragraph that a picture cut mid-sentence to the paragraph that continues it."""
+        out, i = [], 0
+        while i < len(blocks):
+            b = blocks[i] or ""
+            if b.startswith('<p class="bio" data-cut="1">'):
+                b = '<p class="bio">' + b[len('<p class="bio" data-cut="1">'):]
+                j = i + 1
+                while j < len(blocks) and (blocks[j] or "").startswith('<p id="p'):
+                    j += 1
+                nxt = blocks[j] if j < len(blocks) else ""
+                if (nxt.startswith('<p class="bio">') and not re.search(r'[.!?:;”"’)]\s*</p>$', b)):
+                    out.append(b[:-len("</p>")] + " " + nxt[len('<p class="bio">'):])
+                    out.extend(blocks[i + 1:j])          # the page markers that were between them
+                    i = j + 1
+                    continue
+            out.append(b)
+            i += 1
+        return out
 
     def render_chapter(fname, chapter_title, subtitle, mode, reflowed):
         blocks = []
@@ -1103,12 +1257,16 @@ def build():
                 blocks.append('</div>')
                 in_card_top = False
 
+        pending_figures = []
+
         def close_card():
             nonlocal in_person_card
             close_card_top()
             if in_person_card:
                 blocks.append('</div>')
                 in_person_card = False
+            blocks.extend(pending_figures)
+            pending_figures.clear()
 
         queue, qi = list(reflowed), 0
         while qi < len(queue):
@@ -1116,6 +1274,10 @@ def build():
             qi += 1
             if not s:
                 continue
+
+            # a picture waiting for its entry to end goes in before a new section ("# Stout Graveyard …")
+            if pending_figures and s.startswith("#") and not in_card_top:
+                close_card()
 
             if s.startswith("__PERSON__|"):
                 blocks.append(format_person_heading(s.split("|", 1)[1]))
@@ -1193,8 +1355,19 @@ def build():
             if m_img:
                 idx = int(m_img.group(1))
                 if idx in KEEP_IDS:
-                    close_card()
-                    blocks.append(render_figure(idx))
+                    if in_person_card:
+                        # a picture printed in the middle of an entry goes after the entry, which stays whole;
+                        # the paragraph it cut ("1926 Graduate (BSc) US" | picture | "Naval Academy") is rejoined
+                        pending_figures.append(render_figure(idx))
+                        for k in range(len(blocks) - 1, -1, -1):
+                            if blocks[k].startswith('<p class="bio">'):
+                                blocks[k] = '<p class="bio" data-cut="1">' + blocks[k][len('<p class="bio">'):]
+                                break
+                            if not blocks[k].startswith('<p id="p'):
+                                break
+                    else:
+                        close_card()
+                        blocks.append(render_figure(idx))
                 continue
 
             if "__IMG_" in s:
@@ -1343,6 +1516,9 @@ def build():
             else:
                 blocks[idx_bar_pos] = ""
 
+        if mode == "prose":
+            blocks = rejoin_around_figures(blocks)
+        blocks = rejoin_cut_bios(blocks)
         body_html = "\n".join(b for b in blocks if b)
         return f'''<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
@@ -2008,12 +2184,22 @@ a.idx-link {
 /* Illustrations & Maps */
 div.figure {
   text-align: center;
-  margin: 1.2em auto;
+  text-indent: 0;
+  margin: 1.2em 0;
   page-break-inside: avoid;
+  break-inside: avoid;
 }
-div.figure img {
-  max-width: 100%;
+svg.figure-svg {
+  /* one graphic: the picture with its caption under it. Readers keep a graphic on one page, scaled to fit. */
+  display: block;
+  width: 100%;
   height: auto;
+  max-height: 85vh;
+  margin: 0 auto;
+}
+text.figcaption-svg, text.fignote-svg {
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  opacity: 0.8;
 }
 p.ancestry {
   font-size: 0.82em;
@@ -2108,9 +2294,9 @@ p.figcaption, p.caption {
         manifest_items.append(f'    <item id="img_{idx:02d}" href="images/img_{idx:02d}.jpg" media-type="image/jpeg"/>')
 
     spine_items = []
-    for i, (fname, _, _, _) in enumerate(chapters):
+    for i, (fname, _, xhtml_text, _) in enumerate(chapters):
         cid = "cover" if fname == "cover.xhtml" else f"ch_{i:02d}"
-        props = ' properties="svg"' if fname == "cover.xhtml" else ""   # the cover page draws the image with SVG
+        props = ' properties="svg"' if "<svg" in xhtml_text else ""   # the cover and the illustrations are SVG
         manifest_items.append(f'    <item id="{cid}" href="{fname}" media-type="application/xhtml+xml"{props}/>')
         spine_items.append(f'    <itemref idref="{cid}"/>')
 

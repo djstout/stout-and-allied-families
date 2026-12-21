@@ -1,92 +1,167 @@
-# Stout & Allied Families — Reader's Edition
+<p align="center">
+  <img src="artwork/cover.jpg" alt="Cover of the Reader's Edition: Stout & Allied Families, Volume One, 1951" width="260">
+</p>
 
-An EPUB3 edition of **Stout & Allied Families**, Volume One (1951), by Captain Herald F. Stout, United States
-Navy. It's rebuilt from an AI OCR of the scanned book so it reads comfortably on a phone or an e-reader (Kindle
-Colorsoft with KOReader, Apple Books, Moon+ Reader, ReadEra).
+<h1 align="center">Stout & Allied Families</h1>
 
-The finished book is **`build/Stout & Allied Families.epub`**. There's also a typeset PDF of it
-(`build/Stout & Allied Families.pdf`, made by `scripts/build_pdf.py`; not kept in git) and a GEDCOM file.
+<p align="center">
+  <em>Volume One (1951), by Captain Herald F. Stout, United States Navy</em><br>
+  A Reader's Edition for phones, e-readers and genealogy software
+</p>
+
+<p align="center">
+  <a href="https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.epub"><b>Reader's Edition EPUB</b></a> ·
+  <a href="https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.pdf"><b>Reader's Edition PDF</b></a> ·
+  <a href="https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.ged"><b>GEDCOM family tree</b></a><br>
+  <a href="https://archive.org/download/stoutalliedfamil00stou/stoutalliedfamil00stou.pdf">Original book (PDF)</a> ·
+  <a href="https://github.com/djstout/stout-and-allied-families/releases">All releases</a>
+</p>
+
+---
+
+*Stout & Allied Families* traces the descendants of Richard and Penelope Stout of Middletown, New Jersey, and of
+the German Staudt families of Pennsylvania, in about 800 dense pages of codes, symbols and tables. This edition
+rebuilds the whole book from a scan, so you can read it on a phone and move through the family tree with a tap.
+
+## Downloads
+
+### The Reader's Edition
+
+| | |
+|---|---|
+| [**EPUB**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.epub) | For a phone, tablet or e-reader: Apple Books, KOReader, Moon+ Reader, ReadEra, Thorium and others. This is the edition at its best: the family tree and indexes are a tap away. |
+| [**PDF**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.pdf) | For a computer, or for printing: 1,652 pages at 6 × 9 inches, with every link working. |
+| [**GEDCOM**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.ged) | The family tree as data, for genealogy software: 13,060 people and 6,028 families, each citing the book page. [What's a GEDCOM file?](#whats-a-gedcom-file) |
+
+### The original book
+
+| | |
+|---|---|
+| [**PDF**](https://archive.org/download/stoutalliedfamil00stou/stoutalliedfamil00stou.pdf) | The 1951 book as scanned, page by page. Use it to check anything in this edition. |
+
+It comes from the [Internet Archive's copy](https://archive.org/details/stoutalliedfamil00stou). The scan and the
+AI OCR text this edition is built from are also attached to
+[release 1.0](https://github.com/djstout/stout-and-allied-families/releases/tag/v1.0).
 
 ## What the edition adds
 
-- **A walkable family tree.** Every person has a card. Tap `↑ Parent` to go up a generation, a child's code
-  (`E 6-12-712 →`) to go down, or any name in the card's **Line:** to jump to that ancestor.
-- **An Index of People.** About 12,000 names, A to Z: everyone with a card, every child listed, and every spouse,
-  each linking straight to the right card.
-- **Live indexes.** Both indexes (General and Stout) have an A–Z bar, and each of their 16,451 page numbers jumps
-  to that page of the original book. Each original page is marked `orig. p. 123` in the text.
-- **Plain English.** The book's shorthand is written out: `★` Born, `✠` Died, `Δ` Buried, `m w` / `m h` Married,
-  `dy` died young, `di` died in infancy, `(R)` Revolutionary War. ALL-CAPS names become normal headings.
-- **Phone-friendly layout.** No wide tables, comfortable tap targets, and the reader's own font, day, sepia and dark
-  modes are respected.
-- **Print page numbers.** "Go to page" in Apple Books and KOReader uses the 1951 page numbers, and each page
-  marker also gives the page of the scan (`orig. p. 24 · scan p. 58`).
-- **A GEDCOM file** for genealogy programs: about 13,000 people and 6,000 families, each citing the book page
-  (see [docs/gedcom.md](docs/gedcom.md)).
-- **The illustrations** — 20 maps, photographs and coats of arms, upright, with captions — and a new cover.
+- **A family tree you can walk.** Every person has their own entry. Tap **↑ Parent** to go up a generation, a
+  child's code (`E 6-12-712 →`) to go down, or any name in the entry's **Line** to jump to that ancestor.
+- **An Index of People.** About 12,000 names from A to Z: everyone with an entry, every child listed, and every
+  spouse, each linking straight to the right place.
+- **Working indexes.** The book's General and Stout indexes have an A–Z bar, and each of their 16,451 page
+  numbers jumps to that page of the original.
+- **Plain English.** The book's shorthand is written out: ★ Born, ✠ Died, Δ Buried, `m w` / `m h` Married, `dy`
+  died young, `di` died in infancy, `(R)` Revolutionary War.
+- **The 1951 page numbers.** Each original page is marked (`orig. p. 54 · scan p. 88`), and "go to page" in your
+  reader uses the printed numbers, so you can cite the book or check the scan.
+- **The pictures.** 20 maps, photographs and coats of arms, each kept on one page with its caption.
+- **A layout that adapts.** No wide tables, comfortable tap targets, and your reader's font, size and day, sepia
+  and dark modes are respected.
 
-## What's in the folder
+## What's a GEDCOM file?
 
-```
-Stout & Allied Families/
-├── README.md                     this file
-├── original/                     the book as received — never edited
-│   ├── Stout & Allied Families, Vol. 1 (1951) - scan.pdf   the scanned book, 932 pages
-│   └── Stout & Allied Families, Vol. 1 (1951) - OCR.md     the AI OCR of that scan, as it came out
-├── artwork/
-│   ├── cover.jpg                 the edition's cover
-│   └── illustrations/            the 20 illustrations, named by book page (p503-…, p552-…)
-├── scripts/
-│   ├── build_epub.py             turns the OCR into the EPUB
-│   ├── people.py                 reads the person cards back out as records
-│   ├── reader_aids.py            ancestry lines and the Index of People
-│   ├── export_gedcom.py          writes the GEDCOM file for genealogy programs
-│   ├── build_pdf.py              typesets the EPUB as a 6 × 9 inch PDF (needs WeasyPrint)
-│   ├── check_epub.py             checks the EPUB and counts known problems
-│   └── find_ocr_errors.py        writes the proofreading worklist
-├── proofreading/
-│   ├── worklist.md               likely OCR errors to check against the scan
-│   └── book-errors.md            mistakes in the book itself (kept as printed)
-├── docs/
-│   ├── how-the-build-works.md    the build, step by step, and how to change it
-│   ├── the-books-notation.md     generation codes, symbols and page numbering
-│   ├── checking-the-book.md      how to check a build, and the numbers to expect
-│   ├── proofreading.md           checking the OCR against the scan, and recording fixes
-│   ├── gedcom.md                 the GEDCOM export
-│   └── known-issues.md           what's still imperfect, and why
-└── build/
-    ├── Stout & Allied Families.epub
-    ├── Stout & Allied Families.ged
-    └── Stout & Allied Families.pdf   (not in git: 23 MB; attached to the releases)
-```
+GEDCOM (GEnealogical Data COMmunication) is the standard file format for family trees. Almost every genealogy
+program and website can open or import one, so it's how a tree moves from one program to another. Each person is a
+record with their name, dates and places, linked to their parents, spouses and children.
 
-All the corrections live in `scripts/build_epub.py`. The files in `original/` stay exactly as they came, so the
-edition can always be rebuilt from scratch and every change to the text can be traced.
+This edition's GEDCOM file holds the whole book as a tree: everyone with an entry, every child and spouse listed,
+their birth, death, burial and marriage dates and places where the book gives them, and the entry's text as a note.
+Every record cites the page of the book and of the scan, and keeps the book's code (`E 5-12-71`) as its reference
+number, so you can always find the person in the book. [docs/gedcom.md](docs/gedcom.md) explains how it was made.
 
-## Building
+**Programs and sites that open it:**
 
-Python 3 (tested with 3.15), nothing to install:
+| | | |
+|---|---|---|
+| [Gramps](https://gramps-project.org) | Windows, Mac, Linux | Free and open source. Good for exploring a large tree. |
+| [RootsMagic](https://www.rootsmagic.com) | Windows, Mac | The free Essentials version opens GEDCOM files. |
+| [MacFamilyTree](https://www.syniumsoftware.com/macfamilytree) | Mac, iPhone, iPad | Charts and interactive tree views. |
+| [webtrees](https://www.webtrees.net) | Your own website | Free. Puts a tree online for family to browse. |
+| [Ancestry](https://www.ancestry.com) | Web | Upload it to start a tree. |
+| [MyHeritage](https://www.myheritage.com) | Web | Import it into your family site. |
+| [FamilySearch](https://www.familysearch.org) | Web | Free. Upload it as a genealogy to compare with the shared Family Tree. |
+
+**Before you import:** the file comes from an OCR of the book and carries its misreadings. Open it in a new,
+separate tree rather than merging it into one you've built, and check facts against the scan before copying them
+into a shared tree like FamilySearch's. If you imported an earlier version, delete that tree first: 1.1's file
+linked some children to the wrong parents.
+
+## How accurate is it?
+
+The text comes from an AI reading (OCR) of a 75-year-old scan. Most of it is right, but there are misread dates,
+names and codes. The build fixes what it can, and lists the rest:
+
+- [`proofreading/worklist.md`](proofreading/worklist.md) lists about 780 places a computer check found suspicious:
+  impossible dates, children out of order, names that differ between a list and an entry, and so on. Each gives the
+  page of the scan to check.
+- [`proofreading/book-errors.md`](proofreading/book-errors.md) records mistakes in the book itself, which this
+  edition keeps as printed.
+
+Before you rely on a fact, especially in the GEDCOM file, check it against the scan. Every entry gives its page.
+
+### Found a mistake?
+
+[Open an issue](https://github.com/djstout/stout-and-allied-families/issues) with the page number (`orig. p.` or
+the scan page), what the edition says, and what the scan says. Corrections confirmed against the scan go into the
+next release. [`docs/proofreading.md`](docs/proofreading.md) explains how they're recorded.
+
+## Building it yourself
+
+Everything is built from the two files in `original/`, which are never edited. All corrections live in the
+scripts, so every change to the text can be traced.
+
+You'll need Python 3 (tested with 3.15). The EPUB and GEDCOM need nothing else. The PDF needs
+[WeasyPrint](https://weasyprint.org), and checking needs [EPUBCheck](https://www.w3.org/publishing/epubcheck/).
 
 ```sh
-python3 scripts/build_epub.py     # about a second; writes build/Stout & Allied Families.epub
-python3 scripts/check_epub.py     # should report 0 XML errors and 0 broken links
-python3 scripts/export_gedcom.py  # the GEDCOM file
-python3 scripts/build_pdf.py      # the PDF, about two minutes (brew install weasyprint)
+python3 scripts/build_epub.py       # the EPUB, in about a second
+python3 scripts/check_epub.py       # should report 0 XML errors and 0 broken links
+python3 scripts/export_gedcom.py    # the GEDCOM file
+python3 scripts/build_pdf.py        # the PDF, about two minutes (brew install weasyprint)
 python3 scripts/find_ocr_errors.py  # the proofreading worklist
 epubcheck "build/Stout & Allied Families.epub"   # the official validator (brew install epubcheck)
 ```
 
-## History
+The scanned PDF isn't in git (60 MB). Download it from
+[release 1.0](https://github.com/djstout/stout-and-allied-families/releases/tag/v1.0) or the
+[Internet Archive](https://archive.org/details/stoutalliedfamil00stou), and save it in `original/` as
+`Stout & Allied Families, Vol. 1 (1951) - scan.pdf`. Only proofreading needs it.
 
-The folder is a git repository. The first commit is the edition as it was before the December 2026 clean-up.
-The scanned PDF is listed in `.gitignore` because it's 60 MB and never changes, so keep a copy of it somewhere
-else too.
+### What's where
 
-## Copyright
+```
+original/        the scan and the OCR text, exactly as received
+artwork/         the cover and the 20 illustrations, named by book page (p552-…)
+scripts/
+  build_epub.py      turns the OCR into the EPUB: every correction is here
+  people.py          reads the entries back out as records
+  reader_aids.py     ancestry lines and the Index of People
+  export_gedcom.py   the GEDCOM file
+  build_pdf.py       typesets the EPUB as a PDF
+  check_epub.py      checks a build and counts known problems
+  find_ocr_errors.py the proofreading worklist
+proofreading/    the worklist, and the book's own mistakes
+docs/            how it all works
+build/           the EPUB and the GEDCOM (the PDF is attached to releases instead)
+```
 
-Volume One (1951) was published without a copyright notice. The findings are in
-[docs/known-issues.md](docs/known-issues.md#copyright). The
-1970 second edition and the 1972 Volume Two are separate publications.
+### Documentation
 
-The scan comes from the Internet Archive (`stoutalliedfamil00stou`), digitized from the Allen County Public Library
-Genealogy Center's copy.
+| | |
+|---|---|
+| [How the build works](docs/how-the-build-works.md) | Each step from OCR to EPUB, and how to change things |
+| [The book's notation](docs/the-books-notation.md) | Generation codes like `E 6-41-345`, the symbols, page numbering |
+| [Proofreading](docs/proofreading.md) | Checking the text against the scan and recording a fix |
+| [The GEDCOM export](docs/gedcom.md) | What's in the file and how it decides sex, surnames, dates and places |
+| [Checking a build](docs/checking-the-book.md) | The checks, and the numbers to expect |
+| [Known issues](docs/known-issues.md) | What's still imperfect, and the copyright findings |
+
+## Copyright and sources
+
+Volume One was published in 1951 without a copyright notice. The findings are in
+[docs/known-issues.md](docs/known-issues.md#copyright). The 1970 second edition and the 1972 Volume Two are
+separate publications and aren't part of this project.
+
+The scan comes from the [Internet Archive](https://archive.org/details/stoutalliedfamil00stou), digitized from the
+copy at the Allen County Public Library Genealogy Center.
