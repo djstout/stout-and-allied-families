@@ -26,7 +26,7 @@ What it checks:
 | Index page numbers that may be misread | an indexed name is on the page the index gives |
 
 The worklist doesn't prove anything; it says where to look. Across proofreading passes so far, it has dropped from
-784 items to 3 (410 scan-verified fixes in `PROOFREADING`, 101 dropped footnotes restored in `DROPPED_FOOTNOTES`,
+784 items to 3 (412 scan-verified fixes in `PROOFREADING`, 101 dropped footnotes restored in `DROPPED_FOOTNOTES`,
 and 231 confirmed 1951 book mistakes logged in `proofreading/book-errors.md`). The 3 left are index numbers whose last
 digit the scan cuts off at the gutter, with no page that settles it.
 

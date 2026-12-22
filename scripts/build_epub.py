@@ -521,6 +521,8 @@ PROOFREADING = [
     (886, "— May</td><td style='text-align: center; word-wrap: break-word;'>63", "— May</td><td style='text-align: center; word-wrap: break-word;'>631"),
     (886, "Stevenson</td><td style='text-align: center; word-wrap: break-word;'>337, 57", "Stevenson</td><td style='text-align: center; word-wrap: break-word;'>337, 571"),
     (866, ">Haven(s)</td><td style='text-align: center; word-wrap: break-word;'>57,216,64<", ">Haven(s)</td><td style='text-align: center; word-wrap: break-word;'>57,216,643<"),
+    (884, 'Wilhelm 507, 530<', 'Wilhelm 507, 536<'),
+    (888, '— Lea 70<', '— Lea 701<'),
     (882, "— Susannah</td><td style='text-align: center; word-wrap: break-word;'>18<", "— Susannah</td><td style='text-align: center; word-wrap: break-word;'>181<"),
     (882, "Snodgrass</td><td style='text-align: center; word-wrap: break-word;'>39, 19<", "Snodgrass</td><td style='text-align: center; word-wrap: break-word;'>39, 191<"),
     (862, "74, 325, 34<", "74, 325, 348<"),

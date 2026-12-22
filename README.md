@@ -91,7 +91,7 @@ linked some children to the wrong parents.
 ## How accurate is it?
 
 The text comes from an AI reading (OCR) of a 75-year-old scan, made with ScanRead.AI. Every automated anomaly found
-across the book has been checked against the 1951 scan and Apple Vision second-pass OCR: 410 scan-verified corrections
+across the book has been checked against the 1951 scan and Apple Vision second-pass OCR: 412 scan-verified corrections
 now live in `PROOFREADING` in `scripts/build_epub.py` (restoring dropped pages, headings, marriages, children and index
 numbers), 101 footnotes the OCR dropped are restored from the scan in `DROPPED_FOOTNOTES`, and all 2,623 person cards
 have their printed headings.
