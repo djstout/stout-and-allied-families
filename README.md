@@ -92,15 +92,15 @@ linked some children to the wrong parents.
 ## How accurate is it?
 
 The text comes from an AI reading (OCR) of a 75-year-old scan, made with ScanRead.AI. Every automated anomaly found
-across the book has been checked against the 1951 scan and Apple Vision second-pass OCR: 415 scan-verified corrections
+across the book has been checked against the 1951 scan and Apple Vision second-pass OCR: 503 scan-verified corrections
 now live in `PROOFREADING` in `scripts/build_epub.py` (restoring dropped pages, headings, marriages, children and index
-numbers), 101 footnotes the OCR dropped are restored from the scan in `DROPPED_FOOTNOTES`, and all 2,623 person cards
+numbers), 101 footnotes the OCR dropped are restored from the scan in `DROPPED_FOOTNOTES`, and all 2,628 person cards
 have their printed headings.
 
 - [`proofreading/worklist.md`](proofreading/worklist.md) is down from 784 items to none: every item was either
   corrected or confirmed as the book's own mistake.
-- [`proofreading/book-errors.md`](proofreading/book-errors.md) records 239 scan-confirmed mistakes and inconsistencies
-  in the 1951 book itself (108 in entries and codes, 131 in the index), which this edition keeps as printed, and 6
+- [`proofreading/book-errors.md`](proofreading/book-errors.md) records 245 scan-confirmed mistakes and inconsistencies
+  in the 1951 book itself (110 in entries and codes, 135 in the index), which this edition keeps as printed, and 6
   index numbers the scan cuts off at the gutter that can't be settled.
 
 Even so, an unindexed typo or misread digit can slip past automated checks. Before you rely on a fact — especially in
@@ -146,7 +146,12 @@ scripts/
   build_pdf.py       typesets the EPUB as a PDF
   check_epub.py      checks a build and counts known problems
   find_ocr_errors.py the proofreading worklist
-proofreading/    the worklist, and the book's own mistakes
+  read_scan.py       two more readings of the scan (its text layer and Apple Vision), to check the OCR against
+  scan_lines.py      cuts lines out of the scan and stacks them, to compare by eye
+  make_release.py    builds, checks and publishes a GitHub release
+  tools/             the Apple Vision helper read_scan.py compiles
+proofreading/    the worklist, the book's own mistakes, and the scan readings
+.github/         the check run on every push: rebuild, EPUBCheck, and committed files up to date
 docs/            how it all works
 build/           the EPUB and the GEDCOM (the PDF is attached to releases instead)
 ```

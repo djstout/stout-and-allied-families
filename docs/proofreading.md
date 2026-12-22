@@ -1,8 +1,8 @@
 # Proofreading against the scan
 
 The OCR text has misreadings: years, names and codes. `scripts/find_ocr_errors.py` finds the likely ones by
-checking the book against its own rules. Then each item is checked against the scan, and real mistakes are
-corrected in the build.
+checking the book against its own rules, and against two other readings of the scan. Then each item is checked
+against the scan, and real mistakes are corrected in the build.
 
 ## 1. Make the worklist
 
@@ -23,11 +23,28 @@ What it checks:
 | Children listed out of birth order | the book lists children oldest first |
 | Codes that don't fit the parent's | in generations 2–7 a child's number extends the parent's (E 5-12-7 → E 6-12-71); later, the first two digits match |
 | Parent codes that match no entry | every ↑ Parent should exist |
-| Index page numbers that may be misread | an indexed name is on the page the index gives |
+| Index page numbers that may be misread | an indexed name is on the page the index gives (under a surname heading, the first name near that surname) |
+| Index page numbers that may be cut off | the same, where the name is on just one page that adds a digit (40 → 408) |
+| Years and codes the scan reads differently | the scan's text layer and Apple Vision agree on a year or code one character from the edition's |
+| Codes and dates the OCR may have dropped | every code and full date both readings have is somewhere on the edition's page |
+
+The last two sections need the readings in `proofreading/readings/`, which are committed. To make them again, or for
+pages added later:
+
+```sh
+python3 scripts/read_scan.py              # every page without a reading (about 10 s a page)
+python3 scripts/read_scan.py 120 450-460  # these PDF pages again
+```
+
+`read_scan.py` needs poppler (`brew install poppler`) and, for the Vision reading, macOS with Xcode's command-line
+tools; the helper `scripts/tools/vision_ocr.swift` is compiled on first use. The two readings make the same kind of
+mistakes as any OCR, so an item where they agree is still only a place to look. Where the scan prints what the edition
+has, list it in `proofreading/book-errors.md` as `Reading: <what the edition has>, p. <page>`; where the readings
+have a code or date the edition rightly lacks, as `Reading: <what the readings have>, p. <page>`.
 
 The worklist doesn't prove anything; it says where to look. Across proofreading passes so far, it has dropped from
-784 items to none (415 scan-verified fixes in `PROOFREADING`, 101 dropped footnotes restored in `DROPPED_FOOTNOTES`,
-and 239 confirmed 1951 book mistakes logged in `proofreading/book-errors.md`, which also lists 6 cut-off index
+784 items to none (503 scan-verified fixes in `PROOFREADING`, 101 dropped footnotes restored in `DROPPED_FOOTNOTES`,
+and 245 confirmed 1951 book mistakes logged in `proofreading/book-errors.md`, which also lists 6 cut-off index
 numbers that can't be settled).
 
 ## 2. Look at the scan
@@ -74,6 +91,18 @@ Then rebuild, run the checks, and make the worklist again. Fixed items disappear
 ```sh
 python3 scripts/build_epub.py && python3 scripts/check_epub.py && python3 scripts/find_ocr_errors.py
 ```
+
+## Comparing lines side by side
+
+`scripts/scan_lines.py` cuts lines out of a scan page at 300 dpi and stacks them, each at its place on the page,
+under a faint grid. Name a word on each line, as the scan's text layer spells it:
+
+```sh
+python3 scripts/scan_lines.py 888 Lydia Lea Jane Katie --right 330 -o /tmp/lines.png
+```
+
+This is how to settle an index number at the gutter: set it against complete numbers in the same column (see
+"Index numbers at the gutter" above). It needs poppler and Pillow (`pip install pillow`).
 
 ## Rendering pages from the command line
 

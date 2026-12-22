@@ -1,0 +1,54 @@
+# Rebuild the edition from the OCR on every push and pull request, check it, and make sure the files committed in
+# build/ and proofreading/worklist.md are what the scripts make now.
+name: Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Build the EPUB
+        run: python3 scripts/build_epub.py
+
+      - name: Check the EPUB
+        run: |
+          python3 scripts/check_epub.py | tee check.txt
+          # the known problems the build has cleared must stay cleared
+          ! grep -E '^\s+\w+\s+: [1-9]' check.txt
+
+      - name: EPUBCheck
+        run: |
+          curl -sSL -o epubcheck.zip https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip
+          unzip -q epubcheck.zip
+          java -jar epubcheck-5.4.0/epubcheck.jar "build/Stout & Allied Families.epub"
+
+      - name: Build the GEDCOM and the worklist
+        run: |
+          python3 scripts/export_gedcom.py
+          python3 scripts/find_ocr_errors.py
+
+      - name: The committed files are up to date
+        run: |
+          # the EPUB records when it was built; compare everything else
+          mkdir -p /tmp/new /tmp/old
+          unzip -q "build/Stout & Allied Families.epub" -d /tmp/new
+          git show "HEAD:build/Stout & Allied Families.epub" > /tmp/old.epub
+          unzip -q /tmp/old.epub -d /tmp/old
+          sed -i '/dcterms:modified/d' /tmp/new/OEBPS/content.opf /tmp/old/OEBPS/content.opf
+          diff -r /tmp/old /tmp/new || { echo "::error::build/ is out of date: run scripts/build_epub.py and commit the EPUB"; exit 1; }
+          git diff --exit-code -- "build/Stout & Allied Families.ged" proofreading/worklist.md \
+            || { echo "::error::run scripts/export_gedcom.py and scripts/find_ocr_errors.py, and commit what they write"; exit 1; }

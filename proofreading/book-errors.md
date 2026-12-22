@@ -113,6 +113,8 @@ this list stops them being checked again.
 | 785 | 751 | K 6-11-244 Grover Cleveland Stout | Printed `#K 5-11-24`; Jefferson Stoutt's own entry is misprinted `K 5-11-23`. |
 | 785 | 751 | K 6-11-245 William Lloyd Stoutt | Printed `#K 5-11-24`; Jefferson Stoutt's own entry is misprinted `K 5-11-23`. |
 | 786 | 752 | K 6-11-245.5 Ethel Marie Stoutt | Printed `#K 5-11-24`; Jefferson Stoutt's own entry is misprinted `K 5-11-23`. |
+| 198 | 164 | Bodine Burney | A husband printed as 1821—1833, who would have died at 12. |
+| 270 | 236 | E 8-55-150.4 Leta (Electa A.) Stout | Her marriage is printed 2/16/1831, but her sisters married in 1872–1880: probably 1881. |
 
 ## Index entries
 
@@ -143,6 +145,7 @@ next page of an entry that runs over). The edition's index links them as printed
 | 133 | 99 | Index: Dorset, p. 99 | "Dorset" is not on p. 99 in the scan (three OCR readings agree); it is on p. 98. |
 | 133 | 99 | Index: Munn(s), p. 99 | "Munn" is not on p. 99 in the scan (three OCR readings agree); it is on p. 59. |
 | 154 | 120 | Index: Holcombe, p. 120 | "Holcombe" is not on p. 120 in the scan (three OCR readings agree); it is on p. 140. |
+| 162 | 128 | Index: Rheuhama, p. 128 | The page spells the name "Ruhama" (Ruhama 1830—, E 7-52-2314.5). |
 | 164 | 130 | Index: Joshua, p. 130 | Printed 130; a reader has written "120" over it in the scanned copy, and Joshua is on p. 120. |
 | 172 | 138 | Index: Stout, Permelia (cont.), p. 138 | "Permelia" is not on p. 138 in the scan (three OCR readings agree); it is on p. 132. |
 | 189 | 155 | Index: Quick, p. 155 | "Quick" is not on p. 155 in the scan (three OCR readings agree); it is on p. 154. |
@@ -192,6 +195,7 @@ next page of an entry that runs over). The edition's index links them as printed
 | 491 | 457 | Index: Joan, p. 457 | "Joan" is not on p. 457 in the scan (three OCR readings agree); it is on p. 497. |
 | 495 | 461 | Index: Huston, p. 461 | "Huston" is not on p. 461 in the scan (three OCR readings agree); it is on p. 460. |
 | 500 | 466 | Index: Ava (h), p. 466 | "Ava" is not on p. 466 in the scan (three OCR readings agree); it is on p. 456. |
+| 500 | 466 | Index: Katherine, p. 466 | Under Black: "466" is printed clearly (PDF 854), but Katherine Elizabeth Black is on p. 486. |
 | 503 | 469 | Index: Larue, p. 469 | "Larue" is not on p. 469 in the scan (three OCR readings agree); it is on p. 464. |
 | 506 | 472 | Index: Marian, p. 472 | The page spells the name "Marion". |
 | 509 | 475 | Index: Mead, p. 475 | "Mead" is not on p. 475 in the scan (three OCR readings agree); it is on p. 474. |
@@ -215,6 +219,7 @@ next page of an entry that runs over). The edition's index links them as printed
 | 611 | 577 | Index: Lawrence, p. 577 | "Lawrence" is not on p. 577 in the scan (three OCR readings agree); it is on p. 377. |
 | 612 | 578 | Index: Israel, p. 578 | "Israel" is not on p. 578 in the scan (three OCR readings agree); it is on p. 577. |
 | 613 | 579 | Index: Gearhart, p. 579 | "Gearhart" is not on p. 579 in the scan (three OCR readings agree); it is on p. 578. |
+| 621 | 587 | Index: Henry, p. 587 | Under Bailey: p. 587 gives him as "H. C. Bailey"; the index spells out the first name. |
 | 622 | 588 | Index: Westenhaven, p. 588 | "Westenhaven" is not on p. 588 in the scan (three OCR readings agree); it is on p. 587. |
 | 628 | 594 | Index: Kate III, p. 594 | "Kate" is not on p. 594 in the scan (three OCR readings agree); it is on p. 593. |
 | 633 | 599 | Index: Stought, p. 599 | "Stought" is not on p. 599 in the scan (three OCR readings agree); it is on p. 598. |
@@ -222,6 +227,7 @@ next page of an entry that runs over). The edition's index links them as printed
 | 643 | 609 | Index: Laura, p. 609 | Under Stoudt (PDF 888), "609" is printed in full; she is on p. 608. |
 | 645 | 611 | Index: Raymond, p. 611 | "Raymond" is not on p. 611 in the scan (three OCR readings agree); it is on p. 411. |
 | 646 | 612 | Index: Miller, p. 612 | "Miller" is not on p. 612 in the scan (three OCR readings agree); it is on p. 611. |
+| 654 | 620 | Index: Helen, p. 620 | Under Sheets: the scan prints "620" (PDF 881; its text layer agrees), but Helen Sheets is on p. 630. |
 | 659 | 625 | Index: Tompkins, p. 625 | "Tompkins" is not on p. 625 in the scan (three OCR readings agree); it is on p. 624. |
 | 661 | 627 | Index: Lybarger, p. 627 | "Lybarger" is not on p. 627 in the scan (three OCR readings agree); it is on p. 626. |
 | 662 | 628 | Index: Duke, p. 628 | "Duke" is not on p. 628 in the scan (three OCR readings agree); it is on p. 627. |
@@ -266,3 +272,22 @@ is on settles the number. The edition links them as the OCR read them; they may 
 | 94 | 60 | Index: Rhoads, p. 60 | "6▌" plus the left side of a round digit (PDF 878). Rhoads is not on any page that fits (60–69, 600–699). |
 | 715 | 681 | Index: Gobel, p. 681 | "683, 68▌": the last digit is half cut off at the gutter (PDF 864) and looks curved (0, 6, 8 or 9). Gobel is only on p. 683. |
 | 837 | 803 | Index: Ida, p. 803 | Under Staudt, "80▌": the last digit is half cut off at the gutter (PDF 884). No Ida is on pp. 800–813. |
+
+## Readings checked
+
+Years, codes and dates where the scan's text layer and Apple Vision (`scripts/read_scan.py`) agree on something the
+edition doesn't have, and the scan shows the edition is right. Not mistakes in the book: listed so the worklist
+doesn't raise them again.
+
+| PDF page | Book page | Entry | What the scan shows |
+|---|---|---|---|
+| 198 | 164 | Reading: 1895, p. 164 | Mary 1816—1895: the third digit is a 9 in the scan; both other readings misread it as 3. |
+| 203 | 169 | Reading: 1830, p. 169 | Harriet M. 1830—: the scan prints an open 3; both other readings say 1880. Her brother Draper C. was born 1836. |
+| 206 | 172 | Reading: E 7-64-3243, p. 172 | George Homer: the scan prints E 7-64-3243, after 3241 and 3242; both other readings say 3213. |
+| 214 | 180 | Reading: 1824, p. 180 | Huldah Stout's marriage 12/30/1824: the other readings' 1825 is Tenbrook's 1835, misread, on another line. |
+| 223 | 189 | Reading: E 8-32-423, p. 189 | Cornelius: the scan prints E 8-32-423, as the edition has; both other readings misread the 8 as 3. |
+| 226 | 192 | Reading: E 8-41-057, p. 192 | Joseph Lamden: the scan prints E 8-41-057 (as Cordelia's 057.5 below it, and his own heading on p. 299, PDF 333); both other readings say 037. |
+| 257 | 223 | Reading: 1869, p. 223 | the OCR's garbled duplicate heading "JAMES STOCK 1869—", which the build drops; the scan prints JAMES STOUT 1809—. |
+| 421 | 387 | Reading: 1855, p. 387 | the OCR's garbled duplicate heading "JOHN ANDREW JACKSON STOCK 1855—1920", which the build drops. |
+| 717 | 683 | Reading: 1651, p. 683 | Hans 1595—†1651: the scan prints 1651 (Vision reads "a165l"); the 1641 is Erhard's, on another line. |
+| 465 | 431 | Reading: E 10-41-461, p. 431 | Kenneth Shirley: the scan prints E 10-41-461 with a worn 4; both other readings say E 10-11-461. |

@@ -10,7 +10,7 @@ python3 scripts/export_gedcom.py    # writes build/Stout & Allied Families.ged
 
 ## What's in it
 
-13,173 people and 6,153 families (6,795 births with a date, 2,758 places):
+13,247 people and 6,191 families (6,821 births with a date, 2,781 places):
 
 - **Everyone with a card**, with:
   - their name and the book's code (as `REFN`, so you can find them in the book);

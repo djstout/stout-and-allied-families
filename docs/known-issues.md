@@ -6,31 +6,28 @@ described in [proofreading.md](proofreading.md).
 
 ## Misread names, years and codes
 
-The worklist started at 784 items and is now down to **185**, with 295 scan-verified OCR fixes in `PROOFREADING`
-(`scripts/build_epub.py`) and 80 confirmed 1951 book print mistakes recorded in `proofreading/book-errors.md`:
-
-- **0** missing names, **0** garbled names, **0** impossible dates, **0** children born too early or too late, **0**
-  years or names differing between parent lists and entries, and **0** children out of birth order.
-- **17** codes that don't fit the parent's (all printed that way in the 1951 book: cross-references or author
-  numbering jumps).
-- **15** parent codes that match no entry (compound/alias references such as `VIa and A` or `VIId (J 1)`, plus
-  children whose parent's own code is a confirmed 1951 print typo like `E 6-56-16`, `J 6-13-611`, or `K 5-11-23`).
-- **153** index page numbers whose name doesn't appear on that page (almost entirely off-by-one or misprinted page
-  numbers in the 1951 indexes themselves).
+The worklist started at 784 items and is now down to **none**: 503 scan-verified OCR fixes in `PROOFREADING`
+(`scripts/build_epub.py`), 101 dropped footnotes restored in `DROPPED_FOOTNOTES`, and 245 confirmed 1951 book
+mistakes recorded in `proofreading/book-errors.md` (110 in entries and codes, 135 in the index), which the edition
+keeps as printed. The checks cover missing and garbled names, impossible dates, children born too early or too late,
+lists that disagree with entries, codes that don't fit, index page numbers, and every code and full date the scan's
+two other readings agree on.
 
 ## Names taken from the parent's list
 
 When the OCR drops a person's heading, `reader_aids.py` can infer the card's name from the parent's list of children
 plus the parent's surname (or the husband's for a daughter's line). After proofreading against the scan, **0 cards**
-currently rely on inferred names and **0** are unnamed across all 2,623 person cards — every entry carries its printed
+currently rely on inferred names and **0** are unnamed across all 2,628 person cards — every entry carries its printed
 heading.
 
 ## Lines the OCR dropped or invented
 
 The OCR occasionally dropped a line, a footnote, or even a full page (printed p. 659 / PDF 693) or invented stray
 text. Cross-checking the indexes and an Apple Vision second-pass OCR against the scan caught and restored p. 659, 31
-pages of dropped bottom footnotes, and dozens of dropped marriages, spouses and children, though rare unindexed
-omissions could still exist.
+pages of dropped bottom footnotes, and dozens of dropped marriages, spouses and children. Comparing the edition with
+two other readings of the scan (its text layer and Apple Vision, `scripts/read_scan.py`) then found about 100 more:
+every code or full date both readings have that the edition didn't, which restored about 75 people and 35
+marriages. A dropped line with no code or date, such as a note, could still be missing.
 
 ## Repeated lines
 

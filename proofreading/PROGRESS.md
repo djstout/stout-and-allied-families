@@ -86,3 +86,21 @@ Working through `proofreading/worklist.md` (784 items at the start; **0** now).
   an index number when the name isn't on its page but is on exactly one page that adds a digit (40 → 408). Run on the
   build from 7f0b918 it finds 61 of the hand-made gutter fixes; on the current build it found one that pass missed,
   Snyder — Floyd 33 → 333 (PDF 882; Floyd I. Snyder is on p. 333), now fixed. Worklist empty again.
+- **Two more readings of the whole scan:** `scripts/read_scan.py` saved the scan's own text layer and an Apple Vision
+  reading of all 932 PDF pages in `proofreading/readings/`. `find_ocr_errors.py` compares them with the edition in two
+  new sections: years and codes both readings have one character differently (18 items; OCR misreads fixed include
+  Calvin E 8-55-131, Leah's second marriage 1827, Holmes 1809, Hezekiah Jr.'s marriage 1807 and Bochard 1937; in
+  the other 10 the edition is right), and codes and full dates both readings have that the edition lacks (100 items, nearly all lines the
+  OCR dropped). Restored about 75 people and 35 marriages, among them whole families on PDF 160, 177, 239 and 316,
+  and the OCR's garbled duplicate "MILTON-ELISHAN STOCK" heading removed. GEDCOM now 13,247 people, 6,191 families.
+  Edition-right readings are listed in a new "Readings checked" section of book-errors.md; two printed oddities the
+  readings exposed (Burney 1821—1833, Leta's marriage 1831) are logged as book errors.
+- **Stricter index check for sub-entries:** a given name under a surname heading now counts only within 200
+  characters of that surname (Staudt/Stoudt headings excepted). Found Katherine p. 466, Henry p. 587 and Helen
+  p. 620, all printed that way (book-errors.md), and the index's "Rheuhama 126, 128" (p. 128 spells it Ruhama).
+- **Tools and checks:** `scripts/scan_lines.py` stacks lines cut from the scan to compare by eye;
+  `scripts/make_release.py` builds, checks and publishes a release; `.github/workflows/check.yml` rebuilds on every
+  push and fails if the build, EPUBCheck, the GEDCOM or the worklist differ from what is committed.
+- **A second copy of the book:** only the Allen County Public Library scan (Internet Archive
+  `stoutalliedfamil00stou`) is online. FamilySearch catalogues the book (koha:154913) and the Historical Society of
+  Pennsylvania holds a 2nd edition (San Diego, 1970–72); neither is digitised as far as can be seen.
