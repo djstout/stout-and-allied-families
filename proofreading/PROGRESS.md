@@ -60,8 +60,16 @@ Working through `proofreading/worklist.md` (784 items at the start; **0** now).
 - **Left as they are** (cut off, but no single page fits): Glenn 79▌, Hottenstein 54▌, Martin 36▌, Houghton — Elijah 7▌
   and Thomas 12▌, Rhoads/Rhodes 6▌, Reynard 19▌, Gobel 68▌, Stirling 86▌, Hougen 53▌, Gillogly 28▌. The Staudt/Stoudt
   sub-entry columns (PDF 884, 888) were then read line by line against the scan: the half-cut digits check out
-  except Wilhelm 53▌ → 536 and Lea 70▌ → 701 (fixed). Left: Johnathan 61▌ (611 or 613–615), Jane 72▌ (729 only
+  except Wilhelm 53▌ → 536 (fixed; Lea 70 later found complete, see below). Left: Johnathan 61▌ (611 or 613–615), Jane 72▌ (729 only
   has "Sarah Susan Jane"), Ida 80▌ (no Ida on 800–813), Laura 609 (printed in full; she is on 608).
 - **Last 3 worklist items (Stirling 86, Gillogly 288, Hougen 537):** the half-cut digits read as the OCR has them
   (6, 8, 7), and the names are only on pp. 87, 287 and 536, so all three are the book's own index errors; logged in
   book-errors.md. Worklist now empty.
+- **Second look at the unresolved cut-off entries:** stacked each fixed line against complete numbers on the same
+  page. On PDF 862–886 the visible digits of every fix run into the gutter shadow and sit where the first digits of
+  a longer number go, so those stand. PDF 888 is only shaved: Lea "70", Jane "72" and Johnathan "540, 61" are
+  complete as printed, so the Lea → 701 fix was reverted (book error, left as printed). Golden "74, 86, 15▌" was
+  reverted too (155 and 156 both have a Golden). Read from the half-digit: Glenn 796 (curve; on 792/796/797),
+  Houghton — Elijah 70 (curve; on 70/77), Martin 362 (a 2's base wedge, unlike the 3 of Martensen 303), Rhodes 651
+  (a 5's stem; the OCR had 62). Still open: Golden 15▌ (155/156), Hottenstein 54▌ (541/542), Houghton — Thomas 12▌,
+  Gobel 68▌, Rhoads 6▌, Reynard 19 (complete; not on 19), Ida 80▌.
