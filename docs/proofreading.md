@@ -26,8 +26,8 @@ What it checks:
 | Index page numbers that may be misread | an indexed name is on the page the index gives |
 
 The worklist doesn't prove anything; it says where to look. Across proofreading passes so far, it has dropped from
-784 items to 4 (324 scan-verified fixes in `PROOFREADING`, 101 dropped footnotes restored in `DROPPED_FOOTNOTES`,
-and 231 confirmed 1951 book mistakes logged in `proofreading/book-errors.md`). The 4 left are index numbers whose last
+784 items to 3 (410 scan-verified fixes in `PROOFREADING`, 101 dropped footnotes restored in `DROPPED_FOOTNOTES`,
+and 231 confirmed 1951 book mistakes logged in `proofreading/book-errors.md`). The 3 left are index numbers whose last
 digit the scan cuts off at the gutter, with no page that settles it.
 
 ## 2. Look at the scan
@@ -62,7 +62,9 @@ the text as printed. An edition shouldn't silently rewrite its source. For an in
 
 **Index numbers at the gutter.** On some index pages the scan cuts off the right-hand column, so the last digit of a
 page number is missing or half there, and the OCR guessed it. When the name is on just one page with the visible
-digits, correct the number to that page in `PROOFREADING`.
+digits, correct the number to that page in `PROOFREADING`. The worklist only notices such a number when the name
+happens to be one digit away, so the cut-off columns (the right-hand column of the even PDF pages 862–886) were also
+checked entry by entry.
 
 Then rebuild, run the checks, and make the worklist again. Fixed items disappear:
 
