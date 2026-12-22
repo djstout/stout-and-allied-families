@@ -96,10 +96,10 @@ now live in `PROOFREADING` in `scripts/build_epub.py` (restoring dropped pages, 
 numbers), 101 footnotes the OCR dropped are restored from the scan in `DROPPED_FOOTNOTES`, and all 2,623 person cards
 have their printed headings.
 
-- [`proofreading/worklist.md`](proofreading/worklist.md) is down from 784 to 3 remaining items: index page numbers
-  whose last digit the scan cuts off at the gutter.
-- [`proofreading/book-errors.md`](proofreading/book-errors.md) records 231 scan-confirmed mistakes and inconsistencies
-  in the 1951 book itself (108 in entries and codes, 123 in the index), which this edition keeps as printed.
+- [`proofreading/worklist.md`](proofreading/worklist.md) is down from 784 items to none: every item was either
+  corrected or confirmed as the book's own mistake.
+- [`proofreading/book-errors.md`](proofreading/book-errors.md) records 234 scan-confirmed mistakes and inconsistencies
+  in the 1951 book itself (108 in entries and codes, 126 in the index), which this edition keeps as printed.
 
 Even so, an unindexed typo or misread digit can slip past automated checks. Before you rely on a fact — especially in
 the GEDCOM file — check it against the scan. Every entry gives its page.

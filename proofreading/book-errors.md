@@ -135,6 +135,7 @@ next page of an entry that runs over). The edition's index links them as printed
 | 117 | 83 | Index: Weldon, p. 83 | "Weldon" is not on p. 83 in the scan (three OCR readings agree); it is on p. 93. |
 | 118 | 84 | Index: Simpson, p. 84 | The page spells the name "Simson". |
 | 119 | 85 | Index: Knowles, p. 85 | "Knowles" is not on p. 85 in the scan (three OCR readings agree); it is on p. 86. |
+| 120 | 86 | Index: Stirling, p. 86 | "Stirling" is not on p. 86 in the scan; it is on p. 87 (Lord Stirling). The index number is cut off at the gutter, but what is left is a 6, not a 7. |
 | 133 | 99 | Index: Dorset, p. 99 | "Dorset" is not on p. 99 in the scan (three OCR readings agree); it is on p. 98. |
 | 133 | 99 | Index: Munn(s), p. 99 | "Munn" is not on p. 99 in the scan (three OCR readings agree); it is on p. 59. |
 | 154 | 120 | Index: Holcombe, p. 120 | "Holcombe" is not on p. 120 in the scan (three OCR readings agree); it is on p. 140. |
@@ -159,6 +160,7 @@ next page of an entry that runs over). The edition's index links them as printed
 | 310 | 276 | Index: Humphrey(s), p. 276 | "Humphrey" is not on p. 276 in the scan (three OCR readings agree); it is on p. 286. |
 | 312 | 278 | Index: Isaiah, p. 278 | "Isaiah" is not on p. 278 in the scan (three OCR readings agree); it is on p. 258. |
 | 316 | 282 | Index: Inge, p. 282 | "Inge" is not on p. 282 in the scan (three OCR readings agree); it is on p. 283. |
+| 322 | 288 | Index: Gillogly, p. 288 | "Gillogly" is only on p. 287 in the scan; the index's second number, cut off at the gutter, reads 288. |
 | 325 | 291 | Index: Diana, p. 291 | The page spells the name "Dianna". |
 | 327 | 293 | Index: Jeffries, p. 293 | "Jeffries" is not on p. 293 in the scan (three OCR readings agree); it is on p. 295. |
 | 337 | 303 | Index: Genevieve, p. 303 | "Genevieve" is not on p. 303 in the scan (three OCR readings agree); it is on p. 308. |
@@ -198,6 +200,7 @@ next page of an entry that runs over). The edition's index links them as printed
 | 553 | 519 | Index: Ulrich, p. 519 | "Ulrich" is not on p. 519 in the scan (three OCR readings agree); it is on p. 529. |
 | 562 | 528 | Index: Edith, p. 528 | "Edith" is not on p. 528 in the scan (three OCR readings agree); it is on p. 526. |
 | 566 | 532 | Index: Almina, p. 532 | "Almina" is not on p. 532 in the scan (three OCR readings agree); it is on p. 542. |
+| 571 | 537 | Index: Hougen, p. 537 | "Hougen" is only on p. 536 in the scan ("Barbara (Hougen?)"); the index's second number, cut off at the gutter, reads 537. |
 | 580 | 546 | Index: Simon, p. 546 | "Simon" is not on p. 546 in the scan (three OCR readings agree); it is on p. 548. |
 | 588 | 554 | Index: Kutz, p. 554 | "Kutz" is not on p. 554 in the scan (three OCR readings agree); it is on p. 564. |
 | 593 | 559 | Index: Duerson, p. 559 | "Duerson" is not on p. 559 in the scan (three OCR readings agree); it is on p. 459. |
