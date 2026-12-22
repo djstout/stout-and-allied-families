@@ -76,7 +76,7 @@ Working through `proofreading/worklist.md` (784 items at the start; **0** now).
 - **Logged in book-errors.md:** the printed-in-full ones as book errors (Reynard 19, Johnathan 61, Lea 70, Jane 72,
   Laura 609), the unsettled cut-off ones in a new "Index numbers cut off in the scan" section (Thomas 12, Golden 15,
   Hottenstein 54, Rhoads 60, Gobel 681, Ida 803).
-- **Released as Reader's Edition 1.4 (v1.4, 2026-12-22, from 560cf35's parent b3728e1):** EPUB (EPUBCheck clean),
+- **Released as Reader's Edition 1.4 (v1.4, 2026-12-22, tagged at b3728e1):** EPUB (EPUBCheck clean),
   PDF (1,676 pages) and GEDCOM (13,172 people, 6,154 families). The v1.3 PDF was replaced with the same 1.4 PDF
   before v1.4 was made; the v1.0–v1.3 notes now open with a pointer to v1.4 (v1.0's also says its scan and OCR
   text are still the sources). README links "What's new in 1.4".
