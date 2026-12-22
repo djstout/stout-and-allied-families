@@ -98,8 +98,9 @@ have their printed headings.
 
 - [`proofreading/worklist.md`](proofreading/worklist.md) is down from 784 items to none: every item was either
   corrected or confirmed as the book's own mistake.
-- [`proofreading/book-errors.md`](proofreading/book-errors.md) records 234 scan-confirmed mistakes and inconsistencies
-  in the 1951 book itself (108 in entries and codes, 126 in the index), which this edition keeps as printed.
+- [`proofreading/book-errors.md`](proofreading/book-errors.md) records 239 scan-confirmed mistakes and inconsistencies
+  in the 1951 book itself (108 in entries and codes, 131 in the index), which this edition keeps as printed, and 6
+  index numbers the scan cuts off at the gutter that can't be settled.
 
 Even so, an unindexed typo or misread digit can slip past automated checks. Before you rely on a fact — especially in
 the GEDCOM file — check it against the scan. Every entry gives its page.

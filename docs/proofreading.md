@@ -27,7 +27,8 @@ What it checks:
 
 The worklist doesn't prove anything; it says where to look. Across proofreading passes so far, it has dropped from
 784 items to none (414 scan-verified fixes in `PROOFREADING`, 101 dropped footnotes restored in `DROPPED_FOOTNOTES`,
-and 234 confirmed 1951 book mistakes logged in `proofreading/book-errors.md`).
+and 239 confirmed 1951 book mistakes logged in `proofreading/book-errors.md`, which also lists 6 cut-off index
+numbers that can't be settled).
 
 ## 2. Look at the scan
 

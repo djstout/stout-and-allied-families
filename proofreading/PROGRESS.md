@@ -73,3 +73,6 @@ Working through `proofreading/worklist.md` (784 items at the start; **0** now).
   Houghton — Elijah 70 (curve; on 70/77), Martin 362 (a 2's base wedge, unlike the 3 of Martensen 303), Rhodes 651
   (a 5's stem; the OCR had 62). Still open: Golden 15▌ (155/156), Hottenstein 54▌ (541/542), Houghton — Thomas 12▌,
   Gobel 68▌, Rhoads 6▌, Reynard 19 (complete; not on 19), Ida 80▌.
+- **Logged in book-errors.md:** the printed-in-full ones as book errors (Reynard 19, Johnathan 61, Lea 70, Jane 72,
+  Laura 609), the unsettled cut-off ones in a new "Index numbers cut off in the scan" section (Thomas 12, Golden 15,
+  Hottenstein 54, Rhoads 60, Gobel 681, Ida 803).

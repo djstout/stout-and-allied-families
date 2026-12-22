@@ -124,6 +124,7 @@ next page of an entry that runs over). The edition's index links them as printed
 | 38 | 4 | Index: Skelton, p. 4 | "Skelton" is not on p. 4 in the scan (three OCR readings agree); it is on p. 3. |
 | 45 | 11 | Index: Warford, p. 11 | "Warford" is not on p. 11 in the scan (three OCR readings agree); it is on p. 10. |
 | 52 | 18 | Index: Emmanuel, p. 18 | The page spells the name "Emanuel". |
+| 53 | 19 | Index: Reynard, p. 19 | The number is printed in full at the gutter (PDF 878), but "Reynard" is not on p. 19 or on pp. 190–199. |
 | 55 | 21 | Index: Shurts, p. 21 | "Shurts" is not on p. 21 in the scan (three OCR readings agree); it is on p. 31. |
 | 63 | 29 | Index: Rosenkrance, p. 29 | "Rosenkrance" is not on p. 29 in the scan (three OCR readings agree); it is on p. 28. |
 | 66 | 32 | Index: Azariah, p. 32 | "Azariah" is not on p. 32 in the scan (three OCR readings agree); it is on p. 42. |
@@ -131,7 +132,10 @@ next page of an entry that runs over). The edition's index links them as printed
 | 79 | 45 | Index: Lavina, p. 45 | The page spells the name "Levina". |
 | 87 | 53 | Index: Burdon, p. 53 | "Burdon" is not on p. 53 in the scan (three OCR readings agree); it is on p. 51. |
 | 90 | 56 | Index: Katherine, p. 56 | "Katherine" is not on p. 56 in the scan (three OCR readings agree); it is on p. 66. |
+| 95 | 61 | Index: Johnathan, p. 61 | Under Stoudt (PDF 888), printed in full as "540, 61"; no Johnathan Stoudt on p. 61. Johnathan is on 611 and in the family-line headings on 613–615. |
 | 98 | 64 | Index: Parmelia, p. 64 | The page spells the name "Parmela". |
+| 104 | 70 | Index: Lea, p. 70 | Under Stoudt (PDF 888), printed in full as "70"; Lea Stoudt (J 6-11-230.4) is on p. 701. |
+| 106 | 72 | Index: Jane, p. 72 | Under Stoudt (PDF 888), printed in full as "72"; no Jane Stoudt on p. 72 (p. 729 has only "Sarah Susan Jane"). |
 | 117 | 83 | Index: Weldon, p. 83 | "Weldon" is not on p. 83 in the scan (three OCR readings agree); it is on p. 93. |
 | 118 | 84 | Index: Simpson, p. 84 | The page spells the name "Simson". |
 | 119 | 85 | Index: Knowles, p. 85 | "Knowles" is not on p. 85 in the scan (three OCR readings agree); it is on p. 86. |
@@ -215,6 +219,7 @@ next page of an entry that runs over). The edition's index links them as printed
 | 628 | 594 | Index: Kate III, p. 594 | "Kate" is not on p. 594 in the scan (three OCR readings agree); it is on p. 593. |
 | 633 | 599 | Index: Stought, p. 599 | "Stought" is not on p. 599 in the scan (three OCR readings agree); it is on p. 598. |
 | 636 | 602 | Index: Warner, p. 602 | "Warner" is not on p. 602 in the scan (three OCR readings agree); it is on p. 603. |
+| 643 | 609 | Index: Laura, p. 609 | Under Stoudt (PDF 888), "609" is printed in full; she is on p. 608. |
 | 645 | 611 | Index: Raymond, p. 611 | "Raymond" is not on p. 611 in the scan (three OCR readings agree); it is on p. 411. |
 | 646 | 612 | Index: Miller, p. 612 | "Miller" is not on p. 612 in the scan (three OCR readings agree); it is on p. 611. |
 | 659 | 625 | Index: Tompkins, p. 625 | "Tompkins" is not on p. 625 in the scan (three OCR readings agree); it is on p. 624. |
@@ -247,3 +252,17 @@ next page of an entry that runs over). The edition's index links them as printed
 | 807 | 773 | Index: Rey, p. 773 | "Rey" is not on p. 773 in the scan (three OCR readings agree); it is on p. 793. |
 | 812 | 778 | Index: Stoutt, p. 778 | "Stoutt" is not on p. 778 in the scan (three OCR readings agree); it is on p. 728. |
 | 830 | 796 | Index: Oscar, p. 796 | The page spells the name "O(scar)". |
+
+## Index numbers cut off in the scan
+
+Index page numbers whose last digit the scan loses at the gutter, where neither what is left nor the pages the name
+is on settles the number. The edition links them as the OCR read them; they may be right or wrong in the book.
+
+| PDF page | Book page | Entry | What the book says |
+|---|---|---|---|
+| 46 | 12 | Index: Thomas, p. 12 | Under Houghton, "81n, 12▌": the last digit is lost at the gutter (PDF 868). No Thomas Houghton on p. 12 or pp. 120–129. |
+| 49 | 15 | Index: Golden, p. 15 | "74, 86, 15▌": the last digit is lost at the gutter (PDF 864). Golden is on both p. 155 (William Golden) and p. 156 (Reuben Golden). |
+| 88 | 54 | Index: Hottenstein, p. 54 | "54▌": the last digit is lost at the gutter (PDF 868). Hottenstein is on both p. 541 and p. 542. |
+| 94 | 60 | Index: Rhoads, p. 60 | "6▌" plus the left side of a round digit (PDF 878). Rhoads is not on any page that fits (60–69, 600–699). |
+| 715 | 681 | Index: Gobel, p. 681 | "683, 68▌": the last digit is half cut off at the gutter (PDF 864) and looks curved (0, 6, 8 or 9). Gobel is only on p. 683. |
+| 837 | 803 | Index: Ida, p. 803 | Under Staudt, "80▌": the last digit is half cut off at the gutter (PDF 884). No Ida is on pp. 800–813. |
