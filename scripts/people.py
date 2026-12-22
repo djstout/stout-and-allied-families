@@ -167,8 +167,8 @@ class Book:
 
 
 def canonical(code):
-    """'E 5-12-71' and 'E5-12-71.' -> 'E5-12-71'."""
-    return re.sub(r'\s+', '', code or "").rstrip(".-")
+    """'E 5-12-71' and 'E5-12-71.' -> 'E5-12-71'; 'VIId (J 1)' -> 'VIId' (the bracketed second number is an alias)."""
+    return re.sub(r'\s+', '', re.sub(r'\s*\([A-Z]\s*\d+\)\s*$', '', code or "")).rstrip(".-")
 
 
 CARD_SPLIT = re.compile(r'<div class="person-card"( id="[^"]*")?>')

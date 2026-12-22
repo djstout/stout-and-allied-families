@@ -85,3 +85,162 @@ this list stops them being checked again.
 | 789 | 755 | K 6-21-323 Ira T. Stout | Printed `#K 5-21-32`; the 1951 book skips `K 5-21-3x` and has no entry for `K 5-21-32`. |
 | 789 | 755 | K 6-21-325 Clinton P. Stout | Printed `#K 5-21-32`; the 1951 book skips `K 5-21-3x` and has no entry for `K 5-21-32`. |
 | 789 | 755 | K 6-21-326 Ulysses E. Stout | Printed `#K 5-21-32`; the 1951 book skips `K 5-21-3x` and has no entry for `K 5-21-32`. |
+| 51 | 17 | E 3-65 Benjamin Stout | The book prints child Sarah (1764–p1806) with `E 5-61-32`, the code of her husband Elijah (p. 31, PDF 65): a cross-reference, not her own number. |
+| 82 | 48 | E 4-72-1 Peter Stout | The book prints child Ruth with `E 5-75-10.5` (typo for `E 5-72-10.5`; her sister Rebecca is `E 5-72-10.6`). |
+| 111 | 77 | E 5-55-40.5 Mary Stout | The book prints child Achsah (Arlissa) with `E 5-55-33`, the code of her husband Anthony: a cross-reference. |
+| 131 | 97 | E 6-11-111.5 Mary Stout | The book prints child Michael with `E 6-55-315.2`, a code from another family that has no entry in the book. |
+| 135 | 101 | E 6-21-111 Benjamin Stout | The book prints child Benjamin with `E 7-2-1111` (a digit dropped from `E 7-21-1111`). |
+| 150 | 116 | E 6-41-224 David Stout | The book prints child Marium with `E 7-41-2132`, a code in the `E 6-41-213` family that has no entry in the book. |
+| 216 | 182 | E 7-21-2210.6 Anna Maria Stout | The book prints `E 7-21-2210.6 #E 6-21-211` (typo for `E 7-21-2110.6`). |
+| 298 | 264 | E 7-62-2130.8 Achsah Ann Stout | The book prints `E 7-62-2130.8 #E 6-62-313` (typo for `E 7-62-3130.8`; her sister above is `E 7-62-3130.7`). |
+| 574 | 540 | G 3-12 Jacob Stoudt | The book prints child Benjamin with `G 4-12.5` (a digit dropped; his brothers are `G 4-12-4` and `G 4-12-6`). |
+| 578 | 544 | G 3-21 John Jacob Stoudt | The book prints `G 3-21 #G 2-1`; a `G 3-2x` child belongs to `G 2-2`. |
+| 679 | 645 | G 7-11-1121 Boyd Stout | The book prints `G 7-11-1121 #G 6-11-111`; the code and the parent ref disagree in the sixth digit. |
+| 702 | 668 | G 7-21-1221.6 Geraldine Stout | The book prints `G 7-21-1221.6 #G 6-21-121`; the code and the parent ref disagree. |
+| 816 | 782 | Q 2 (Godfrey) Daniel Stout | The Q chapter numbers (Godfrey) Daniel `Q 2` and his children `Q 2-5`–`Q 2-7` in the same generation (the book's own numbering, as printed). |
+| 816 | 782 | Q 2-5 John C. Stout | Printed `#Q 2`: the Q chapter numbers parent and child in the same generation. |
+| 816 | 782 | Q 2-7 Daniel Stout | Printed `#Q 2`: the Q chapter numbers parent and child in the same generation. |
+| 181 | 147 | E 6-56-161 John Truax Stout | Printed `#E 5-56-16`; the parent's own entry is misprinted `E 6-56-16` (see above). |
+| 181 | 147 | E 6-56-164 Napoleon B. Stout | Printed `#E 5-56-16`; the parent's own entry is misprinted `E 6-56-16`. |
+| 182 | 148 | E 6-56-166 Richard Stout | Printed `#E 5-56-16`; the parent's own entry is misprinted `E 6-56-16`. |
+| 753 | 719 | J 7-14-6112 Charles Manassah Staudt | Printed `#J 6-14-611`; the parent's own entry is misprinted `J 6-13-611` (see above). |
+| 753 | 719 | J 7-14-6113 Solon Sylvanus Staudt | Printed `#J 6-14-611`; the parent's own entry is misprinted `J 6-13-611`. |
+| 783 | 749 | K 6-11-242 Edward Arthur Stout | Printed `#K 5-11-24`; Jefferson Stoutt's own entry is misprinted `K 5-11-23` (see above). |
+| 784 | 750 | K 6-11-242.5 Evelyn Ann Stout | Printed `#K 5-11-24`; Jefferson Stoutt's own entry is misprinted `K 5-11-23`. |
+| 784 | 750 | K 6-11-243 Franklin Lee Stout | Printed `#K 5-11-24`; Jefferson Stoutt's own entry is misprinted `K 5-11-23`. |
+| 784 | 750 | K 6-11-243.5 Grace Gertrude Stout | Printed `#K 5-11-24`; Jefferson Stoutt's own entry is misprinted `K 5-11-23`. |
+| 785 | 751 | K 6-11-243.6 Clara Belle Stout | Printed `#K 5-11-24`; Jefferson Stoutt's own entry is misprinted `K 5-11-23`. |
+| 785 | 751 | K 6-11-244 Grover Cleveland Stout | Printed `#K 5-11-24`; Jefferson Stoutt's own entry is misprinted `K 5-11-23`. |
+| 785 | 751 | K 6-11-245 William Lloyd Stoutt | Printed `#K 5-11-24`; Jefferson Stoutt's own entry is misprinted `K 5-11-23`. |
+| 786 | 752 | K 6-11-245.5 Ethel Marie Stoutt | Printed `#K 5-11-24`; Jefferson Stoutt's own entry is misprinted `K 5-11-23`. |
+
+## Index entries
+
+Index page numbers the scan prints this way, though the name isn't on that page (most are a digit off; some cite the
+next page of an entry that runs over). The edition's index links them as printed.
+
+| PDF page | Book page | Entry | What the book says |
+|---|---|---|---|
+| 38 | 4 | Index: Skelton, p. 4 | "Skelton" is not on p. 4 in the scan (three OCR readings agree); it is on p. 3. |
+| 45 | 11 | Index: Warford, p. 11 | "Warford" is not on p. 11 in the scan (three OCR readings agree); it is on p. 10. |
+| 52 | 18 | Index: Emmanuel, p. 18 | The page spells the name "Emanuel". |
+| 55 | 21 | Index: Shurts, p. 21 | "Shurts" is not on p. 21 in the scan (three OCR readings agree); it is on p. 31. |
+| 63 | 29 | Index: Rosenkrance, p. 29 | "Rosenkrance" is not on p. 29 in the scan (three OCR readings agree); it is on p. 28. |
+| 66 | 32 | Index: Azariah, p. 32 | "Azariah" is not on p. 32 in the scan (three OCR readings agree); it is on p. 42. |
+| 66 | 32 | Index: Willoughby, p. 32 | "Willoughby" is not on p. 32 in the scan (three OCR readings agree); it is on p. 72. |
+| 79 | 45 | Index: Lavina, p. 45 | The page spells the name "Levina". |
+| 87 | 53 | Index: Burdon, p. 53 | "Burdon" is not on p. 53 in the scan (three OCR readings agree); it is on p. 51. |
+| 90 | 56 | Index: Katherine, p. 56 | "Katherine" is not on p. 56 in the scan (three OCR readings agree); it is on p. 66. |
+| 98 | 64 | Index: Parmelia, p. 64 | The page spells the name "Parmela". |
+| 117 | 83 | Index: Weldon, p. 83 | "Weldon" is not on p. 83 in the scan (three OCR readings agree); it is on p. 93. |
+| 118 | 84 | Index: Simpson, p. 84 | The page spells the name "Simson". |
+| 119 | 85 | Index: Knowles, p. 85 | "Knowles" is not on p. 85 in the scan (three OCR readings agree); it is on p. 86. |
+| 133 | 99 | Index: Dorset, p. 99 | "Dorset" is not on p. 99 in the scan (three OCR readings agree); it is on p. 98. |
+| 133 | 99 | Index: Munn(s), p. 99 | "Munn" is not on p. 99 in the scan (three OCR readings agree); it is on p. 59. |
+| 154 | 120 | Index: Holcombe, p. 120 | "Holcombe" is not on p. 120 in the scan (three OCR readings agree); it is on p. 140. |
+| 164 | 130 | Index: Joshua, p. 130 | Printed 130; a reader has written "120" over it in the scanned copy, and Joshua is on p. 120. |
+| 172 | 138 | Index: Stout, Permelia (cont.), p. 138 | "Permelia" is not on p. 138 in the scan (three OCR readings agree); it is on p. 132. |
+| 189 | 155 | Index: Quick, p. 155 | "Quick" is not on p. 155 in the scan (three OCR readings agree); it is on p. 154. |
+| 190 | 156 | Index: Simpson, p. 156 | The page spells the name "Simson". |
+| 209 | 175 | Index: Ridgeway, p. 175 | "Ridgeway" is not on p. 175 in the scan (three OCR readings agree); it is on p. 174. |
+| 226 | 192 | Index: Haynes, p. 192 | "Haynes" is not on p. 192 in the scan (three OCR readings agree); it is on p. 195. |
+| 229 | 195 | Index: Davis, p. 195 | "Davis" is not on p. 195 in the scan (three OCR readings agree); it is on p. 194. |
+| 235 | 201 | Index: Stuart, p. 201 | "Stuart" is not on p. 201 in the scan (three OCR readings agree); it is on p. 200. |
+| 244 | 210 | Index: Langston, p. 210 | "Langston" is not on p. 210 in the scan (three OCR readings agree); it is on p. 310. |
+| 252 | 218 | Index: Argent, p. 218 | "Argent" is not on p. 218 in the scan (three OCR readings agree); it is on p. 318. |
+| 253 | 219 | Index: Barker, p. 219 | "Barker" is not on p. 219 in the scan (three OCR readings agree); it is on p. 209. |
+| 253 | 219 | Index: Lorenza, p. 219 | "Lorenza" is not on p. 219 in the scan (three OCR readings agree); it is on p. 210. |
+| 259 | 225 | Index: Rifle, p. 225 | The page spells the name "Riffle". |
+| 270 | 236 | Index: Fletcher, p. 236 | "Fletcher" is not on p. 236 in the scan (three OCR readings agree); it is on p. 226. |
+| 274 | 240 | Index: Eggert, p. 240 | "Eggert" is not on p. 240 in the scan (three OCR readings agree); it is on p. 250. |
+| 280 | 246 | Index: Melissa, p. 246 | The page spells the name "Melessa". |
+| 289 | 255 | Index: Bruce, p. 255 | "Bruce" is not on p. 255 in the scan (three OCR readings agree); it is on p. 355. |
+| 298 | 264 | Index: Bates, p. 264 | "Bates" is not on p. 264 in the scan (three OCR readings agree); it is on p. 234. |
+| 310 | 276 | Index: Humphrey(s), p. 276 | "Humphrey" is not on p. 276 in the scan (three OCR readings agree); it is on p. 286. |
+| 312 | 278 | Index: Isaiah, p. 278 | "Isaiah" is not on p. 278 in the scan (three OCR readings agree); it is on p. 258. |
+| 316 | 282 | Index: Inge, p. 282 | "Inge" is not on p. 282 in the scan (three OCR readings agree); it is on p. 283. |
+| 325 | 291 | Index: Diana, p. 291 | The page spells the name "Dianna". |
+| 327 | 293 | Index: Jeffries, p. 293 | "Jeffries" is not on p. 293 in the scan (three OCR readings agree); it is on p. 295. |
+| 337 | 303 | Index: Genevieve, p. 303 | "Genevieve" is not on p. 303 in the scan (three OCR readings agree); it is on p. 308. |
+| 345 | 311 | Index: Roach, p. 311 | "Roach" is not on p. 311 in the scan (three OCR readings agree); it is on p. 111. |
+| 347 | 313 | Index: Tice, p. 313 | "Tice" is not on p. 313 in the scan (three OCR readings agree); it is on p. 312. |
+| 350 | 316 | Index: Maude, p. 316 | The page spells the name "Maud". |
+| 350 | 316 | Index: Morrison, p. 316 | "Morrison" is not on p. 316 in the scan (three OCR readings agree); it is on p. 516. |
+| 362 | 328 | Index: Bosley, p. 328 | "Bosley" is not on p. 328 in the scan (three OCR readings agree); it is on p. 326. |
+| 375 | 341 | Index: Stoutt, p. 341 | "Stoutt" is not on p. 341 in the scan (three OCR readings agree); it is on p. 741. |
+| 383 | 349 | Index: Darnell, p. 349 | "Darnell" is not on p. 349 in the scan (three OCR readings agree); it is on p. 348. |
+| 385 | 351 | Index: Frost, p. 351 | "Frost" is not on p. 351 in the scan (three OCR readings agree); it is on p. 331. |
+| 391 | 357 | Index: Wicklow, p. 357 | "Wicklow" is not on p. 357 in the scan (three OCR readings agree); it is on p. 367. |
+| 396 | 362 | Index: Bashford, p. 362 | The page spells the name "Basford". |
+| 397 | 363 | Index: Louella, p. 363 | The page spells the name "Luella". |
+| 407 | 373 | Index: Simpson, p. 373 | "Simpson" is not on p. 373 in the scan (three OCR readings agree); it is on p. 372. |
+| 421 | 387 | Index: Fiedler, p. 387 | "Fiedler" is not on p. 387 in the scan (three OCR readings agree); it is on p. 388. |
+| 425 | 391 | Index: Hendry, p. 391 | "Hendry" is not on p. 391 in the scan (three OCR readings agree); it is on p. 390. |
+| 434 | 400 | Index: Elme, p. 400 | The page spells the name "Elma". |
+| 447 | 413 | Index: Hirschi, p. 413 | "Hirschi" is not on p. 413 in the scan (three OCR readings agree); it is on p. 412. |
+| 449 | 415 | Index: Carey, p. 415 | "Carey" is not on p. 415 in the scan (three OCR readings agree); it is on p. 414. |
+| 460 | 426 | Index: Thorley, p. 426 | "Thorley" is not on p. 426 in the scan (three OCR readings agree); it is on p. 425. |
+| 462 | 428 | Index: Mulkey, p. 428 | "Mulkey" is not on p. 428 in the scan (three OCR readings agree); it is on p. 427. |
+| 469 | 435 | Index: Larue, p. 435 | "Larue" is not on p. 435 in the scan (three OCR readings agree); it is on p. 432. |
+| 479 | 445 | Index: Carner, p. 445 | "Carner" is not on p. 445 in the scan (three OCR readings agree); it is on p. 446. |
+| 491 | 457 | Index: Joan, p. 457 | "Joan" is not on p. 457 in the scan (three OCR readings agree); it is on p. 497. |
+| 495 | 461 | Index: Huston, p. 461 | "Huston" is not on p. 461 in the scan (three OCR readings agree); it is on p. 460. |
+| 500 | 466 | Index: Ava (h), p. 466 | "Ava" is not on p. 466 in the scan (three OCR readings agree); it is on p. 456. |
+| 503 | 469 | Index: Larue, p. 469 | "Larue" is not on p. 469 in the scan (three OCR readings agree); it is on p. 464. |
+| 506 | 472 | Index: Marian, p. 472 | The page spells the name "Marion". |
+| 509 | 475 | Index: Mead, p. 475 | "Mead" is not on p. 475 in the scan (three OCR readings agree); it is on p. 474. |
+| 515 | 481 | Index: Shea, p. 481 | "Shea" is not on p. 481 in the scan (three OCR readings agree); it is on p. 461. |
+| 531 | 497 | Index: Merrell, p. 497 | "Merrell" is not on p. 497 in the scan (three OCR readings agree); it is on p. 407. |
+| 533 | 499 | Index: Roger, p. 499 | "Roger" is not on p. 499 in the scan (three OCR readings agree); it is on p. 493. |
+| 535 | 501 | Index: Austin, p. 501 | "Austin" is not on p. 501 in the scan (three OCR readings agree); it is on p. 500. |
+| 544 | 510 | Index: Vinton, p. 510 | "Vinton" is not on p. 510 in the scan (three OCR readings agree); it is on p. 560. |
+| 552 | 518 | Index: Solomon, p. 518 | "Solomon" is not on p. 518 in the scan (three OCR readings agree); it is on p. 118. |
+| 553 | 519 | Index: Ulrich, p. 519 | "Ulrich" is not on p. 519 in the scan (three OCR readings agree); it is on p. 529. |
+| 562 | 528 | Index: Edith, p. 528 | "Edith" is not on p. 528 in the scan (three OCR readings agree); it is on p. 526. |
+| 566 | 532 | Index: Almina, p. 532 | "Almina" is not on p. 532 in the scan (three OCR readings agree); it is on p. 542. |
+| 580 | 546 | Index: Simon, p. 546 | "Simon" is not on p. 546 in the scan (three OCR readings agree); it is on p. 548. |
+| 588 | 554 | Index: Kutz, p. 554 | "Kutz" is not on p. 554 in the scan (three OCR readings agree); it is on p. 564. |
+| 593 | 559 | Index: Duerson, p. 559 | "Duerson" is not on p. 559 in the scan (three OCR readings agree); it is on p. 459. |
+| 595 | 561 | Index: Withman, p. 561 | "Withman" is not on p. 561 in the scan (three OCR readings agree); it is on p. 551. |
+| 598 | 564 | Index: Meyers, p. 564 | "Meyers" is not on p. 564 in the scan (three OCR readings agree); it is on p. 534. |
+| 606 | 572 | Index: Gawne, p. 572 | "Gawne" is not on p. 572 in the scan (three OCR readings agree); it is on p. 372. |
+| 609 | 575 | Index: Rudy, p. 575 | "Rudy" is not on p. 575 in the scan (three OCR readings agree); it is on p. 574. |
+| 611 | 577 | Index: Lawrence, p. 577 | "Lawrence" is not on p. 577 in the scan (three OCR readings agree); it is on p. 377. |
+| 612 | 578 | Index: Israel, p. 578 | "Israel" is not on p. 578 in the scan (three OCR readings agree); it is on p. 577. |
+| 613 | 579 | Index: Gearhart, p. 579 | "Gearhart" is not on p. 579 in the scan (three OCR readings agree); it is on p. 578. |
+| 622 | 588 | Index: Westenhaven, p. 588 | "Westenhaven" is not on p. 588 in the scan (three OCR readings agree); it is on p. 587. |
+| 628 | 594 | Index: Kate III, p. 594 | "Kate" is not on p. 594 in the scan (three OCR readings agree); it is on p. 593. |
+| 633 | 599 | Index: Stought, p. 599 | "Stought" is not on p. 599 in the scan (three OCR readings agree); it is on p. 598. |
+| 636 | 602 | Index: Warner, p. 602 | "Warner" is not on p. 602 in the scan (three OCR readings agree); it is on p. 603. |
+| 645 | 611 | Index: Raymond, p. 611 | "Raymond" is not on p. 611 in the scan (three OCR readings agree); it is on p. 411. |
+| 646 | 612 | Index: Miller, p. 612 | "Miller" is not on p. 612 in the scan (three OCR readings agree); it is on p. 611. |
+| 659 | 625 | Index: Tompkins, p. 625 | "Tompkins" is not on p. 625 in the scan (three OCR readings agree); it is on p. 624. |
+| 661 | 627 | Index: Lybarger, p. 627 | "Lybarger" is not on p. 627 in the scan (three OCR readings agree); it is on p. 626. |
+| 662 | 628 | Index: Duke, p. 628 | "Duke" is not on p. 628 in the scan (three OCR readings agree); it is on p. 627. |
+| 667 | 633 | Index: Wellington, p. 633 | "Wellington" is not on p. 633 in the scan (three OCR readings agree); it is on p. 634. |
+| 670 | 636 | Index: Harmon, p. 636 | "Harmon" is not on p. 636 in the scan (three OCR readings agree); it is on p. 635. |
+| 670 | 636 | Index: Stafford, p. 636 | "Stafford" is not on p. 636 in the scan (three OCR readings agree); it is on p. 635. |
+| 673 | 639 | Index: Catharina, p. 639 | "Catharina" is not on p. 639 in the scan (three OCR readings agree); it is on p. 539. |
+| 683 | 649 | Index: Fullen, p. 649 | "Fullen" is not on p. 649 in the scan (three OCR readings agree); it is on p. 648. |
+| 684 | 650 | Index: Maude, p. 650 | The page spells the name "Maud". |
+| 684 | 650 | Index: Wolfe, p. 650 | "Wolfe" is not on p. 650 in the scan (three OCR readings agree); it is on p. 620. |
+| 692 | 658 | Index: Harden, p. 658 | "Harden" is not on p. 658 in the scan (three OCR readings agree); it is on p. 657. |
+| 696 | 662 | Index: Herndon, p. 662 | "Herndon" is not on p. 662 in the scan (three OCR readings agree); it is on p. 660. |
+| 697 | 663 | Index: Ebnit, p. 663 | "Ebnit" is not on p. 663 in the scan (three OCR readings agree); it is on p. 662. |
+| 702 | 668 | Index: Elsie, p. 668 | The page spells the name "Elsia". |
+| 702 | 668 | Index: Hurd, p. 668 | "Hurd" is not on p. 668 in the scan (three OCR readings agree); it is on p. 667. |
+| 717 | 683 | Index: Hines, p. 683 | "Hines" is not on p. 683 in the scan (three OCR readings agree); it is on p. 583. |
+| 718 | 684 | Index: Berryman, p. 684 | "Berryman" is not on p. 684 in the scan (three OCR readings agree); it is on p. 664. |
+| 720 | 686 | Index: Shreiber, p. 686 | The page spells the name "Schreiber". |
+| 727 | 693 | Index: Christine, p. 693 | The page spells the name "Christiane". |
+| 733 | 699 | Index: Buzner, p. 699 | "Buzner" is not on p. 699 in the scan (three OCR readings agree); it is on p. 669. |
+| 774 | 740 | Index: Matilda, p. 740 | The page spells the name "Mathilda". |
+| 777 | 743 | Index: Forrest, p. 743 | "Forrest" is not on p. 743 in the scan (three OCR readings agree); it is on p. 742. |
+| 787 | 753 | Index: Ronnig, p. 753 | "Ronnig" is not on p. 753 in the scan (three OCR readings agree); it is on p. 733. |
+| 788 | 754 | Index: Kenneth, p. 754 | "Kenneth" is not on p. 754 in the scan (three OCR readings agree); it is on p. 753. |
+| 792 | 758 | Index: Yaggy, p. 758 | "Yaggy" is not on p. 758 in the scan (three OCR readings agree); it is on p. 759. |
+| 796 | 762 | Index: Finley, p. 762 | "Finley" is not on p. 762 in the scan (three OCR readings agree); it is on p. 761. |
+| 807 | 773 | Index: Handschuh, p. 773 | "Handschuh" is not on p. 773 in the scan (three OCR readings agree); it is on p. 733. |
+| 807 | 773 | Index: Rey, p. 773 | "Rey" is not on p. 773 in the scan (three OCR readings agree); it is on p. 793. |
+| 812 | 778 | Index: Stoutt, p. 778 | "Stoutt" is not on p. 778 in the scan (three OCR readings agree); it is on p. 728. |
+| 830 | 796 | Index: Oscar, p. 796 | The page spells the name "O(scar)". |

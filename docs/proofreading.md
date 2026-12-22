@@ -26,8 +26,9 @@ What it checks:
 | Index page numbers that may be misread | an indexed name is on the page the index gives |
 
 The worklist doesn't prove anything; it says where to look. Across proofreading passes so far, it has dropped from
-784 items to 185 (295 scan-verified fixes in `PROOFREADING` and 80 confirmed 1951 book print mistakes logged in
-`proofreading/book-errors.md`).
+784 items to 4 (324 scan-verified fixes in `PROOFREADING`, 101 dropped footnotes restored in `DROPPED_FOOTNOTES`,
+and 231 confirmed 1951 book mistakes logged in `proofreading/book-errors.md`). The 4 left are index numbers whose last
+digit the scan cuts off at the gutter, with no page that settles it.
 
 ## 2. Look at the scan
 
@@ -52,8 +53,16 @@ replacement the way the OCR would have written it correctly (ALL-CAPS headings i
 headings in the later German chapters, `—` dashes, `m` / `w` / `h` shorthand), so the build's rules handle it like
 any other entry.
 
+**If the OCR dropped a footnote** at the foot of a page, add its text to `DROPPED_FOOTNOTES` in the same file, under
+the PDF page. The build puts it among the page's other footnotes in number order.
+
 **If the book itself is wrong** (the scan prints the mistake), add it to `proofreading/book-errors.md`, and leave
-the text as printed. An edition shouldn't silently rewrite its source.
+the text as printed. An edition shouldn't silently rewrite its source. For an index number, write the entry as
+`Index: <entry as the worklist names it>, p. <page>` in the "Index entries" table.
+
+**Index numbers at the gutter.** On some index pages the scan cuts off the right-hand column, so the last digit of a
+page number is missing or half there, and the OCR guessed it. When the name is on just one page with the visible
+digits, correct the number to that page in `PROOFREADING`.
 
 Then rebuild, run the checks, and make the worklist again. Fixed items disappear:
 

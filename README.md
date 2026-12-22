@@ -91,16 +91,15 @@ linked some children to the wrong parents.
 ## How accurate is it?
 
 The text comes from an AI reading (OCR) of a 75-year-old scan, made with ScanRead.AI. Every automated anomaly found
-across the book has been checked against the 1951 scan and Apple Vision second-pass OCR: 295 scan-verified corrections
-now live in `PROOFREADING` in `scripts/build_epub.py` (restoring dropped pages, headings, marriages, children, and 31
-pages of bottom footnotes), and all 2,623 person cards have their printed headings.
+across the book has been checked against the 1951 scan and Apple Vision second-pass OCR: 324 scan-verified corrections
+now live in `PROOFREADING` in `scripts/build_epub.py` (restoring dropped pages, headings, marriages, children and index
+numbers), 101 footnotes the OCR dropped are restored from the scan in `DROPPED_FOOTNOTES`, and all 2,623 person cards
+have their printed headings.
 
-- [`proofreading/worklist.md`](proofreading/worklist.md) is down from 784 to 185 remaining items — 0 missing or
-  garbled names, 0 impossible or conflicting dates, and 0 differing names between parent lists and entries. The
-  remaining 185 (17 unusual codes, 15 unmatched parent references, and 153 index page numbers) are almost entirely
-  inconsistencies printed in the 1951 book itself.
-- [`proofreading/book-errors.md`](proofreading/book-errors.md) records 80 scan-confirmed mistakes in the 1951 book
-  itself, which this edition keeps as printed.
+- [`proofreading/worklist.md`](proofreading/worklist.md) is down from 784 to 4 remaining items: index page numbers
+  whose last digit the scan cuts off at the gutter.
+- [`proofreading/book-errors.md`](proofreading/book-errors.md) records 231 scan-confirmed mistakes and inconsistencies
+  in the 1951 book itself (108 in entries and codes, 123 in the index), which this edition keeps as printed.
 
 Even so, an unindexed typo or misread digit can slip past automated checks. Before you rely on a fact — especially in
 the GEDCOM file — check it against the scan. Every entry gives its page.

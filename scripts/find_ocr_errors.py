@@ -131,6 +131,10 @@ def main():
     z = zipfile.ZipFile(EPUB)
     pages = {n: t.lower() for n, t in book.pages.items()}
     index_checked = index_suspect = 0
+    # index entries checked against the scan and printed so: "Index: <entry>, p. <page>" in book-errors.md
+    known_index = {(m.group(1), int(m.group(2))) for m in re.finditer(
+        r'^\|[^|]*\|[^|]*\|\s*Index: (.+?), p\. (\d+)\s*\|', BOOK_ERRORS.read_text(encoding="utf-8"), re.M)} \
+        if BOOK_ERRORS.exists() else set()
     for fn in ("OEBPS/ch30_index_general.xhtml", "OEBPS/ch31_index_stout.xhtml"):
         stout_index = "stout" in fn
         surname = ""
@@ -144,19 +148,27 @@ def main():
             word = (m_given.group(1) if (stout_index or not m_sur) and m_given else surname).lower()
             if not word or len(word) < 3:
                 continue
+            # the index gives spellings together: "Sutphen (-in)" is Sutphen or Sutphin, "Munn(s)" Munn or Munns
+            words = {word}
+            m_var = re.match(r"^(?:Stout,\s*)?([A-Z][a-z]+)\s*\((-?)([a-z]+)\)", label)
+            if m_var and m_var.group(1).lower() == word:
+                suf = m_var.group(3)
+                words.add(word[:-len(suf)] + suf if m_var.group(2) else word + suf)
             for pg in re.findall(r'href="ch\d+_[^"#]+\.xhtml#p(\d+)">(\d+)n?<', entry):
                 linked, shown = int(pg[0]), int(pg[1])
                 if linked != shown or shown not in pages:
                     continue           # a page with no anchor of its own (an illustration)
                 index_checked += 1
-                if word in pages[shown]:
+                if any(w in pages[shown] for w in words):
                     continue
-                near = [q for q in pages if one_digit_apart(q, shown) and word in pages[q]]
+                if (html.unescape(label)[:40] or word.title(), shown) in known_index:
+                    continue
+                near = [q for q in pages if one_digit_apart(q, shown) and any(w in pages[q] for w in words)]
                 if len(near) == 1:
                     index_suspect += 1
                     q = near[0]
                     items["Index page numbers that may be misread"].append((pdf(shown), f"{shown}",
-                        html.unescape(label)[:40], f"\"{word.title()}\" isn't on p. {shown} but is on p. {q} (PDF {pdf(q)}). "
+                        html.unescape(label)[:40] or word.title(), f"\"{word.title()}\" isn't on p. {shown} but is on p. {q} (PDF {pdf(q)}). "
                         f"Check the index (PDF {index_pdf_page(z, fn, entry)}) and p. {q}."))
 
     known = set(re.findall(r'^\|\s*\d+\s*\|\s*\d+\s*\|\s*([A-Z]+\s*[\d.-]+)', BOOK_ERRORS.read_text(encoding="utf-8"), re.M)) \

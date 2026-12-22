@@ -406,6 +406,41 @@ PROOFREADING = [
     (721, 'Johann Michael Staudt 1655-pl711', 'Johann Michael Staudt 1655-p1711'),
     (722, 'c Aina Eva 1695-', 'c Anna Eva 1695-'),
     (722, 'VIn\n#Vn\nJohann Nikolaus “Nickel” Staudt', 'VIn\n#Vn\n## Johann Nikolaus “Nickel” Staudt'),
+    # parent refs read above their own code lines: the scan prints each on the code's line
+    (843, '#S 4-11-1\n\nS 5-11-10.2\n\n', 'S 5-11-10.2 #S 4-11-1\n\n'),
+    (843, '#S 4-11-2\n\nS 5-11-20.5\n\n', 'S 5-11-20.5 #S 4-11-2\n\n'),
+    # the German Ancestry headings that also carry the J numbering, and J 2-2's dropped parent ref
+    (724, 'VILD (J I) # ViC', 'VIId (J 1) # VIc'),
+    (726, 'VIIo (J 2)\n\n# VIo\n\n## Johann Adam Staudt 1731-1800', 'VIIo (J 2) # VIo\n\n## Johann Adam Staudt 1731-1800'),
+    (726, 'c Ludwig Daniel® 1754-1820\n\nJohann Michael 1755-1763\n\nCatharina Elizabeth 1758-\n\nCaroline Luise 1759-\n\nChristine Dorothea 1763-1765\n\nJ 2-2\n\nJ 2-2.5\n\nJ 2-2.6',
+     'c Ludwig Daniel® 1754-1820 J 2-2\n\nJohann Michael 1755-1763\n\nCatharina Elizabeth 1758- J 2-2.5\n\nCaroline Luise 1759- J 2-2.6\n\nChristine Dorothea 1763-1765'),
+    (728, '## J 2-2\n\n## Ludwig Daniel Staudt', 'J 2-2 # VIIo (J 2)\n\n## Ludwig Daniel Staudt'),
+    (209, 'Jacob Philemon 1860—1916 E 7-65-1223', 'Joab Philemon 1860—1916 E 7-65-1223'),     # a worn "o"; his own entry (p. 225) and the index say Joab
+    # index numbers whose last digit the scan cuts off, or half cuts off, at the gutter: the name is on just one page
+    # with those first digits
+    (874, ">Martensen</td><td style='text-align: center; word-wrap: break-word;'>301<", ">Martensen</td><td style='text-align: center; word-wrap: break-word;'>303<"),
+    (878, ">Reister</td><td style='text-align: center; word-wrap: break-word;'>352<", ">Reister</td><td style='text-align: center; word-wrap: break-word;'>355<"),
+    (870, ">Kefauver</td><td style='text-align: center; word-wrap: break-word;'>570<", ">Kefauver</td><td style='text-align: center; word-wrap: break-word;'>576<"),
+    (872, ">Leoper</td><td style='text-align: center; word-wrap: break-word;'>630<", ">Leoper</td><td style='text-align: center; word-wrap: break-word;'>636<"),
+    (878, ">Resh</td><td style='text-align: center; word-wrap: break-word;'>690<", ">Resh</td><td style='text-align: center; word-wrap: break-word;'>699<"),
+    (878, ">Renfro</td><td style='text-align: center; word-wrap: break-word;'>352n, 790<", ">Renfro</td><td style='text-align: center; word-wrap: break-word;'>352n, 799<"),
+    (886, ">Steinbauer</td><td style='text-align: center; word-wrap: break-word;'>803<", ">Steinbauer</td><td style='text-align: center; word-wrap: break-word;'>802<"),
+    (870, ">Keifer</td><td style='text-align: center; word-wrap: break-word;'>100<", ">Keifer</td><td style='text-align: center; word-wrap: break-word;'>106<"),
+    (862, ">Fausnaugh</td><td style='text-align: center; word-wrap: break-word;'>579, 583, 613<", ">Fausnaugh</td><td style='text-align: center; word-wrap: break-word;'>579, 583, 615<"),
+    (864, ">Goforth</td><td style='text-align: center; word-wrap: break-word;'>111<", ">Goforth</td><td style='text-align: center; word-wrap: break-word;'>114<"),
+    (864, ">Glover</td><td style='text-align: center; word-wrap: break-word;'>259<", ">Glover</td><td style='text-align: center; word-wrap: break-word;'>252<"),
+    (864, ">Goble</td><td style='text-align: center; word-wrap: break-word;'>260<", ">Goble</td><td style='text-align: center; word-wrap: break-word;'>266<"),
+    (864, ">Gode</td><td style='text-align: center; word-wrap: break-word;'>341<", ">Gode</td><td style='text-align: center; word-wrap: break-word;'>343<"),
+    (864, ">Godfrey</td><td style='text-align: center; word-wrap: break-word;'>129, 661<", ">Godfrey</td><td style='text-align: center; word-wrap: break-word;'>129, 667<"),
+    (884, ">— Inez 804<", ">— Inez 805<"),
+    (882, "— Susannah</td><td style='text-align: center; word-wrap: break-word;'>18<", "— Susannah</td><td style='text-align: center; word-wrap: break-word;'>181<"),
+    (882, "Snodgrass</td><td style='text-align: center; word-wrap: break-word;'>39, 19<", "Snodgrass</td><td style='text-align: center; word-wrap: break-word;'>39, 191<"),
+    (862, "74, 325, 34<", "74, 325, 348<"),
+    (876, "100, 386, 62<", "100, 386, 621<"),
+    (882, "— Amanda</td><td style='text-align: center; word-wrap: break-word;'>74<", "— Amanda</td><td style='text-align: center; word-wrap: break-word;'>743<"),
+    (144, ">Pr&#x27;scilla<", ">Priscilla<"),     # a worn "i"
+    (729, 'c John 1790-1835\n\nSamuel 1792-1822\n\nCharles (Carl) 1795-1796\n\nWilliam 1797-1810\n\nDrowned in Schuylkill River\n\nJ 3-24\n\nJ 3-25\n\n',
+     'c John 1790-1835 J 3-24\n\nSamuel 1792-1822 J 3-25\n\nCharles (Carl) 1795-1796\n\nWilliam 1797-1810\n\nDrowned in Schuylkill River\n\n'),
 ]
 
 def jpeg_size(path):
@@ -455,6 +490,97 @@ TOP_OF_PAGE_HEADER_PATTERNS = [
     re.compile(r'^#{1,3}\s*JOHN\s+STAUDT\s*$'),
 ]
 
+# Bottom-of-page footnotes the OCR dropped, transcribed from the scan: {PDF page: ["N. text", ...]}. The build puts each
+# among the page's other footnotes in number order, and stops if the page already has that number.
+DROPPED_FOOTNOTES = {
+    42: ["9. Remarried 1700, Andrew Norwood; third, Benjamin Balgrove."],
+    48: ["19. Will 30 April 1777: Lib. 18, p 292, Somerset co., N. J. wills. Mentions all living children.",
+         "20. Widow of Wessel Jacobsen Tenbroeck.",
+         "23. Will proved 19 April 1773: Lib. 16, p 174, Hunterdon co., N. J. wills."],
+    63: ["49. Will 15 April 1806: File 1307R, Hillsborough Twp., Somerset co., N. J.",
+         "50. Had two children, Samuel and Amy by marriage to Amy Dougherty.",
+         "51. Royal descent from William the Conqueror.",
+         "52. Named in administration of brother, St. Ledger’s will.",
+         "53. Widow with sons: Joseph, Jesse, Sacket and Nathaniel Moore. This Nathaniel is listed as her son in Johnathan Smith’s will but not in hers. Lib. 40, p 99, file 2034J, N. J. wills. He is probably the one of E 5-56-23.6."],
+    66: ["57. Dau. Charles Sexton of Hopewell, N. J."],
+    78: ["74. Killed by Indians."],
+    98: ["102. Dau. John and Anna Noblitt."],
+    102: ["111. See also E 5-52-30.5", "112. Child of John Hart, the Signer."],
+    110: ["115. Married secondly, Mary Salter. See also Johnathan Hunt, Sr., will 26 October 1795: Lib. 36, p 142, Hunterdon co., N. J. wills."],
+    118: ["126. Previously married Mary Higgins and had sons: Elisha and John.",
+          "127. Will 31 December 1825: Book 3, p 335, Harrison co., W. Va. Bequeathed land to brothers on Elk Creek."],
+    126: ["128. Uncle of Wilson Marshal who discovered gold in California.",
+          "129. Dau. of John Hide and ...... Runyon, Western Precinct, Somerset co., N. J.",
+          "130. Not named in will."],
+    128: ["131. Remarried p1791, Joshua Higgins.",
+          "133. Dau. Timothy and Keziah (Sexton) Brush; see Lib. 40, p 197, Hunterdon co., N. J. wills."],
+    138: ["144. Alice’s mother was Elizabeth Coward who married William Williams and secondly, Thomas Laird. Alice herself had a son, John Lloyd, by a first husband of that name."],
+    141: ["145. Dau. Andrew and Effee (Ten Eyck) Varick, hatter, NYC.",
+          "146. Died in West Indies; buried Trinity Churchyard, New York City.",
+          "147. Baptised Trinity Parish, New York City.",
+          "148. Cf. will of Peter Worrall, Lib. 27, p 256, Burlington co., N. J. wills. Dau. David and Hannah (Cox?) Hall."],
+    143: ["149. Dau. Elnathan and Mary (Runkle) Moore.", "150. Dau. Arnold and Ann (Wetherel) Farmer.",
+          "151. No male issue.", "152. Dau. Simon and Johannah (Byce) Suydam.", "153. Dau. Joseph and Mary Leonard.",
+          "154. Dau. Daniel and Pleasant (Chauncey) Smith.", "155. Dau. Tilghman Smith."],
+    173: ["163. Listed in 1850 census as Caroline but married under name of Frances.",
+          "164. Cf will of Coonrod Pickel: Lib. 39, p 306, Hunterdon co., N. J. wills."],
+    177: ["166. Dau. Aariah Davis."],
+    187: ["175. Dau. Abraham and Margaret (Vandebargh) Deforest.", "176. Unmarried 1850 Census."],
+    215: ["183. Dau. George and Abigail Applegate; previously married 20 March 1825, John Garrison Murphy."],
+    216: ["184. Two children: Susan Ann and Merrick Tennant Conover by former marriage.",
+          "185. Buried Greenwood Cemetery, Brooklyn, N. Y.", "186. Buried Trinity Churchyard, New York City."],
+    218: ["187. Buried St. John’s Churchyard, New York City.",
+          "188. He remarried twice: Elizabeth Cowgill and Sarah T. Wright.",
+          "189. Dau. John and Anna (Voorhees) VanZandt."],
+    244: ["200. Dau. Jesse and Mary Cox.", "201. Dau. Thomas and Rosanna Macon.",
+          "202. Dau. George W. and Mary Ann (Stout) Wright.", "203. Dau. Isaiah and Malinda Macon.",
+          "204. Buried Stout Family plot, Denton, N. C."],
+    281: ["216. Dau. William D. and Sarah Nicholson. Died in Nelson Twp.",
+          "217. Dau. Samuel and Rebecca (Stanley) Medler of Canada. Resided in Nelson Twp., Kent co., Mich."],
+    296: ["226. Buried Hydeburg Methodist Cemetery, 2 miles west of Hannibal, Mo."],
+    325: ["239. Dianna in 1850 census.", "240. Dau. Henry and Mary (Ashmore) Jones.",
+          "241. She married 14 January 1927, Robert H. Saxton 1903—"],
+    344: ["249. Dau. John and Clarinda (Phillips) Langston of Alpine, Utah. Died at Hurricane; buried Rockville, Utah.",
+          "251. Dau. William J. and Polly Ann (Parsley) Sherrell.", "252. Dau. Isaiah and Henrietta (Janes) Cox.",
+          "253. Dau. James P. and Mary (Richards) Terry."],
+    353: ["258. Dau. Alexander and Elizabeth Russell. Father was a miller."],
+    386: ["268. Dau. Robert W. and Mary E. (Renfro) Fitch",
+          "269. Remarried 12 December 1908, James G. Davis 1872— , in Decatur co., Ind."],
+    396: ["278. Dau. James and Jane (Davis) Van Wormer. △Courtland Cemetery.",
+          "279. Dau. Charles Basford of Cedar Springs, Mich."],
+    379: ["267. Dau. Moses and Rebecca Crawford of Carey, O."],
+    406: ["285. Dau. Joseph and Amanda (Mitchell) Simpson; descendant of Joseph Simpson 1730—1798 (R); cf. DAR Lineage Book 127/238. Pvt 9th Va Regiment in Revolution."],
+    415: ["287. Daughter Joseph R. and Mattie A. (White) Hill of Waterford, Ky."],
+    422: ["290. Daughter Samuel and Clara Hudson.", "291. Daughter Dr. George W. and Mary M. (Branson) Fiedler."],
+    426: ["292. Remarried 6 January 1938, Monzel Vertis Anderson 1914— , in Harrison co., W. Va."],
+    439: ["300. Dau. Dr. A. S. and Anne S. (Martindale) Purdy."],
+    457: ["313. Dau. Joseph Henry and Charlotte (Reed) Earl.", "314. Dau. Theodore and Josephine (Thurston) Martineau."],
+    483: ["322. Dau. William and Lillie (Rule) Bell."],
+    486: ["323. Dau. Henry and Emma E. (Eicher) Timmerman; remarried, 26 February 1927, Willard H. Stamper, in Dayton, O."],
+    490: ["325. Dau. Ray P. and Nora E. (Buskirk) Thompson.",
+          "326. Dau. George and Nellie (Grant) Hanna of Solon Twp., Kent co., Michigan."],
+    494: ["327. Dau. John and Ella Zimmers."],
+    506: ["331. Dau. Frank J. and Emma (Lindsay) Eckert.",
+          "332. Dau. Joseph W. and Udoxa (Brown) See; remarried, 5 September 1929, Walter J. Hoopes 1871— , of Iowa, in Orange co., Calif."],
+    513: ["337. Daughter George and Alice Hollet."],
+    516: ["340. Daughter Bayard and Ella M. (Babcock) Dominick. Father was banker in New York City."],
+    526: ["343. Daughter James and Harriet (Miller) Newkirk.", "344. Daughter Arthur and Martha (Clashman) Phillips."],
+    530: ["345. Burhl was originally named for his uncle, James Finley Stout, but changed his name because he didn’t get something or other that his uncle had promised him. His mother-in-law married his father; see E 9-62-282."],
+    538: ["347. Daughter Adam Simons of Huffler."],
+    541: ["355. Daughter Hans Jacob Sontag, juror of General Court at Kussel and Nieder-Selchenbach.",
+          "356. Daughter Johann Nickel Britzius, Juror of Court of Justice at Achtelsbach."],
+    570: ["367. Tombstone, in German, reads: Here rests the body of a brother of the church, named Michael Staudt, born 1712. Left his widow, 6 sons and 4 daughters. Died the 13th of May 1776, aged 63 years, 5 months."],
+    571: ["368. Tombstone: Hier ruhet Johannes Staut, er war geboren den 6 Juni 1737 und starb den 13 October 1801, Alt 64 Jahren, 4 Mon., 7 Tagen."],
+    584: ["372. Daughter John and Rachel Mowery"],
+    643: ["390. Daughter William and Elizabeth (Kauffman) Hawkins"],
+    671: ["406. Daughter Jacob Field of Bluffton"],
+    687: ["414. Son Isaac and Rose (Kellstadt) Dunkel; cf G 5-11-41.6", "415. Daughter Leroy and Mary Mae (Broadus) Martin"],
+    703: ["419. Daughter Frank and Mary (Buzner) Payne"],
+    726: ["434. Daughter John Peter and Anna Catharina (Edinger) Walther", "435. Daughter Johann Philipp Hezel of Worstatt"],
+    786: ["460. Remarried Urban F. Lorentz, Carey, O."],
+}
+
+
 OCR_GEN_ID_FIXES = {
     "GI": "G 1", "HI": "H 1", "KO": "K 0", "QI": "Q 1",
     "SI": "S 1", "UI": "U 1", "B1": "B 1", "D1": "D 1",
@@ -464,8 +590,8 @@ OCR_GEN_ID_FIXES = {
 GEN_ID_CORE = r'(?:[A-Z]\s*\d+(?:[-.]\d+)*|[IVX]{1,4}[a-z]?|[A-Z]\s*0)'
 # 1) Bare ID line: "E 2-3", "## E 2-3", "<div ...>E 2-2</div>", "E 5-64-61 ."
 GEN_ID_PAT = re.compile(rf'^(?:(?:#{{1,3}}\s+)|<div[^>]*>\s*)?({GEN_ID_CORE}|GI|HI|KO|QI|SI|UI)(?:(?<=\d)\s*\.)?\s*(?:</div>)?\s*$')
-# 2) Same-line ID + #Parent: "E 3-11 #E 2-1", "## E 2-4 #E 1", "E 7-51-1121. #E 6-51-112"
-GEN_AND_PARENT_PAT = re.compile(rf'^(?:(?:#{{1,3}}\s+)|<div[^>]*>\s*)?({GEN_ID_CORE})\s*\.?\s+#\s*({GEN_ID_CORE}(?:\s*(?:and\s+\(?[A-Z]\)?|\([^)]+\))?)?)\s*(?:</div>)?\s*$')
+# 2) Same-line ID + #Parent: "E 3-11 #E 2-1", "## E 2-4 #E 1", "E 7-51-1121. #E 6-51-112", "VIId (J 1) # VIc"
+GEN_AND_PARENT_PAT = re.compile(rf'^(?:(?:#{{1,3}}\s+)|<div[^>]*>\s*)?({GEN_ID_CORE}(?:\s*\([A-Z]\s*\d+\))?)\s*\.?\s+#\s*({GEN_ID_CORE}(?:\s*(?:and\s+\(?[A-Z]\)?|\([^)]+\))?)?)\s*(?:</div>)?\s*$')
 # 3) Same-line ID + Person Name: "## E 4-55-4 DAVID STOUT", "### E 4-51-3.6 ANNE STOUT"
 GEN_AND_NAME_PAT = re.compile(rf'^(?:#{{1,3}}\s+)({GEN_ID_CORE})\s+([A-Z][A-Za-z.\s“”"\'()-]+(?:\d{{4}}.*)?)\s*$')
 # 4) Parent ref line: "#E 1", "#VIa and A"
@@ -486,6 +612,7 @@ def canonical_id(raw_id):
     s = raw_id.strip().rstrip(".")
     s = OCR_GEN_ID_FIXES.get(s, s)
     s = s.lstrip("#").strip()
+    s = re.sub(r'\s*\([A-Z]\s*\d+\)$', '', s)     # "VIId (J 1)": the second numbering is an alias, the first is the id
     s = re.sub(r'\s+', '', s)
     s = re.sub(r'[^A-Za-z0-9._-]', '', s)
     return s
@@ -906,6 +1033,30 @@ def build():
         if n != 1:
             raise SystemExit(f"PROOFREADING (PDF page {pdf_page}): the OCR text appears {n} times, not once: {wrong[:60]!r}")
         raw = raw.replace(wrong, right)
+
+    def add_dropped_footnotes(m):
+        page, body = int(m.group(1)), m.group(2)
+        if page not in DROPPED_FOOTNOTES:
+            return m.group(0)
+        paras = body.split("\n\n")
+        for note in DROPPED_FOOTNOTES[page]:
+            n = int(note.split(".", 1)[0])
+            have = [(i, int(re.match(r'(\d+)\.', p.strip()).group(1))) for i, p in enumerate(paras)
+                    if re.match(r'\d{1,3}\.\s', p.strip())]
+            if any(k == n for _, k in have):
+                raise SystemExit(f"DROPPED_FOOTNOTES (PDF page {page}): footnote {n} is already on the page")
+            later = [i for i, k in have if k > n]
+            if later:
+                at = later[0]
+            elif have:
+                at = have[-1][0] + 1
+            else:          # no footnotes left on the page: they go at its foot, before the closing rule
+                at = len(paras)
+                while at and paras[at - 1].strip() in ("", "---"):
+                    at -= 1
+            paras.insert(at, note)
+        return f"<!-- Page {page} -->" + "\n\n".join(paras)
+    raw = re.sub(r'<!-- Page (\d+) -->(.*?)(?=<!-- Page \d+ -->|\Z)', add_dropped_footnotes, raw, flags=re.S)
 
     def drop_picture_text(m):
         page, body = int(m.group(1)), m.group(2)
