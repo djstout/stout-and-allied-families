@@ -52,6 +52,8 @@ def main():
         if not n.endswith(".xhtml"):
             continue
         for ref in re.findall(r'\b(?:href|src)="([^"]+)"', t):
+            if ref == "https://github.com/djstout/stout-and-allied-families":
+                continue                      # the one web link: the edition's home, on the About page
             if ref.startswith(("http:", "https:", "mailto:")):
                 broken.append((n, ref))
                 continue
