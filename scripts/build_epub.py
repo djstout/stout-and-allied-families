@@ -626,6 +626,11 @@ PROOFREADING = [
     (270, "<td style='text-align: center; word-wrap: break-word;'>m 2/16/1881 h George P. Williard</td>", "<td style='text-align: center; word-wrap: break-word;'>m 2/16/1831 h George P. Williard</td>"),   # as printed; see book-errors.md
 ]
 
+
+# The Reader's Edition: its number (raise it for each release) and who prepared it
+EDITION, EDITION_YEAR, EDITOR = "1.5", "2026", "Daniel Stout II"
+REPO = "https://github.com/djstout/stout-and-allied-families"
+
 def jpeg_size(path):
     """(width, height) of a JPEG, read from its frame header."""
     data = Path(path).read_bytes()
@@ -2336,9 +2341,10 @@ def build():
     <p class="book-author">Herald F. Stout</p>
     <p class="book-author-sub">Captain, United States Navy</p>
     <p class="colophon-small">Originally printed by The Eagle Press, Dover, Ohio</p>
+    <p class="colophon-small">Reader&#x2019;s Edition EDITION_NO · Prepared by EDITOR_NAME</p>
   </div>
 </body>
-</html>'''
+</html>'''.replace("EDITION_NO", EDITION).replace("EDITOR_NAME", EDITOR)
     chapters.append(("ch01_title.xhtml", "Title Page", title_xhtml, True))
 
     # 1b. Clickable In-Book Contents
@@ -2350,6 +2356,7 @@ def build():
         ("German &amp; Allied Lines", [(fn, html.escape(t)) for fn, t, _, _, _, grp in chapter_specs if grp == "German & Allied Lines"]),
         ("Clickable Indexes", [(fn, html.escape(t)) for fn, t, _, _, _, grp in chapter_specs if grp == "Indexes"]
                               + [("ch32_people_a.xhtml", "Index of People")]),
+        ("This Edition", [("ch33_about.xhtml", "About This Edition")]),
     ]
     toc_body_parts = [
         '<div class="chapter-header"><h1>Contents</h1><p class="chapter-subtitle">Interactive Reader&#x2019;s Edition</p></div>',
@@ -2441,6 +2448,18 @@ def build():
     assert people_files[0][0] == "ch32_people_a.xhtml", people_files[0][0]
     for i, (f, t, x) in enumerate(people_files):
         chapters.append((f, t, x, i == 0))
+
+    # Which edition this is, who prepared it, and where to find the latest version
+    about_body = (
+        '<div class="chapter-header"><h1>About This Edition</h1></div>'
+        f'<p class="first-para">Reader&#x2019;s Edition {EDITION}, {EDITION_YEAR}. Prepared by {EDITOR}.</p>'
+        '<p>This Reader&#x2019;s Edition follows Volume One of <em>Stout &amp; Allied Families</em> by Captain Herald F. '
+        'Stout, printed by The Eagle Press, Dover, Ohio, in 1951. The text was read from the Internet Archive&#x2019;s '
+        'scan of the book and checked against further readings of the same scan; the person cards, family links and '
+        'the Index of People are added to make the genealogy easier to follow.</p>'
+        f'<p>The latest version, the scan it was made from and the scripts that build it are at '
+        f'<a href="{REPO}">{REPO.removeprefix("https://")}</a>, where you can also report a mistake.</p>')
+    chapters.append(("ch33_about.xhtml", "About This Edition", plain_page("About This Edition", about_body), True))
 
     # Phone + Kindle Colorsoft Responsive Stylesheet (Day, Sepia, and Dark-mode safe!)
     book_css = '''/* Responsive Kindle Colorsoft + Mobile Phone Stylesheet
@@ -3062,6 +3081,8 @@ p.figcaption, p.caption {
     <dc:creator id="creator">Herald F. Stout</dc:creator>
     <meta refines="#creator" property="role" scheme="marc:relators">aut</meta>
     <meta refines="#creator" property="file-as">Stout, Herald F.</meta>
+    <dc:contributor id="editor">{EDITOR}</dc:contributor>
+    <meta refines="#editor" property="role" scheme="marc:relators">edt</meta>
     <dc:language>en</dc:language>
     <dc:date>1951</dc:date>
     <dc:publisher>The Eagle Press, Dover, Ohio (Reader&#x2019;s Edition)</dc:publisher>
