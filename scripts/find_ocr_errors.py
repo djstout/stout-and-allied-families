@@ -164,12 +164,20 @@ def main():
                 if (html.unescape(label)[:40] or word.title(), shown) in known_index:
                     continue
                 near = [q for q in pages if one_digit_apart(q, shown) and any(w in pages[q] for w in words)]
+                # the scan cuts off the right-hand index column at the gutter: "40" may be 408 with its last digit lost
+                longer = [q for q in range(shown * 10, shown * 10 + 10) if q in pages and any(w in pages[q] for w in words)]
                 if len(near) == 1:
                     index_suspect += 1
                     q = near[0]
                     items["Index page numbers that may be misread"].append((pdf(shown), f"{shown}",
                         html.unescape(label)[:40] or word.title(), f"\"{word.title()}\" isn't on p. {shown} but is on p. {q} (PDF {pdf(q)}). "
                         f"Check the index (PDF {index_pdf_page(z, fn, entry)}) and p. {q}."))
+                elif not near and len(longer) == 1:
+                    index_suspect += 1
+                    q = longer[0]
+                    items["Index page numbers that may be cut off"].append((pdf(shown), f"{shown}",
+                        html.unescape(label)[:40] or word.title(), f"\"{word.title()}\" isn't on p. {shown} but is on p. {q} (PDF {pdf(q)}). "
+                        f"Check the index (PDF {index_pdf_page(z, fn, entry)}): is a last digit lost at the gutter?"))
 
     known = set(re.findall(r'^\|\s*\d+\s*\|\s*\d+\s*\|\s*([A-Z]+\s*[\d.-]+)', BOOK_ERRORS.read_text(encoding="utf-8"), re.M)) \
         if BOOK_ERRORS.exists() else set()
@@ -186,7 +194,7 @@ ORDER = [
     "Missing names", "Garbled names", "Impossible dates", "Children born too early or too late",
     "Years that differ between list and entry", "Names that differ between list and entry",
     "Children listed out of birth order", "Codes that don't fit the parent's", "Parent codes that match no entry",
-    "Index page numbers that may be misread",
+    "Index page numbers that may be misread", "Index page numbers that may be cut off",
 ]
 WHY = {
     "Missing names": "The OCR dropped the person's heading. The build shows the name from the parent's list where it can; these are the ones it couldn't.",
@@ -199,6 +207,7 @@ WHY = {
     "Codes that don't fit the parent's": "In generations 2–7 a child's number extends the parent's (E 5-12-7 → E 6-12-71); after that, the first two digits match. A code that breaks this is often misread.",
     "Parent codes that match no entry": "The ↑ Parent link goes nowhere: the parent's code or heading is misread, or the parent is outside this volume.",
     "Index page numbers that may be misread": "The name isn't on the page the index gives in this edition, but is on a page one digit away. Either the index number is misread, or the OCR dropped the line with the name (as with Henrietta's marriage to Oscar S. Hurley, p. 217) and the other page is a coincidence. Only these clear cases are listed.",
+    "Index page numbers that may be cut off": "The name isn't on the page the index gives, but is on just one page that adds a digit to it (40 → 408). On the even index pages the scan's right-hand column runs into the gutter, and a number can lose its last digit. Lay the line beside a complete number in the same column: a cut number's digits sit where the first digits of a longer one go, and run into the shadow. If the number is complete as printed, list it in book-errors.md.",
 }
 
 

@@ -80,3 +80,9 @@ Working through `proofreading/worklist.md` (784 items at the start; **0** now).
   PDF (1,676 pages) and GEDCOM (13,172 people, 6,154 families). The v1.3 PDF was replaced with the same 1.4 PDF
   before v1.4 was made; the v1.0–v1.3 notes now open with a pointer to v1.4 (v1.0's also says its scan and OCR
   text are still the sources). README links "What's new in 1.4".
+- **Stout index gutter pass:** of the Stout index's even pages (PDF 890–928) only PDF 890 runs into the gutter, and
+  every number there is legible and on the right page; PDF 892–928 clear the gutter. No fixes needed.
+- **find_ocr_errors.py now flags cut-off index numbers:** a new "Index page numbers that may be cut off" section lists
+  an index number when the name isn't on its page but is on exactly one page that adds a digit (40 → 408). Run on the
+  build from 7f0b918 it finds 61 of the hand-made gutter fixes; on the current build it found one that pass missed,
+  Snyder — Floyd 33 → 333 (PDF 882; Floyd I. Snyder is on p. 333), now fixed. Worklist empty again.

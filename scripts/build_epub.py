@@ -506,6 +506,7 @@ PROOFREADING = [
     (882, "Snow</td><td style='text-align: center; word-wrap: break-word;'>41", "Snow</td><td style='text-align: center; word-wrap: break-word;'>413"),
     (882, "Snowden</td><td style='text-align: center; word-wrap: break-word;'>125, 220, 34", "Snowden</td><td style='text-align: center; word-wrap: break-word;'>125, 220, 342"),
     (882, "Snyder</td><td style='text-align: center; word-wrap: break-word;'>709, 73", "Snyder</td><td style='text-align: center; word-wrap: break-word;'>709, 739"),
+    (882, "— Floyd</td><td style='text-align: center; word-wrap: break-word;'>33<", "— Floyd</td><td style='text-align: center; word-wrap: break-word;'>333<"),
     (882, "— Clark</td><td style='text-align: center; word-wrap: break-word;'>59", "— Clark</td><td style='text-align: center; word-wrap: break-word;'>593"),
     (882, "— George</td><td style='text-align: center; word-wrap: break-word;'>537, 62", "— George</td><td style='text-align: center; word-wrap: break-word;'>537, 624"),
     (882, "— James</td><td style='text-align: center; word-wrap: break-word;'>39", "— James</td><td style='text-align: center; word-wrap: break-word;'>399"),
