@@ -30,7 +30,7 @@ rebuilds the whole book from a scan, so you can read it on a phone and move thro
 | | |
 |---|---|
 | [**EPUB**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.epub) | For a phone, tablet or e-reader: Apple Books, KOReader, Moon+ Reader, ReadEra, Thorium and others. This is the edition at its best: the family tree and indexes are a tap away. |
-| [**PDF**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.pdf) | For a computer, or for printing: 1,652 pages at 6 × 9 inches, with every link working. |
+| [**PDF**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.pdf) | For a computer, or for printing: 1,676 pages at 6 × 9 inches, with every link working. |
 | [**GEDCOM**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.ged) | The family tree as data, for genealogy software: 13,173 people and 6,153 families, each citing the book page. [What's a GEDCOM file?](#whats-a-gedcom-file) |
 
 ### The original book
