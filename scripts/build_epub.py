@@ -628,7 +628,7 @@ PROOFREADING = [
 
 
 # The Anamnesis Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.6", "2026", "Daniel Stout II"
+EDITION, EDITION_YEAR, EDITOR = "1.7", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/stout-and-allied-families"
 
 def jpeg_size(path):
@@ -2967,7 +2967,6 @@ svg.figure-svg {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 85vh;
   margin: 0 auto;
 }
 text.figcaption-svg, text.fignote-svg {
