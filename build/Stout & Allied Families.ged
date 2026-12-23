@@ -1,14 +1,14 @@
 0 HEAD
-1 SOUR StoutAlliedFamiliesReadersEdition
-2 NAME Stout & Allied Families, Reader's Edition
-1 DATE 22 DEC 2026
+1 SOUR StoutAlliedFamiliesAnamnesisEdition
+2 NAME Stout & Allied Families, Anamnesis Edition
+1 DATE 23 DEC 2026
 1 GEDC
 2 VERS 5.5.1
 2 FORM LINEAGE-LINKED
 1 CHAR UTF-8
 1 LANG English
-1 NOTE Exported from the Reader's Edition of Stout & Allied Families, Volume One (1951), by Herald F. Stout. The text comes from an AI OCR of the scan and contains misreadings: check facts against the book (
-2 CONC the citations give the book page and the PDF page of the scan).
+1 NOTE Exported from the Anamnesis Edition of Stout & Allied Families, Volume One (1951), by Herald F. Stout. The text comes from an AI OCR of the scan and contains misreadings: check facts against the boo
+2 CONC k (the citations give the book page and the PDF page of the scan).
 0 @I1@ INDI
 1 NAME John /Stout/
 1 SEX M
