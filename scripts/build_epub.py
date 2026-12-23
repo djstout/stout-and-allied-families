@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the modernized Kindle & Mobile Reader's Edition EPUB3 of
+"""Build the modernized Kindle & Mobile Anamnesis Edition EPUB3 of
 'Stout & Allied Families' (Vol. 1, 1951) by Capt. Herald F. Stout, USN.
 
 Usage:
@@ -627,8 +627,8 @@ PROOFREADING = [
 ]
 
 
-# The Reader's Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.5", "2026", "Daniel Stout II"
+# The Anamnesis Edition: its number (raise it for each release) and who prepared it
+EDITION, EDITION_YEAR, EDITOR = "1.6", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/stout-and-allied-families"
 
 def jpeg_size(path):
@@ -2333,7 +2333,7 @@ def build():
 </head>
 <body>
   <div class="title-page">
-    <p class="edition-tag">Reader&#x2019;s Edition</p>
+    <p class="edition-tag">Anamnesis Edition</p>
     <h1 class="book-title">STOUT</h1>
     <p class="book-subtitle">&amp; Allied Families</p>
     <p class="title-meta">Volume One · 1951</p>
@@ -2341,7 +2341,7 @@ def build():
     <p class="book-author">Herald F. Stout</p>
     <p class="book-author-sub">Captain, United States Navy</p>
     <p class="colophon-small">Originally printed by The Eagle Press, Dover, Ohio</p>
-    <p class="colophon-small">Reader&#x2019;s Edition EDITION_NO · Prepared by EDITOR_NAME</p>
+    <p class="colophon-small">Anamnesis Edition EDITION_NO · Prepared by EDITOR_NAME</p>
   </div>
 </body>
 </html>'''.replace("EDITION_NO", EDITION).replace("EDITOR_NAME", EDITOR)
@@ -2359,7 +2359,7 @@ def build():
         ("This Edition", [("ch33_about.xhtml", "About This Edition")]),
     ]
     toc_body_parts = [
-        '<div class="chapter-header"><h1>Contents</h1><p class="chapter-subtitle">Interactive Reader&#x2019;s Edition</p></div>',
+        '<div class="chapter-header"><h1>Contents</h1><p class="chapter-subtitle">Interactive Anamnesis Edition</p></div>',
         '<div class="readers-note"><p class="first-para"><strong>Navigating this edition:</strong> Tap any chapter below, tap any <strong>Child (→)</strong> or <strong>Parent (↑)</strong> code inside a family entry to walk up and down the Stout family tree, or tap any page number in the Indexes to jump directly to that page.</p></div>',
     ]
     for grp_title, grp_items in toc_groups:
@@ -2452,8 +2452,8 @@ def build():
     # Which edition this is, who prepared it, and where to find the latest version
     about_body = (
         '<div class="chapter-header"><h1>About This Edition</h1></div>'
-        f'<p class="first-para">Reader&#x2019;s Edition {EDITION}, {EDITION_YEAR}. Prepared by {EDITOR}.</p>'
-        '<p>This Reader&#x2019;s Edition follows Volume One of <em>Stout &amp; Allied Families</em> by Captain Herald F. '
+        f'<p class="first-para">Anamnesis Edition {EDITION}, {EDITION_YEAR}. Prepared by {EDITOR}.</p>'
+        '<p>This Anamnesis Edition follows Volume One of <em>Stout &amp; Allied Families</em> by Captain Herald F. '
         'Stout, printed by The Eagle Press, Dover, Ohio, in 1951. The text was read from the Internet Archive&#x2019;s '
         'scan of the book and checked against further readings of the same scan; the person cards, family links and '
         'the Index of People are added to make the genealogy easier to follow.</p>'
@@ -3085,8 +3085,8 @@ p.figcaption, p.caption {
     <meta refines="#editor" property="role" scheme="marc:relators">edt</meta>
     <dc:language>en</dc:language>
     <dc:date>1951</dc:date>
-    <dc:publisher>The Eagle Press, Dover, Ohio (Reader&#x2019;s Edition)</dc:publisher>
-    <dc:description>Volume One of Stout &amp; Allied Families by Captain Herald F. Stout, United States Navy (1951). Responsive Kindle &amp; Mobile Reader&#x2019;s Edition with decoded plain-English entries, table-free person cards, interactive Parent/Child family-tree links, clickable Table of Contents, linked Index, and restored upright maps and family photographs.</dc:description>
+    <dc:publisher>The Eagle Press, Dover, Ohio (Anamnesis Edition)</dc:publisher>
+    <dc:description>Volume One of Stout &amp; Allied Families by Captain Herald F. Stout, United States Navy (1951). Responsive Kindle &amp; Mobile Anamnesis Edition with decoded plain-English entries, table-free person cards, interactive Parent/Child family-tree links, clickable Table of Contents, linked Index, and restored upright maps and family photographs.</dc:description>
     <meta property="dcterms:modified">{datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}</meta>
     <dc:source>Stout &amp; Allied Families, Volume One. Dover, Ohio: The Eagle Press, 1951. Scan: Internet Archive, stoutalliedfamil00stou (Allen County Public Library Genealogy Center).</dc:source>
     <meta property="schema:accessMode">textual</meta>

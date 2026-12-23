@@ -5,7 +5,7 @@
     python3 scripts/make_release.py notes.md --dry-run  # build and check only
 
 The release is named after the edition number in scripts/build_epub.py (EDITION = "1.3" makes the tag v1.3 and the
-title "Reader's Edition 1.3"), so the number printed inside the book and the release always match: to make a new
+title "Anamnesis Edition 1.3"), so the number printed inside the book and the release always match: to make a new
 release, raise EDITION, rebuild, commit and push, then run this.
 
 It rebuilds the EPUB, the GEDCOM, the worklist and the PDF, runs check_epub.py and EPUBCheck, and stops if anything fails, if
@@ -68,7 +68,7 @@ def main():
     if not Path(notes).is_file():
         sys.exit(f"no notes file: {notes}")
     number = edition()
-    tag, title = f"v{number}", f"Reader's Edition {number}"
+    tag, title = f"v{number}", f"Anamnesis Edition {number}"
     if subprocess.run(["gh", "release", "view", tag], cwd=ROOT, capture_output=True).returncode == 0:
         message = f"{tag} is released already: raise EDITION in scripts/build_epub.py for a new release"
         if not dry:

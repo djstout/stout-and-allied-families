@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Typeset the Reader's Edition as a PDF: a 6 × 9 inch book with page numbers, running heads, a contents page with
+"""Typeset the Anamnesis Edition as a PDF: a 6 × 9 inch book with page numbers, running heads, a contents page with
 page numbers, and every family-tree and index link working inside the PDF.
 
     python3 scripts/build_pdf.py      # reads the built EPUB, writes build/Stout & Allied Families.pdf
@@ -131,7 +131,7 @@ def main():
         b = re.sub(r'<div class="figure"[^>]*>(<svg.*?</svg>)</div>', svg_figure_to_html, body_of(x), flags=re.S)
         b = fix_links(b, here)
         if here == "ch01b_toc":
-            b = b.replace("Interactive Reader&#x2019;s Edition", "Reader&#x2019;s Edition")
+            b = b.replace("Interactive Anamnesis Edition", "Anamnesis Edition")
             b = re.sub(r'<div class="readers-note">.*?</div>',
                        '<div class="readers-note"><p class="first-para"><strong>Using this edition:</strong> Click any '
                        'chapter below, any <strong>Child (→)</strong> or <strong>Parent (↑)</strong> code in a family '
@@ -153,7 +153,7 @@ def main():
 <html lang="en"><head><meta charset="utf-8"/>
 <title>Stout &amp; Allied Families</title>
 <meta name="author" content="Herald F. Stout"/>
-<meta name="description" content="Volume One (1951), Reader's Edition"/>
+<meta name="description" content="Volume One (1951), Anamnesis Edition"/>
 <style>{css}</style><style>{PRINT_CSS}</style></head>
 <body>
 {chr(10).join(sections)}

@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="artwork/cover.jpg" alt="Cover of the Reader's Edition: Stout & Allied Families, Volume One, 1951" width="260">
+  <img src="artwork/cover.jpg" alt="Cover of the Anamnesis Edition: Stout & Allied Families, Volume One, 1951" width="260">
 </p>
 
 <h1 align="center">Stout & Allied Families</h1>
 
 <p align="center">
   <em>Volume One (1951), by Captain Herald F. Stout, United States Navy</em><br>
-  A Reader's Edition for phones, e-readers and genealogy software
+  An Anamnesis Edition for phones, e-readers and genealogy software
 </p>
 
 <p align="center">
-  <a href="https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.epub"><b>Reader's Edition EPUB</b></a> ·
-  <a href="https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.pdf"><b>Reader's Edition PDF</b></a> ·
+  <a href="https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.epub"><b>Anamnesis Edition EPUB</b></a> ·
+  <a href="https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.pdf"><b>Anamnesis Edition PDF</b></a> ·
   <a href="https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.ged"><b>GEDCOM family tree</b></a><br>
   <a href="https://archive.org/download/stoutalliedfamil00stou/stoutalliedfamil00stou.pdf">Original book (PDF)</a> ·
   <a href="https://github.com/djstout/stout-and-allied-families/releases/tag/v1.4">What's new in 1.4</a> ·
@@ -26,7 +26,7 @@ rebuilds the whole book from a scan, so you can read it on a phone and move thro
 
 ## Downloads
 
-### The Reader's Edition
+### The Anamnesis Edition
 
 | | |
 |---|---|

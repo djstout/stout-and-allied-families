@@ -145,10 +145,10 @@ def main():
     book = read_epub(EPUB)
     g = Gedcom()
     now = datetime.datetime.now(datetime.timezone.utc)
-    g.add("0 HEAD", "1 SOUR StoutAlliedFamiliesReadersEdition", "2 NAME Stout & Allied Families, Reader's Edition",
+    g.add("0 HEAD", "1 SOUR StoutAlliedFamiliesAnamnesisEdition", "2 NAME Stout & Allied Families, Anamnesis Edition",
           f"1 DATE {now.day} {GED_MONTH[now.month]} {now.year}", "1 GEDC", "2 VERS 5.5.1", "2 FORM LINEAGE-LINKED",
           "1 CHAR UTF-8", "1 LANG English")
-    g.text(1, "NOTE", "Exported from the Reader's Edition of Stout & Allied Families, Volume One (1951), by Herald F. "
+    g.text(1, "NOTE", "Exported from the Anamnesis Edition of Stout & Allied Families, Volume One (1951), by Herald F. "
            "Stout. The text comes from an AI OCR of the scan and contains misreadings: check facts against the book "
            "(the citations give the book page and the PDF page of the scan).")
 
