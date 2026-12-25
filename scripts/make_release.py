@@ -16,7 +16,8 @@ links use (Stout.Allied.Families.epub, Stout.Allied.Families.pdf, Stout.Allied.F
 The notes file is the release description, in Markdown. Its "Files" list should give the PDF's page count, which this
 script prints.
 
-Needs the GitHub CLI (`gh`, signed in), epubcheck and weasyprint (`brew install gh epubcheck weasyprint`).
+Needs the GitHub CLI (`gh`, signed in), epubcheck, weasyprint and Calibre (`brew install gh epubcheck
+weasyprint` and `brew install --cask calibre`).
 """
 import io
 import re
@@ -42,6 +43,15 @@ def run(*cmd, capture=False):
     if r.returncode:
         sys.exit(f"failed: {' '.join(cmd)}\n{(r.stdout or '') + (r.stderr or '') if capture else ''}")
     return r.stdout if capture else ""
+
+
+def ebook_convert():
+    """Calibre's converter: on the PATH, or inside the Mac app."""
+    found = shutil.which("ebook-convert")
+    app = Path("/Applications/calibre.app/Contents/MacOS/ebook-convert")
+    if found or app.exists():
+        return found or str(app)
+    sys.exit("the Kindle MOBI needs Calibre's ebook-convert (brew install --cask calibre)")
 
 
 def edition():
@@ -90,6 +100,11 @@ def main():
     pdf = run("python3", "scripts/build_pdf.py", capture=True)
     print(pdf.strip().splitlines()[-1])
 
+    # the Kindle file: a joint MOBI (old MOBI and KF8 in one), which a Kindle's browser downloads; Kindles since
+    # 2011 read its KF8 part, so it keeps the EPUB's layout, links and notes
+    run(ebook_convert(), f"build/{NAME}.epub", f"build/{NAME}.mobi", "--mobi-file-type", "both", "--no-inline-toc",
+        capture=True)
+
     # the EPUB records when it was built: if that is all that differs from the committed one, keep the committed one
     changed = run("git", "status", "--porcelain", capture=True).splitlines()
     epub = f' M "build/{NAME}.epub"'
@@ -108,7 +123,7 @@ def main():
         return
     with tempfile.TemporaryDirectory() as tmp:
         files = []
-        for ext in ("epub", "pdf", *EXTRA):
+        for ext in ("epub", "pdf", "mobi", *EXTRA):
             dst = Path(tmp) / f"{ASSET}.{ext}"
             shutil.copy(BUILD / f"{NAME}.{ext}", dst)
             files.append(str(dst))

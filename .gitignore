@@ -5,3 +5,6 @@ build/*.tmp.epub
 
 # The typeset PDF: 23 MB, rebuilt from the EPUB, attached to the releases
 build/*.pdf
+
+# The Kindle MOBI, rebuilt from the EPUB
+build/*.mobi

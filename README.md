@@ -12,6 +12,7 @@
 <p align="center">
   <a href="https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.epub"><b>Anamnesis Edition EPUB</b></a> ·
   <a href="https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.pdf"><b>Anamnesis Edition PDF</b></a> ·
+  <a href="https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.mobi"><b>Kindle MOBI</b></a> ·
   <a href="https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.ged"><b>GEDCOM family tree</b></a><br>
   <a href="https://archive.org/download/stoutalliedfamil00stou/stoutalliedfamil00stou.pdf">Original book (PDF)</a> ·
   <a href="https://github.com/djstout/stout-and-allied-families/releases/tag/v1.4">What's new in 1.4</a> ·
@@ -32,6 +33,7 @@ rebuilds the whole book from a scan, so you can read it on a phone and move thro
 |---|---|
 | [**EPUB**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.epub) | For a phone, tablet or e-reader: Apple Books, KOReader, Moon+ Reader, ReadEra, Thorium and others. This is the edition at its best: the family tree and indexes are a tap away. |
 | [**PDF**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.pdf) | For a computer, or for printing: 1,676 pages at 6 × 9 inches, with every link working. |
+| [**MOBI**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.mobi) | For a Kindle: its web browser downloads this file straight to the Kindle (a Kindle's browser will not download an EPUB). It reads like the EPUB, with the same links and notes. |
 | [**GEDCOM**](https://github.com/djstout/stout-and-allied-families/releases/latest/download/Stout.Allied.Families.ged) | The family tree as data, for genealogy software: 13,172 people and 6,154 families, each citing the book page. [What's a GEDCOM file?](#whats-a-gedcom-file) |
 
 ### The original book
